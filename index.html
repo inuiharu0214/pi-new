@@ -229,22 +229,8 @@ table.opp-t td{
 .seg{display:flex;background:#F0F2F7;border-radius:4px;padding:2px;gap:2px}
 .seg button{padding:4px 12px;border-radius:3px;font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:5px}
 .seg button.on{background:#fff;color:var(--brand);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.1)}
-.vdiv{width:1px;height:20px;background:var(--line);margin:0 2px}
-.mode-hint{
-  font-size:11.5px;color:var(--ink3);background:#FAFBFC;border:1px solid #E5E8ED;padding:4px 9px;border-radius:4px;
-  white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
-}
-.mode-hint b{color:var(--ink2);font-weight:600}
-.fx-chip{
-  display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:1px solid var(--line);
-  border-radius:4px;background:#fff;color:var(--ink2);font-size:11.5px;white-space:nowrap;transition:.15s;
-}
-.fx-chip:hover{border-color:var(--brand);color:var(--brand2);background:var(--brand-soft)}
-.fx-chip svg{flex:0 0 auto;color:var(--brand)}
-.fx-chip .t{max-width:138px;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.fx-chip.off{opacity:.55}
 .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-@media (max-width:1499px){.mode-hint{display:none}}
+
 .search{position:relative;flex:0 0 172px}
 .search input{width:100%;height:32px;border:1px solid var(--line);border-radius:4px;padding:0 10px 0 30px;background:#fff;outline:none}
 .search input:focus{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
@@ -370,7 +356,10 @@ table.opp-t td{
 .pc-more.open .acc-grid{display:grid}
 .acc-f{display:flex;flex-direction:column;gap:4px;min-width:0}
 .acc-f .fl{margin:0}
-.acc-f .inp{height:30px;font-size:12.5px}
+.acc-value{font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.acc-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink3);font-size:12px}
+.acc-note button,#bathDefaults{color:var(--brand);font-weight:600;padding:5px 0}
+#bathEditor h4{margin:16px 0 8px}
 @media (max-width:1360px){ .acc-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:1180px){ .acc-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .fcell{min-width:0}
@@ -877,41 +866,6 @@ button.space-meta:hover{text-decoration:underline}
 .diff-box .chips{border:0;background:none;padding:0}
 
 
-/* 计价公式 */
-.fx-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:9px}
-.fx-h em{font-style:normal;font-weight:400;font-size:11px;color:var(--ink3)}
-.fx-list{display:flex;flex-direction:column;gap:7px}
-.fx-item{
-  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;
-  border:1px solid var(--line2);border-radius:6px;background:#fff;transition:.15s;
-}
-.fx-item:hover{border-color:#C9D6E8;background:#FCFDFF}
-.fx-item.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
-.fx-rd{
-  width:14px;height:14px;border-radius:50%;border:1px solid #C6CCD6;background:#fff;flex:0 0 14px;margin-top:2px;position:relative;
-}
-.fx-item.on .fx-rd{border-color:var(--brand);background:var(--brand)}
-.fx-item.on .fx-rd::after{content:'';position:absolute;left:4px;top:4px;width:4px;height:4px;border-radius:50%;background:#fff}
-.fx-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.fx-nm{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
-.fx-nm .fx-cur{font-style:normal;font-size:10px;font-weight:500;color:var(--brand);background:#fff;border:1px solid var(--brand-soft2);border-radius:3px;padding:0 5px}
-.fx-ex{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.fx-vars{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.fx-vars i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:3px;background:#F2F5F9;color:var(--ink2)}
-.fx-vars i.miss{background:var(--gold-soft);color:#D46B08}
-.fx-del{width:22px;height:22px;border-radius:4px;color:var(--ink3);display:grid;place-items:center;flex:0 0 22px;font-size:12px}
-.fx-del:hover{background:var(--danger-soft);color:var(--danger)}
-.fx-empty{font-size:11.5px;color:var(--ink3);padding:9px 12px;border:1px dashed var(--line);border-radius:6px;background:#FAFBFC}
-.fx-new{display:flex;gap:7px;margin-top:9px}
-.fx-new .inp{flex:1;min-width:0}
-.fx-new .inp.nm{flex:0 0 138px}
-.fx-picks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;font-size:11px;color:var(--ink3)}
-.fx-picks b{font-weight:400}
-.fx-picks button{font-size:11px;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);background:#F7F9FC}
-.fx-picks button:hover{border-color:var(--brand);color:var(--brand2);background:var(--brand-soft)}
-.fx-tip{font-size:11px;color:var(--ink3);line-height:1.7;margin:9px 0 0}
-.fx-tip b{color:var(--ink2);font-weight:600}
-
 /* toast */
 #toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{
@@ -1241,6 +1195,12 @@ body{padding-left:var(--rail)}
 #cfgStatus{margin-left:auto;color:var(--ink2);font-size:13px}
 .cfg-box,.order-dialog{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
 .cfg-box{margin-bottom:16px}
+.cost-rule{margin:12px 0;padding:11px 14px;background:#edf5ff;color:#175076;border-radius:6px;font-size:14px}
+.cost-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:0 24px}
+.cost-list>div{display:grid;align-items:center;grid-template-columns:1fr 1.4fr auto;gap:10px;padding:10px 4px;border-top:1px solid var(--line2);font-size:13px;overflow-wrap:anywhere}
+.cost-list small{display:block;font-size:11px;color:#65748a;margin-top:2px}
+#orderBody #costExpr,#orderBody #costVariant{margin:7px 0;display:block;width:100%;font-size:15px}
+#orderBody [data-insert]{border:1px solid var(--line);border-radius:5px;padding:6px 10px}
 .pi-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
 .pi-config section{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .pi-config b{display:block;background:#f5f8fd;padding:10px 14px;font-size:14px}
@@ -1640,12 +1600,6 @@ body{padding-left:var(--rail)}
             表格模式
           </button>
         </div>
-        <span class="vdiv" data-page-node-id="UMH1g70n5pfLUjhrb901bS"></span>
-        <button class="fx-chip" id="btnFormula" title="预设计价公式 / 自定义公式">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M4.4 2.2 2.6 9.8M8.6 2.6C7.6 4 6.4 5.4 5.2 6.6m0 0c1 1.1 2.2 2.2 3.2 3.2M9.4 9.8C8.4 8.6 7.4 7.6 6.4 6.6" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="t" id="fxChipText">单价×数量</span>
-        </button>
-        <span class="mode-hint" id="modeHint" data-page-node-id="AdoFVZD2r8HFvvTl8rd1US">× <b data-page-node-id="yliqRZhGIHy2r7BVRWltBe">折扣</b></span>
         <div class="search" data-page-node-id="wD3QS2eVYGUmB5xurOTOAN">
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" data-page-node-id="Q7sNTQqx904s5a7aRquYQQ"><circle cx="6.2" cy="6.2" r="4.2" stroke="currentColor" stroke-width="1.3" data-page-node-id="mPfhFqW5gHWbam0dkPjA3B"/><path d="M9.4 9.4l2.6 2.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" data-page-node-id="JNHCcyzEBHc7bk9SNlOlHA"/></svg>
           <input id="searchInput" placeholder="搜索产品 / 空间 / 编号" data-page-node-id="El0llE9wOM300AEoya2ymr"/>
@@ -1958,43 +1912,6 @@ body{padding-left:var(--rail)}
       <button class="btn outline" data-close>取消</button>
       <button class="btn primary" id="btnHistConfirm">确认覆盖</button>
     </div>
-  </div>
-</div>
-
-<!-- ================= 弹窗：计价公式 ================= -->
-<div class="mask" id="modal-formula">
-  <div class="modal" style="width:600px">
-    <div class="m-head">
-      <h3>计价公式</h3>
-      <span class="lib-cnt" id="fxScope">当前：公式模式</span>
-      <button class="x" data-close>×</button>
-    </div>
-    <div class="m-body" style="max-height:66vh;overflow:auto">
-      <div class="fx-h">预设公式<em>选中后点右下角「使用该公式」生效</em></div>
-      <div class="fx-list" id="fxPresets"></div>
-      <div class="fx-h" style="margin-top:16px">自定义公式<em>保存时不校验字段，使用时才校验</em></div>
-      <div class="fx-list" id="fxCustoms"></div>
-      <div class="fx-new">
-        <input class="inp nm" id="fxName" placeholder="公式名称"/>
-        <input class="inp" id="fxExpr" placeholder="表达式，如：宽*高*0.001*单价"/>
-        <button class="btn outline" id="btnFxSave">保存公式</button>
-      </div>
-      <div class="fx-picks" id="fxVarPick"><b>插入变量</b></div>
-      <p class="fx-tip">支持 <b>+ - * /</b> 与括号，可用中文变量名；变量若不在当前报价单中，使用时会提示新增为必填字段。<br>折扣始终在公式结果上叠加（默认 100%，即不打折）。</p>
-    </div>
-    <div class="m-foot">
-      <button class="btn outline" data-close>取消</button>
-      <button class="btn primary" id="btnFxUse">使用该公式</button>
-    </div>
-  </div>
-</div>
-
-<!-- ================= 弹窗：公式缺少字段确认 ================= -->
-<div class="mask" id="modal-fxneed">
-  <div class="modal" style="width:470px">
-    <div class="m-head"><h3>缺少公式所需字段</h3><button class="x" data-close>×</button></div>
-    <div class="m-body" id="fxNeedBody"></div>
-    <div class="m-foot" id="fxNeedFoot"></div>
   </div>
 </div>
 
@@ -3330,8 +3247,13 @@ const sashWrap = $('#sashWrap');
 const hasScreen=s=>!!s.screen&&s.screen!=='none';
 const sashQty=s=>s.linked?1:Math.max(1,Math.round(num(s.count)));
 function newSash() {
-  return {id:++sashSeq,mode:state.preMode||ACCESS.mode[0].id,area:0,linked:null,w:0,h:0,count:1,
+  const s={id:++sashSeq,mode:state.preMode||ACCESS.mode[0].id,area:0,linked:null,w:0,h:0,count:1,
     handle:'h1',hinge:'n1',hw:'w1',screen:'none',sHandle:'sh1',sHinge:'sn1',sHw:'sw1',guard:'no'};
+  for(const [key,name] of Object.entries(state.partDefaults||{})){
+    const opt=name&&ACCESS[key]?.find(o=>o.n===name||o.n.startsWith(name+'（'));
+    if(opt)s[key]=opt.id;
+  }
+  return s;
 }
 function renderSashes(){
   if(typeof piRenderSashes==='function')piRenderSashes();
@@ -3768,6 +3690,48 @@ $('#diagram').addEventListener('click', e => {
 /* =========================================================
    8. 计算
    ========================================================= */
+function partMath(expr,price,qty,area,base){
+  const v={单价:price,配件单价:price,用量:qty,数量:qty,面积:area,基础价:base};
+  const src=String(expr).replace(/\s/g,'').replaceAll('×','*').replaceAll('÷','/');
+  if(!src||src.length>90)throw Error('请输入 1 至 90 个字符');
+  const a=src.match(/\d+(?:\.\d+)?|[\u4e00-\u9fff]+|./g)||[];
+  let i=0;
+  function atom(){
+    const t=a[i++];
+    if(t==='('){const n=sum();if(a[i++]!==')')throw Error('缺少右括号');return n}
+    if(Object.hasOwn(v,t))return v[t];
+    if(/^\d/.test(t))return Number(t);
+    throw Error(t?'不支持的变量或符号「'+t+'」':'表达式不完整');
+  }
+  function product(){
+    let n=atom();
+    while(a[i]==='*'||a[i]==='/'){
+      const op=a[i++];
+      if(op==='/'&&!(Number(a[i])>0))throw Error('除数须为正数常量');
+      const x=atom();n=op==='*'?n*x:n/x;
+    }
+    return n;
+  }
+  function sum(){
+    let n=product();
+    while(a[i]==='+'||a[i]==='-'){const op=a[i++],x=product();n+=op==='+'?x:-x}
+    return n;
+  }
+  const out=sum();
+  if(i!==a.length)throw Error('请检查运算符和括号');
+  if(!Number.isFinite(out)||Math.abs(out)>1e10)throw Error('计算金额超出范围');
+  return Math.round(out*100)/100;
+}
+function priceLine(rules,key,name,price,qty,area,base){
+ const expr=rules[key+'|'+name]||rules[key]||'单价 × 用量';
+ const line={key,name,price,qty,area,expr};
+ try{
+   const value=partMath(expr,price,qty,area,base);
+   if(value<0&&price>=0)throw Error('配件价格不能为负数');
+   return {...line,value};
+ }catch(e){return {...line,value:0,error:e.message}}
+}
+
 function compute() {
   syncLinked();
   const area = areaM2();
@@ -3777,108 +3741,42 @@ function compute() {
     ? num(state.priceOverride)
     : (ser ? ser.base : 0);
 
-  const acc = {};       // 各配件小计（单樘）
-  const accList = [];   // 明细行
-
-  // 玻璃
-  const glass = findP(ACCESS.glass, state.glassType);
-  acc.glass = glass ? glass.p * num(state.glassArea) : 0;
-  if (acc.glass) accList.push({
-    k: '玻璃配置', f: `${glass.n} · ${f3(state.glassArea)} ㎡ × ¥${glass.p}`, v: acc.glass, g: 'acc'
-  });
-
-  // 包套
-  const casing = findP(ACCESS.casing, state.casingType);
-  acc.casing = casing ? casing.p * num(state.casingArea) : 0;
-  if (acc.casing) accList.push({
-    k: '包套', f: `${casing.n} · ${f3(state.casingArea)} ㎡ × ¥${casing.p}`, v: acc.casing, g: 'acc'
-  });
-
-  // 方管
-  const tube = findP(ACCESS.tube, state.tubeType);
-  acc.tube = tube ? tube.p * num(state.tubeArea) : 0;
-  if (acc.tube) accList.push({
-    k: '方管', f: `${tube.n} · ${f3(state.tubeArea)} ㎡ × ¥${tube.p}`, v: acc.tube, g: 'acc'
-  });
-
-  // 角铝
-  const angle = findP(ACCESS.angle, state.angleType);
-  acc.angle = angle ? angle.p * num(state.angleQty) : 0;
-  if (acc.angle) accList.push({
-    k: '角铝', f: `${angle.n} · ${num(state.angleQty)} 个 × ¥${angle.p}`, v: acc.angle, g: 'acc'
-  });
-
-  // 款式
-  const style = findP(ACCESS.style, state.styleType);
-  acc.style = style ? style.p * area : 0;
-  if (acc.style) accList.push({
-    k: '款式加价', f: `${style.n} · ${f3(area)} ㎡ × ¥${style.p}`, v: acc.style, g: 'acc'
-  });
-
-  // 颜色
-  const color = findP(ACCESS.color, state.colorType);
-  acc.color = color ? color.p * area : 0;
-  if (acc.color) accList.push({
-    k: '型材颜色加价', f: `${color.n} · ${f3(area)} ㎡ × ¥${color.p}`, v: acc.color, g: 'acc'
-  });
-
-  for(const [key,label] of [['shape','窗框形状'],['bead','压线'],['subframe','副窗框']]){
-    const item=ACCESS[key]?.find(o=>o.id===state[key+'Type']);
-    if(!item)continue;
-    acc[key]=item.p;
-    if(item.p)accList.push({k:label,f:item.n+' · 每樘',v:item.p,g:'acc'});
+  const acc={},accList=[],lines=[],rules=state.componentRules||{};
+  const byArea=!ser?.unit||ser.unit==='㎡';
+  const baseAmt=Math.round(basePrice*(byArea?area:1)*100)/100;
+  for(const [key,label,usage,autoArea] of [
+   ['glass','玻璃配置',state.glassAuto?area:num(state.glassArea),state.glassAuto],
+   ['casing','包套',num(state.casingArea)],['tube','方管',num(state.tubeArea)],['angle','角铝',num(state.angleQty)],
+   ['style','款式',area,true],['color','型材颜色',area,true],['shape','窗框形状',1],['bead','压线',1],['subframe','副窗框',1]]){
+    acc[key]=0;
+    const o=findP(ACCESS[key],state[key+'Type']);
+    if(!o||['no','none','a0','c0','t0'].includes(o.id))continue;
+    const l=priceLine(rules,key,o.n,o.p,usage,area,baseAmt);
+    lines.push({...l,autoArea:!!autoArea});
+    acc[key]=l.value;
+    accList.push({k:label,f:o.n+' · 单价 ¥'+o.p+' · 用量 '+Number(usage.toFixed(4)),v:l.value,g:'acc'});
   }
-  const accTotal = Object.values(acc).reduce((a, b) => a + b, 0);
-
-  // 开启扇
-  const sashRows = [];
-  let sashTotal = 0;
-  let sashAreaSum = 0;
-  state.sashes.forEach((s, i) => {
-    const idx = String(i + 1).padStart(2, '0');
-    const link = s.linked ? cellLabel(s.linked) : '';
-    const mode = findP(ACCESS.mode, s.mode);
-    const a = num(s.area);
-    const count=sashQty(s);
-    sashAreaSum += a*count;
-    const modeAmt = mode ? mode.p * a : 0;
-    const h = findP(ACCESS.handle, s.handle);
-    const n = findP(ACCESS.hinge, s.hinge);
-    const w = findP(ACCESS.hw, s.hw);
-    let sub = modeAmt + (h ? h.p : 0) + (n ? n.p : 0) + (w ? w.p : 0);
-    const parts = [];
-    if (modeAmt) parts.push(`开启 ${f3(a)}㎡ × ¥${mode.p}`);
-    if (h) parts.push(`执手 ¥${h.p}`);
-    if (n) parts.push(`铰链 ¥${n.p}`);
-    if (w) parts.push(`五金 ¥${w.p}`);
-    const guard=ACCESS.guard?.find(o=>o.id===s.guard);
-    if(guard?.p){sub+=guard.p;parts.push(guard.n+' ¥'+guard.p)}
-    if (hasScreen(s)) {
-      const sh = findP(ACCESS.sHandle, s.sHandle);
-      const sn = findP(ACCESS.sHinge, s.sHinge);
-      const sw = findP(ACCESS.screen,s.screen);
-      sub += (sh ? sh.p : 0) + (sn ? sn.p : 0) + (sw ? sw.p : 0);
-      if (sh) parts.push(`纱扇执手 ¥${sh.p}`);
-      if (sn) parts.push(`纱扇铰链 ¥${sn.p}`);
-      if (sw) parts.push(`${sw.n} ¥${sw.p}`);
+  const accTotal=Object.values(acc).reduce((a,b)=>a+b,0);
+  const sashRows=[];let sashTotal=0,sashAreaSum=0;
+  state.sashes.forEach((s,i)=>{
+    const count=sashQty(s),a=num(s.area),idx=String(i+1).padStart(2,'0');
+    const parts=[];let sub=0;
+    sashAreaSum+=a*count;
+    for(const key of ['mode','handle','hinge','hw','guard',...(hasScreen(s)?['sHandle','sHinge','screen']:[])]){
+      const item=findP(ACCESS[key],s[key]);
+      if(!item||['no','none'].includes(item.id))continue;
+      const l=priceLine(rules,key,item.n,item.p,key==='mode'?a*count:count,a,baseAmt);
+      lines.push({...l,sash:true});
+      sub+=l.value;parts.push(item.n+' ¥'+money(l.value));
     }
-    sub*=count;
-    sashTotal += sub;
-    sashRows.push({
-      idx, name: `活动扇 ${idx} × ${count}${link ? ' · ' + link : ''}`, mode: mode ? mode.n : '',
-      area: a*count, screen: hasScreen(s),
-      detail: (link ? `分格 ${num(s.w)}×${num(s.h)} mm · ` : '') + (parts.join(' + ') || '未选配'),
-      v: sub
-    });
-    s._amt = sub;
+    s._amt=sub;sashTotal+=sub;
+    sashRows.push({idx,name:'活动扇 '+idx+' × '+count,mode:findP(ACCESS.mode,s.mode)?.n||'',area:a*count,screen:hasScreen(s),detail:parts.join(' + '),v:sub});
   });
-
-  const areaInvalid = area > 0 && sashAreaSum >= area;
-  const baseAmt = basePrice * (ser?.unit&&ser.unit!=='㎡'?1:area);
-  const unitTotal = baseAmt + accTotal + sashTotal;
-  const total = unitTotal * qty;
-
+  const areaInvalid=area>0&&sashAreaSum>=area;
+  const unitTotal=Math.round((baseAmt+accTotal+sashTotal)*100)/100;
+  const total=Math.round(unitTotal*qty*100)/100;
   return {
+    frameBill:{rate:basePrice,byArea,lines},
     area, qty, ser, basePrice, baseAmt,
     acc, accTotal, accList,
     sashRows, sashTotal, sashAreaSum, areaInvalid,
@@ -3980,7 +3878,7 @@ function renderDetail(c) {
   } else {
     c.accList.forEach(r => { h += mrow(r.k, r.f, r.v); });
   }
-  h += mrow('配件合计', '配件单价 × 配件数量', c.accTotal, 'sum');
+  h += mrow('配件合计', '按各配件计价规则汇总', c.accTotal, 'sum');
 
   // 开启扇
   h += mgrp(`三 · 开启扇（${state.sashes.reduce((a,s)=>a+sashQty(s),0)} 扇 · 合计 ${f3(c.sashAreaSum)} ㎡）`);
@@ -3995,7 +3893,7 @@ function renderDetail(c) {
 
   // 汇总
   h += mgrp('四 · 合计');
-  h += mrow('单樘合计', `主型材 ¥${money(c.baseAmt)} + 配件 ¥${money(c.accTotal)} + 开启扇 ¥${money(c.sashTotal)}`, c.unitTotal);
+  h += mrow('建议销售单价', `基础销售价 ¥${money(c.baseAmt)} + 配件 ¥${money(c.accTotal)} + 开启扇 ¥${money(c.sashTotal)}`, c.unitTotal);
   h += `<div class="mrow sub"><div><div class="k">樘数</div><div class="f">按单樘单价累计</div></div><div class="v">× ${c.qty} 樘</div></div>`;
   h += `<div class="mrow total"><div><div class="k">产品总价</div><div class="f">单樘 ¥${money(c.unitTotal)} × ${c.qty} 樘</div></div><div class="v">¥ ${money(c.total)}</div></div>`;
 
@@ -4746,6 +4644,7 @@ function piInit(p){
     }
     d.sashes=d.sashes||[];
     Object.assign(state, d);
+    state.componentRules=p.rules||{};state.partDefaults=p.partDefaults||{};
     for(const id of ['shapeType','beadType','subframeType'])state[id]=d[id]||'';
     piInit(p);
 
@@ -4774,6 +4673,7 @@ function piInit(p){
     refreshAll();
     try{ syncDrawerOffset(); }catch(e){}
     window.scrollTo(0, 0);
+    if(p.focusParts) requestAnimationFrame(()=>$('#addSash').scrollIntoView({block:'center'}));
   }
 
   function openModeName(){
@@ -4828,6 +4728,7 @@ function piInit(p){
       color: pick(ACCESS.color,state.colorType)?.n||'',
       openMode: openModeName(),
       glass: glass ? glass.n : '',
+      frameBill:c.frameBill,
       basePrice: r2(c.basePrice),
       unitTotal: r2(c.unitTotal),
       total: r2(c.total),
@@ -4843,12 +4744,13 @@ function piInit(p){
         a_screen: screenTxt
       },
       extras: (c.accList||[]).map(function(x){ return {k:x.k, f:x.f, v:r2(x.v)}; }),
-      state: JSON.parse(JSON.stringify(state))
+      state: JSON.parse(JSON.stringify({...state,componentRules:undefined}))
     };
   }
 
   function onConfirm(){
     var c = compute();
+    if(c.frameBill.lines.some(x=>x.error)){toast('配件价格异常，请检查用量或联系报价配置管理员');return}
     if(!c.ser || !state.series){ toast('请先选择完整的产品系列'); return; }
     if(!(num(state.w)>0 && num(state.h)>0)){ toast('请先填写外框宽与外框高'); return; }
     if(!Number.isInteger(+state.qty)||+state.qty<1){toast('樘数须为正整数');return}
@@ -5020,7 +4922,7 @@ const TYPE_FIELDS={
     {key:'t_glass', label:'玻璃',      type:'text',   req:true,  ph:'5+12A+5 双钢中空'},
     {key:'t_leaf',  label:'樘数',      type:'number', req:true,  unit:'樘'},
     {key:'t_unit',  label:'计价单位',  type:'unit',   req:true,  options:['樘','㎡','套']},
-    {key:'t_sug',   label:'建议销售价',type:'auto',   unit:'元', hint:'系列单价 × 单樘面积，自动带出'},
+    {key:'t_sug',   label:'建议销售单价',type:'auto',   unit:'元', hint:'基础销售价 + 配件合计'},
     {key:'t_price', label:'销售单价',  type:'money',  req:true,  hint:'默认等于建议销售价，可改'},
     {key:'t_disc',  label:'折扣',      type:'calc',   unit:'%', hint:'销售单价 ÷ 建议销售价'},
     {key:'t_amt',   label:'行金额',    type:'calc',   unit:'元', main:true}
@@ -5034,14 +4936,14 @@ const TYPE_FIELDS={
     {key:'b_install', label:'安装方式',  type:'select', req:true, options:['落地式','壁挂式','台上式','台下式','悬挂式','独立式','嵌入式','靠墙式','明装','入墙式','单孔','双孔','免打孔','打孔安装','台面式']},
     {key:'b_qty',     label:'数量',      type:'number', req:true, unit:'套'},
     {key:'b_unit',    label:'计价单位',  type:'unit',   req:true, options:['套','个','件','㎡']},
-    {key:'b_sug',     label:'建议销售价',type:'auto',   unit:'元', hint:'系列参考单价（含所选规格），自动带出'},
+    {key:'b_sug',     label:'建议销售单价',type:'auto',   unit:'元', hint:'基础销售价 + 配件合计'},
     {key:'b_price',   label:'销售单价',  type:'money',  req:true, hint:'默认等于建议销售价，可改'},
     {key:'b_disc',    label:'折扣',      type:'calc',   unit:'%', hint:'销售单价 ÷ 建议销售价'},
     {key:'b_amt',     label:'行金额',    type:'calc',   unit:'元', main:true}
   ]
 };
 
-/* 更多配件：卡片底部可展开区（默认收起）。选配项，全部选填，不进必填校验与计价 */
+/* 更多配件：卡片底部可展开区（默认收起）。仅展示，编辑由工作台负责 */
 const ACC_FIELDS=[
   {key:'a_glassHandle', label:'玻扇执手',   ph:'如 好博执手 PH-01'},
   {key:'a_screenHandle',label:'纱扇执手',   ph:'如 纱窗专用执手'},
@@ -5111,7 +5013,7 @@ function tvCalc(p){
     const wbSug=num(tvRaw(p,'t_sugWb'));
     /* 产品库系列带入的产品：建议销售价 = 系列单价（含所选规格），默认折扣 100% */
     const lbSug=num(tvRaw(p,'t_sugLib'));
-    const sugg=(u==='樘'&&wbSug>0)?wbSug:(lbSug>0?lbSug:(u==='㎡'?rate:r2(rate*area)));
+    const sugg=p.tv?._bill?.suggested??((u==='樘'&&wbSug>0)?wbSug:(lbSug>0?lbSug:(u==='㎡'?rate:r2(rate*area))));
     const price=isEmptyVal(tvRaw(p,'t_price'))?sugg:tvNum(p,'t_price');
     const disc=sugg>0?r2(price/sugg*100):0;
     return {area,leaf:tvNum(p,'t_leaf'),unit:u,rate:sugg,sugg,price,disc,qty,amt:r2(qty*price)};
@@ -5123,7 +5025,7 @@ function tvCalc(p){
     /* 建议销售价：优先取产品库带入的系列参考单价；手录产品取初始参考价，改价后折扣可反算 */
     const lbSug=num(tvRaw(p,'b_sugLib'));
     const baseSug=num(tvRaw(p,'b_sugBase'));
-    const sugg=lbSug>0?lbSug:(baseSug>0?baseSug:price);
+    const sugg=p.tv?._bill?.suggested??(lbSug>0?lbSug:(baseSug>0?baseSug:price));
     const disc=sugg>0?r2(price/sugg*100):0;
     return {area:0,leaf:qty,unit:u,rate:sugg,sugg,price,disc,qty,amt:r2(qty*price)};
   }
@@ -5163,7 +5065,12 @@ function tvCellInner(p,f){
   const c=tvCalc(p);
   let v='—';
   if(fIsDisc(f)) v=c.sugg>0?c.disc.toFixed(2)+'%':'—';
-  else if(f.type==='auto') v=fmt(c.sugg);
+  else if(f.type==='auto'){
+    const bill=p.tv?._bill;
+    if(bill?.lines.some(l=>l.error))return '<span style="color:var(--danger)">配件计价异常</span>';
+    const tip=bill?['基础销售价 '+fmt(bill.base),...bill.lines.map(l=>l.name+' '+fmt(l.value)),'建议销售单价 '+fmt(c.sugg)].join('\n'):'';
+    v=tip?'<span title="'+esc(tip)+'">'+fmt(c.sugg)+'</span>':fmt(c.sugg);
+  }
   const u=fIsDisc(f)?'':(f.type==='auto'?sugUnitText(p):(f.unit||''));
   return v+(u?`<em class="tu">${esc(u)}</em>`:'');
 }
@@ -5196,6 +5103,7 @@ function initTypeValues(p){
           b_qty:p.qty||1,b_unit:bu,b_price:p.price||'',
           b_sugBase:p.price||''};
   }else{ p.tv={}; }
+  updateBill(p);
   syncMirror(p);
   const c=tvCalc(p);
   const pk=typeKeys().price;
@@ -5206,6 +5114,7 @@ function initTypeValues(p){
 /* 品类行局部刷新：只改计算单元格与金额，不重绘整行以免丢焦点 */
 function refreshTyped(p){
   if(!isTyped()) return;
+  updateBill(p);
   syncMirror(p);
   const c=tvCalc(p);
   const pk=typeKeys().price;
@@ -5277,40 +5186,7 @@ function fxFn(expr){
   fxCache.set(expr,fn);
   return fn;
 }
-/* 语法校验（不校验字段）：用于保存自定义公式 */
-function fxCheck(expr){
-  const norm=fxNorm(expr);
-  if(!norm) return '请输入公式表达式';
-  if(!FX_CHAR_OK.test(norm)) return '表达式只能包含变量名、数字、+ - * / 与括号';
-  if(!fxVars(norm).length) return '表达式至少需要一个变量（如 单价、数量）';
-  const fn=fxFn(norm);
-  if(!fn) return '表达式语法有误，请检查括号与运算符';
-  try{
-    const probe={}; fxVars(norm).forEach(v=>probe[v]=1);
-    const r=fn(probe);
-    if(typeof r!=='number'||!isFinite(r)) return '表达式无法算出有效数值';
-  }catch(e){ return '表达式语法有误'; }
-  return '';
-}
 const fxFieldOf=label=>state.fields.find(f=>f.label===label)||null;
-/* 公式缺哪些字段（按变量名） */
-const fxMissing=expr=>fxVars(expr).filter(l=>!fxFieldOf(l));
-let fxFieldUid=0;
-/* 把缺失变量落成必填数字字段，返回新增列表；插在「数量」之后，贴近计算入口 */
-function fxEnsureFields(expr){
-  const added=[];
-  fxMissing(expr).forEach(label=>{
-    const known=FX_VARS.find(v=>v.label===label);
-    let key=known?known.key:'';
-    if(!key||state.fields.some(f=>f.key===key)) key='fx'+(++fxFieldUid);
-    const f={key,label,type:'number',required:true,builtin:false,visible:true,source:'formula'};
-    const qi=state.fields.findIndex(x=>x.key==='qty');
-    const at=qi>=0?qi+1+added.length:state.fields.length;
-    state.fields.splice(at,0,f);
-    added.push({key,label});
-  });
-  return added;
-}
 function fxVarValue(p,label){
   const f=fxFieldOf(label);
   if(f) return num(getVal(p,f));
@@ -5344,8 +5220,6 @@ function newQuoteState(){
   pricing:'formula',   /* formula 公式模式 / fixed 一口价模式 */
   formula: defaultFormula(),   /* 当前计价公式 {id,name,expr,custom} */
   customFormulas: [],          /* 用户自定义公式（保存不校验字段） */
-  fxPick: null,                /* 弹窗内当前选中的公式 */
-  pendingFormula: null,        /* 待确认的目标公式 {f,miss} */
   showErrors:false,
   status:'draft',
   savedAt:null,
@@ -5665,21 +5539,16 @@ function cardHTML(p,i){
   </article>`;
 }
 
-/* 卡片底部「更多配件」：默认收起，点击展开；选配项全部选填，不影响计价 */
+/* 卡片底部「更多配件」：默认收起，点击展开；只读展示工作台保存的配件 */
 function accSectionHTML(p){
   if(!partsByCategory[state.ptype]) return '';
   const groups=partGroups(p);
   const open=state.accOpen.has(p.id);
   const n=accCount(p);
-  const inputs=groups.map(([group,fields],index)=>{
-    const canApply=fields.some(f=>settings[state.ptype].defaults[f.key]);
-    return `<div class="acc-heading">${esc(group)}${canApply?`<button data-apply-group="${index}" data-product="${p.id}">填入本组默认配件</button>`:''}</div>`+fields.map(f=>`<label class="acc-f">
-      <span class="fl">${esc(f.label)}</span>
-      <input class="inp" type="text" data-acc="${p.id}" data-ak="${f.key}" list="choices-${p.id}-${f.key}"
-             value="${esc(accRaw(p,f.key))}" placeholder="${esc(f.ph||'选填')}">
-      <datalist id="choices-${p.id}-${f.key}">${f.choices.split("、").map(v=>`<option value="${esc(v)}"></option>`).join("")}</datalist>
-    </label>`).join("");
-  }).join("");
+  const values=groups.map(([group,fields])=>`<div class="acc-heading">${esc(group)}</div>`+
+    fields.map(f=>`<div class="acc-f"><span class="fl">${esc(f.label)}</span><span class="acc-value">${esc(accRaw(p,f.key)||'—')}</span></div>`).join('')).join('');
+  const note=!canWork(currentQuote)?'当前报价只读':!showWorkbench(p)?'当前产品未启用工作台':
+    `<span>${state.ptype==='doorwin'?'配件随活动扇配置更新':'配件随卫浴工作台保存更新'}</span><button type="button" data-act="wb" data-wb-parts>在工作台编辑</button>`;
   return `<div class="pc-more ${open?'open':''}" data-more="${p.id}">
     <button class="pc-more-h" type="button" data-acc-toggle="${p.id}" aria-expanded="${open?'true':'false'}">
       <span class="chev"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -5687,7 +5556,7 @@ function accSectionHTML(p){
       <span class="n" data-acc-count="${p.id}" ${n?'':'hidden'}>${n?n+' 项':''}</span>
       <span class="hint">${groups.map(([name])=>esc(name)).join(' · ')}</span>
     </button>
-    <div class="acc-grid">${inputs}</div>
+    <div class="acc-grid"><div class="acc-note">${note}</div>${values}</div>
   </div>`;
 }
 
@@ -6173,7 +6042,7 @@ function renderHistModal(){
         <span class="t2">
           <span>产品 <b>${h.count}</b> 项</span>
           <span>空间 <b>${h.spaceN}</b> 个</span>
-          <span>${h.pricing==='fixed'?'一口价':esc(fxPretty((h.formula||{}).expr||'单价*数量'))}</span>
+          <span>${h.ptype?'按品类和配件计价':h.pricing==='fixed'?'一口价':esc(fxPretty((h.formula||{}).expr||'单价*数量'))}</span>
           ${h.note?`<span class="his-note" title="${esc(h.note)}">${esc(h.note)}</span>`:''}
         </span>
       </span>
@@ -6201,8 +6070,8 @@ function openHistConfirm(hid){
   const curTotal=state.products.reduce((s,p)=>s+amountOf(p),0);
   const curSpace=state.spaces.filter(s=>state.products.some(p=>p.spaceId===s.id)).length;
   const m=histTypeMeta(rec.type);
-  const curPricing=state.pricing==='fixed'?'一口价':fxPretty(state.formula.expr);
-  const hisPricing=rec.pricing==='fixed'?'一口价':fxPretty((rec.formula||{}).expr||'单价*数量');
+  const curPricing=state.ptype?'按品类和配件计价':state.pricing==='fixed'?'一口价':fxPretty(state.formula.expr);
+  const hisPricing=rec.ptype?'按品类和配件计价':rec.pricing==='fixed'?'一口价':fxPretty((rec.formula||{}).expr||'单价*数量');
   const rows=[
     ['记录时间', histClock(rec.at), state.savedAt?histClock(state.savedAt):'未保存'],
     ['来源', rec.note||m.txt, '编辑中'],
@@ -6260,6 +6129,7 @@ function restoreHistory(rec,opt){
   state.selected.clear();state.collapsed.clear();state.showErrors=false;state.keyword='';
   state.savedAt=new Date(rec.at);
   state.status=lastVersion(currentQuote)?'revising':'draft';
+  state.products.forEach(updateBill);
   state.preview.page=1;
   state.histPick=null;
   const si=$('#searchInput'); if(si) si.value='';
@@ -6339,7 +6209,7 @@ $('#catCftOk').onclick=()=>{
 function renderAll(){
   normalizeOrder();
   renderList();renderSummary();renderInfo();renderSelBar();
-  renderPricingUI();renderHistory();renderCatUI();
+  renderHistory();renderCatUI();
 }
 
 /* ==================== 侧窗：线上报价预览（只读） ==================== */
@@ -6585,7 +6455,7 @@ function closePreview(){
 /* ==================== 侧窗：门窗定制品工作台（产品卡片带入） ==================== */
 /* 工作台是一个独立页面，内嵌在 iframe srcdoc 中；打开时由父页面下发产品 / 预填数据，
    在工作台点击「确认并保存」后通过 postMessage 回传，父页面写入产品字段与更多配件。 */
-let wbTargetId=null;
+let wbTargetId=null,wbFocusParts=false;
 let wbReady=false;
 
 /* 取出内嵌的工作台文档，并把桥接脚本注入到 </body> 前 */
@@ -6620,21 +6490,23 @@ function wbPostInit(){
   f.contentWindow.postMessage({
     source:'ga-quote', type:'init',
     data:{productId:p.id,name:p.name||'',state:wbStateOf(p),prefill:wbPrefillOf(p),
-      layout:piLayout(),catalog:PLIB.filter(it=>it.cat==='doorwin').map(doorSeries),
+      focusParts:wbFocusParts,partDefaults:Object.fromEntries(Object.entries(linkedParts).map(([k,key])=>[key,accRaw(p,k)||settings.doorwin.defaults[k]||''])),
+      rules:settings.doorwin.rules,layout:piLayout(),catalog:PLIB.filter(it=>it.cat==='doorwin').map(doorSeries),
       defaultParts:doorParts,spuId:p.spuId,oldPrice:p.tv?._wb?.basePrice,
       pre:{glass:p.tv?.t_glass,color:p.custom?.['x_颜色'],mode:p.tv?.t_open,...p.libraryOptions}}
   },'*');
 }
 
 /* 进入工作台编辑：侧窗打开，未指定品类时自动切到「门窗」（工作台按门窗口径回填） */
-function openWorkbench(pid){
+function openWorkbench(pid,focusParts=false){
+  if(!canWork(currentQuote))return;
   const p=state.products.find(x=>x.id===pid);
   if(!p) return;
   if(!showWorkbench(p)) return;
-  if(state.ptype==='bath') return openBathWorkbench(p);
+  if(state.ptype==='bath') return openBathWorkbench(p,focusParts);
   if($('#drawerPreview').classList.contains('show')) closePreview();
   if(state.ptype!=='doorwin') applyCat('doorwin');
-  wbTargetId=pid;
+  wbTargetId=pid;wbFocusParts=focusParts;
   const sub=$('#wbSub');
   if(sub) sub.textContent='编辑「'+(p.name||'未命名产品')+'」· 点击工作台底部「确认并保存」把数据带入卡片';
   $('#wbMask').classList.add('show');
@@ -6676,10 +6548,13 @@ function applyWorkbenchData(p,d){
   tv.t_glass=d.glass||'';
   tv.t_leaf=String(d.qty||1);
   tv.t_unit='樘';
-  tv.t_price=String(unitTotal);
+  if(!tv._manual)tv.t_price=String(unitTotal);
+  tv._frameBill=d.frameBill;
+  tv._linkedNames=d.accNames;
+  delete tv._bill;
   /* 建议销售价随工作台单樘价带出，避免被通用价目表覆盖 */
   tv.t_sugWb=String(unitTotal);
-  tv._priceAuto=false;
+  tv._priceAuto=!tv._manual;
   tv._qtySug=d.qty||1;
   if(tv._wb?.supplier!==d.supplier||tv._wb?.model!==d.model){
     delete p.vendor;
@@ -6698,6 +6573,7 @@ function applyWorkbenchData(p,d){
     managed.forEach(k=>{ p.acc[k]=names[k]||''; });
     if(accCount(p)>0) state.accOpen.add(p.id);
   }
+  updateBill(p);
   if(!p.name||p.name==='未命名产品'){
     p.name=[d.cat3,d.series].filter(Boolean).join(' · ')||p.name;
   }
@@ -7200,14 +7076,150 @@ function plibDefaults(it){
   return sel;
 }
 /* 单价 = 基础价 + 规格加价 */
-function plibUnitPrice(it,sel){
-  let v=num(it.price);
-  (it.specs||[]).forEach(sp=>{
-    const o=(sp.options||[]).find(x=>x.label===sel[sp.key]);
-    if(o&&o.delta) v+=num(o.delta);
-  });
-  return v;
+function partMath(expr,price,qty,area,base){
+  const v={单价:price,配件单价:price,用量:qty,数量:qty,面积:area,基础价:base};
+  const src=String(expr).replace(/\s/g,'').replaceAll('×','*').replaceAll('÷','/');
+  if(!src||src.length>90)throw Error('请输入 1 至 90 个字符');
+  const a=src.match(/\d+(?:\.\d+)?|[\u4e00-\u9fff]+|./g)||[];
+  let i=0;
+  function atom(){
+    const t=a[i++];
+    if(t==='('){const n=sum();if(a[i++]!==')')throw Error('缺少右括号');return n}
+    if(Object.hasOwn(v,t))return v[t];
+    if(/^\d/.test(t))return Number(t);
+    throw Error(t?'不支持的变量或符号「'+t+'」':'表达式不完整');
+  }
+  function product(){
+    let n=atom();
+    while(a[i]==='*'||a[i]==='/'){
+      const op=a[i++];
+      if(op==='/'&&!(Number(a[i])>0))throw Error('除数须为正数常量');
+      const x=atom();n=op==='*'?n*x:n/x;
+    }
+    return n;
+  }
+  function sum(){
+    let n=product();
+    while(a[i]==='+'||a[i]==='-'){const op=a[i++],x=product();n+=op==='+'?x:-x}
+    return n;
+  }
+  const out=sum();
+  if(i!==a.length)throw Error('请检查运算符和括号');
+  if(!Number.isFinite(out)||Math.abs(out)>1e10)throw Error('计算金额超出范围');
+  return Math.round(out*100)/100;
 }
+function priceLine(rules,key,name,price,qty,area,base){
+ const expr=rules[key+'|'+name]||rules[key]||'单价 × 用量';
+ const line={key,name,price,qty,area,expr};
+ try{
+   const value=partMath(expr,price,qty,area,base);
+   if(value<0&&price>=0)throw Error('配件价格不能为负数');
+   return {...line,value};
+ }catch(e){return {...line,value:0,error:e.message}}
+}
+const linkedParts={a_glassHandle:'handle',a_glassHinge:'hinge',a_glassHW:'hw',a_screenHandle:'sHandle',a_screenHinge:'sHinge',a_guardrail:'guard',a_screen:'screen'};
+function catalogBill(it,sel){
+ const lines=[];
+ for(const spec of it.specs){
+  const o=spec.options.find(x=>x.label===sel[spec.key]);
+  if(o)lines.push(priceLine(settings[it.cat].rules,spec.key==='open'?'mode':spec.key,o.label,o.delta,1,1,it.price));
+ }
+ return {base:it.price,lines};
+}
+function sumBill(b){return Math.round((b.base+b.lines.reduce((s,x)=>s+x.value,0))*100)/100}
+function updateBill(p){
+ const cat=state.ptype,t=p.tv,cfg=settings[cat];
+ if(!cfg||!t)return;
+ const door=cat==='doorwin',pk=door?'t_price':'b_price',item=PLIB_ITEM(p.spuId);
+ const area=door?doorArea(p):1;
+ let b;
+ if(door&&t._wb){
+   if(!t._frameBill)return;
+   const source=t._frameBill;
+   const base=r2(source.rate*(source.byArea?area:1));
+   b={base,lines:source.lines.map(l=>priceLine(cfg.rules,l.key,l.name,l.price,l.autoArea?area:l.qty,l.sash?l.area:area,base))};
+ }else if(item&&item.cat===cat){
+   const opts={...plibDefaults(item),...p.libraryOptions};
+   if(door){opts.glass=t.t_glass;opts.open=t.t_open}
+   else{opts.install=t.b_install;opts.size=t.b_size}
+   for(const sp of item.specs){
+     if(sp.key==='color')opts.color=p.custom?.[state.fields.find(f=>f.label===sp.label)?.key]||p.custom?.['x_颜色']||opts.color;
+     if(!sp.options.some(o=>o.label===opts[sp.key]))opts[sp.key]=p.libraryOptions?.[sp.key]||sp.options[0].label;
+   }
+   b=catalogBill(item,opts);
+ }else{
+   const ref=door?(num(t.t_sugLib)||seriesRate(t.t_model,t.t_unit)*(t.t_unit==='㎡'?1:area)):(num(t.b_sugLib)||num(t.b_sugBase)||num(t.b_price));
+   if(!door&&!t.b_sugBase&&ref)t.b_sugBase=ref;
+   b={base:r2(ref),lines:[]};
+ }
+ for(const f of partsByCategory[cat]){
+   const name=accRaw(p,f.key).trim(),key=linkedParts[f.key]||f.key;
+   if(door&&t._wb&&t._linkedNames?.[f.key]===name)continue;
+   if(door&&t._wb&&t._linkedNames&&Object.hasOwn(t._linkedNames,f.key))b.lines=b.lines.filter(l=>l.key!==key);
+   if(!name)continue;
+   const options=door?doorParts[key]:[];
+   const unit=options?.find(o=>o.n===name||o.n.startsWith(name+'（'))?.p||0;
+   b.lines.push(priceLine(cfg.rules,key,name,unit,1,area,b.base));
+ }
+ const prev=t._bill?.suggested??t.t_sugWb??t.t_sugLib??t.b_sugLib;
+ if(!t._manual&&prev!=null&&num(t[pk])===num(prev))t._priceAuto=true;
+ b.suggested=sumBill(b);
+ t._bill=b;
+ if(t._priceAuto&&!t._manual)t[pk]=String(b.suggested);
+}
+function formulaDefinitions(cat){
+ const defs=cat==='doorwin'?piBase.filter(f=>f.source==='产品库 · 配件').map(f=>({...f,group:settings.doorwin.layout[f.key]||f.group})):
+  [{key:'size',label:'规格尺寸'},{key:'color',label:'颜色 / 表面'},{key:'install',label:'安装方式'},...partsByCategory.bath];
+ return defs.map(f=>{
+   const options=new Set(f.choices?.split('、')||[]);
+   if(cat==='doorwin')for(const o of doorParts[f.key]||[])if(!['no','none','a0','t0','c0'].includes(o.id))options.add(o.n);
+   for(const it of PLIB.filter(x=>x.cat===cat)){
+    for(const o of it.specs.find(sp=>(sp.key==='open'?'mode':sp.key)===f.key)?.options||[])options.add(o.label);
+   }
+   return {...f,options:[...options]};
+ });
+}
+function priceConfig(cat){
+ const rules=settings[cat].rules;
+ return `<section class="cfg-box" id="costRules"><h3>配件计价公式</h3>
+ <div class="cost-rule">建议销售单价 ＝ 基础销售价 ＋ 所有已选配件价格之和</div>
+ <p>按配件分别设置公式，指定款式优先。保存后用于新选品和重新打开的可编辑草稿。已提交版本和手动销售单价保留。</p>
+ <div class="cost-list">${formulaDefinitions(cat).map(f=>`<div><span><b>${esc(f.label)}</b><small>${esc(f.group||'系列规格')}</small></span><span>${esc(rules[f.key]||'单价 × 用量')}<small>${Object.keys(rules).filter(k=>k.startsWith(f.key+'|')).length?Object.keys(rules).filter(k=>k.startsWith(f.key+'|')).length+' 款单独配置':'全部款式通用'}</small></span><button class="qi-link" data-cost="${f.key}">配置</button></div>`).join('')}</div></section>`;
+}
+function editCost(key){
+ const cat=configCat,def=formulaDefinitions(cat).find(f=>f.key===key),cfg=settings[cat];
+ const draft={...cfg.rules};
+ let active=key;
+ openOrderDialog(def.label+' · 计价公式',`
+ <label>适用款式<select class="inp" id="costVariant"><option value="">全部款式（默认）</option>${def.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>
+ <p>单价取产品库配件价格或规格价差。无报价的配件单价为 0，可用固定金额 × 用量定价。</p>
+ <label>配件价格（元）<input class="inp" maxlength="90" id="costExpr" placeholder="单价 × 用量"></label>
+ <div class="cfg-rule">${['单价','用量','面积','基础价','+','−','×','÷','(',')'].map(x=>`<button type="button" data-insert="${x}">${x}</button>`).join('')}<button type="button" id="costReset">恢复默认</button></div>
+ <p>${cat==='doorwin'?'门窗工作台按单樘计算。玻璃、颜色、款式、包套、方管按面积，角铝按个，开启方式按本组活动扇总面积，五金按个数。其余用量默认 1。面积为单樘或单扇面积（㎡），选品阶段按一个计价单位估算。':'按单件或单套计算，单项配件的用量和面积默认取 1。产品数量只在行金额中乘一次。'} 除数限正数常量。</p>
+ <div class="cost-rule" id="costTrial" role="status"></div>`,'保存公式',()=>{
+   if(!check())return false;
+   cfg.rules=draft;saveSettings();renderConfig();
+ });
+ const input=$('#costExpr'),sel=$('#costVariant'),out=$('#costTrial');
+ function check(){
+   try{
+     const expr=input.value.trim(),n=partMath(expr,100,2,3,1200);
+     if(n<0||partMath(expr,0,1,1,100)<0)throw Error('配件价格不能为负数');
+     out.textContent='试算　单价 100 元，用量 2，面积 3 ㎡，基础价 1,200 元　→　'+n.toFixed(2)+' 元';
+     out.style.color='';$('#orderOK').disabled=false;
+     const fallback=active===key?'单价 × 用量':draft[key]||'单价 × 用量';
+     if(expr===fallback)delete draft[active];else draft[active]=expr;
+     return true;
+   }catch(e){out.style.color='#b42318';out.textContent=e.message;return false}
+ }
+ function loadRule(){active=key+(sel.value?'|'+sel.value:'');input.value=draft[active]||draft[key]||'单价 × 用量';check()}
+ sel.onchange=loadRule;input.oninput=check;
+ $('#costReset').onclick=()=>{delete draft[active];loadRule()};
+ $$('#orderBody [data-insert]').forEach(btn=>btn.onclick=()=>{input.setRangeText(btn.dataset.insert.replace('−','-'),input.selectionStart,input.selectionEnd,'end');input.focus();check()});
+ loadRule();
+}
+
+function plibUnitPrice(it,sel){return sumBill(catalogBill(it,sel))}
 
 /* 顶栏按钮选中态 */
 function syncPlibChrome(){
@@ -7424,6 +7436,7 @@ function addCatalogProduct(){
     toast(`本报价的产品品类为「${typeName()}」，只能加入「${plibCatName(it.cat)}」系列；请先切换品类`,'err');
     return;
   }
+  if(catalogBill(it,st.spec).lines.some(x=>x.error)){toast('配件价格异常，请联系报价配置管理员','err');return}
   const newName=String(st.newName||'').trim();
   if(newName.length>24){ toast('空间名称请控制在 24 字以内','err'); return; }
   const spaceId=spaceById(st.spaceId)?.id || (newName?ensureSpace(newName):'');
@@ -7486,6 +7499,7 @@ function addCatalogProduct(){
     };
     syncMirror(p);
   }
+  p.tv._priceAuto=true;updateBill(p);
   state.products.push(p);
   state.collapsed.delete(spaceId);
   state.selected.clear();
@@ -7648,19 +7662,6 @@ function updateGroups(){
 }
 
 $('#listArea').addEventListener('click',e=>{
-  const preset=e.target.closest('[data-apply-group]');
-  if(preset){
-    const product=state.products.find(p=>p.id===preset.dataset.product);
-    if(!product) return;
-    const [,fields]=partGroups(product)[Number(preset.dataset.applyGroup)];
-    const defaults=settings[state.ptype].defaults;
-    product.acc ||= {};
-    for(const field of fields){
-      if(defaults[field.key]&&!accRaw(product,field.key).trim()) product.acc[field.key]=defaults[field.key];
-    }
-    renderList();
-    return;
-  }
   if(suppressClick) return;   /* 拖拽结束后紧跟的 click 忽略 */
   /* 空空间：加产品 / 删除空空间 */
   const addSp=e.target.closest('[data-addspace]');
@@ -7698,7 +7699,7 @@ $('#listArea').addEventListener('click',e=>{
   if(act){
     const host=act.closest('[data-pid]');
     const id=host?host.dataset.pid:null;
-    if(act.dataset.act==='wb'&&id) openWorkbench(id);
+    if(act.dataset.act==='wb'&&id) openWorkbench(id,act.hasAttribute('data-wb-parts'));
     if(act.dataset.act==='dup'&&id) dupProduct(id);
     if(act.dataset.act==='del'&&id) delProduct(id);
     return;
@@ -7709,17 +7710,6 @@ $('#listArea').addEventListener('click',e=>{
 
 $('#listArea').addEventListener('input',e=>{
   const el=e.target;
-  /* 更多配件：写进产品 acc，只更新标题上的已填数量 */
-  if(el.dataset&&el.dataset.acc){
-    const ap=state.products.find(x=>x.id===el.dataset.acc); if(!ap) return;
-    if(!ap.acc) ap.acc=accDefaults();
-    ap.acc[el.dataset.ak]=el.value;
-    const n=accCount(ap);
-    $$(`[data-acc-count="${ap.id}"]`).forEach(b=>{
-      b.textContent=n?n+' 项':''; b.hidden=!n;
-    });
-    return;
-  }
   if(!el.dataset||!el.dataset.pid) return;
   if(el.tagName==='SELECT') return;   /* 下拉由 change 处理 */
   const p=state.products.find(x=>x.id===el.dataset.pid);if(!p)return;
@@ -7729,10 +7719,11 @@ $('#listArea').addEventListener('input',e=>{
   if(cell) cell.classList.remove('bad');
   /* 品类字段：改价就不再跟随建议价 */
   if(f.source==='type'){
-    if(fIsPrice(f)) p.tv._priceAuto=false;
+    if(fIsPrice(f)){p.tv._manual=el.value!=='';p.tv._priceAuto=!p.tv._manual}
     refreshTyped(p);
     return;
   }
+  if(f.label==='颜色'||f.label==='颜色 / 表面')refreshTyped(p);
   if(f.key==='qty'||f.key==='price'||f.key==='discount'||f.key==='amount'){
     syncCard(p);updateGroups();renderSummary();
   }
@@ -7773,7 +7764,7 @@ $('#listArea').addEventListener('change',e=>{
   if(f.source==='type'){
     if(k===typeKeys().unit){
       /* 计价单位影响建议价与自动数量 */
-      p.tv._priceAuto=true;
+      p.tv._priceAuto=!p.tv._manual;
     }
     refreshTyped(p);
   }
@@ -7887,7 +7878,7 @@ $('#modal-fields').addEventListener('click',e=>{
     const f=state.fields.find(x=>x.key===k);
     /* 当前计价公式正在用这个字段时不允许删除，否则总价会静默变成 0 */
     if(f&&fxVars(state.formula.expr).includes(f.label)){
-      toast(`当前计价公式正在使用「${f.label}」，请先切换公式再删除`,'err');return;
+      toast(`当前计价公式正在使用「${f.label}」，暂不支持删除`,'err');return;
     }
     state.fields=state.fields.filter(f=>f.key!==k);
     state.products.forEach(p=>{delete p.custom[k];});
@@ -8052,6 +8043,7 @@ function validate(){
   const errs=[];
   state.products.forEach((p,i)=>{
     const miss=[];
+    if(p.tv?._bill?.lines.some(x=>x.error))miss.push('配件计算异常');
     if(!p.spaceId) miss.push('所属空间');   /* 空间是归属关系，不在 fields 里 */
     /* 类型行按类型字段校验，通用行按通用字段校验 */
     fieldsOf(p).forEach(f=>{
@@ -8080,6 +8072,7 @@ function doSubmit(){
   state.showErrors=true;
   renderList();
   const errs=validate();
+  if(state.products.some(p=>p.tv?._bill?.lines.some(l=>l.error)))return toast('配件价格异常，请检查用量或联系报价配置管理员','err');
   if(errs.length){
     const first=errs[0];
     const card=$(`.pcard[data-pid="${first.p.id}"]`);
@@ -8234,163 +8227,6 @@ $$('.seg button[data-view]').forEach(b=>{
     state.view=b.dataset.view;
     renderList();
   };
-});
-
-function renderPricingUI(){
-  const typed=isTyped();
-  const fx=state.formula||defaultFormula();
-  const chip=$('#fxChipText');
-  if(chip) chip.textContent=fxNorm(fx.expr).replace(/\*/g,'×');
-  const btn=$('#btnFormula');
-  if(btn){
-    btn.classList.toggle('off',state.pricing==='fixed');
-    btn.title=state.pricing==='fixed'?'预设计价公式 / 自定义公式（一口价模式下不生效）':'预设计价公式 / 自定义公式';
-  }
-  const h=$('#modeHint');
-  if(h) h.innerHTML = typed
-    ? `整单按 <b>${typeName()}</b> 品类规则计价`
-    : (state.pricing==='fixed'
-        ? '总价直接录入 · <b>折扣反算</b>'
-        : '× <b>折扣</b>');
-}
-
-/* ==================== 计价公式：弹窗 ==================== */
-function findFormula(id){
-  return FX_PRESETS.find(f=>f.id===id)||state.customFormulas.find(f=>f.id===id)||null;
-}
-function fxItemHTML(f){
-  const active=state.formula&&state.formula.id===f.id;
-  const picked=state.fxPick&&state.fxPick.id===f.id;
-  const vars=fxVars(f.expr).map(l=>{
-    const has=!!fxFieldOf(l);
-    return `<i class="${has?'ok':'miss'}" title="${has?'当前报价单已有该字段':'当前报价单缺少该字段'}">${esc(l)}${has?'':' ?'}</i>`;
-  }).join('');
-  return `<button class="fx-item ${picked?'on':''}" data-fx="${esc(f.id)}" title="${esc(f.desc||'')}">
-    <span class="fx-rd"></span>
-    <span class="fx-in">
-      <span class="fx-nm">${esc(f.name)}${active?'<em class="fx-cur">使用中</em>':''}</span>
-      <span class="fx-ex">总价 = ${esc(fxPretty(f.expr))}</span>
-      <span class="fx-vars">${vars}</span>
-    </span>
-    ${f.custom?`<span class="fx-del" data-fxdel="${esc(f.id)}" title="删除该公式">✕</span>`:''}
-  </button>`;
-}
-function renderFxVarPick(){
-  const box=$('#fxVarPick'); if(!box) return;
-  [...box.querySelectorAll('[data-fxvar]')].forEach(n=>n.remove());
-  FX_VARS.forEach(v=>{
-    const b=document.createElement('button');
-    b.type='button'; b.dataset.fxvar=v.label; b.textContent=v.label;
-    box.appendChild(b);
-  });
-}
-function renderFormulaModal(){
-  const sc=$('#fxScope');
-  if(sc) sc.textContent=state.pricing==='formula'?'当前：公式模式':'当前：一口价模式';
-  $('#fxPresets').innerHTML=FX_PRESETS.map(fxItemHTML).join('');
-  $('#fxCustoms').innerHTML=state.customFormulas.length
-    ? state.customFormulas.map(fxItemHTML).join('')
-    : '<div class="fx-empty">还没有自定义公式。在下方填写名称与表达式即可保存——保存时不校验字段，使用时才校验。</div>';
-  const f=state.fxPick;
-  const active=!!(f&&state.formula&&state.formula.id===f.id);
-  const btn=$('#btnFxUse');
-  if(btn){
-    btn.disabled=!f||active;
-    btn.textContent=!f?'使用该公式':(active?'当前使用中':`使用「${f.name}」`);
-  }
-  renderFxVarPick();
-}
-function openFormulaModal(){
-  state.pendingFormula=null;
-  state.fxPick={...state.formula};
-  $('#fxName').value=''; $('#fxExpr').value='';
-  renderFormulaModal();
-  openModal('modal-formula');
-}
-function applyFormula(f,added){
-  state.formula={id:f.id,name:f.name,expr:f.expr,custom:!!f.custom};
-  state.showErrors=false;
-  renderPricingUI();
-  renderAll();
-  const addTxt=(added&&added.length)?`，新增必填字段：${added.join('、')}`:'';
-  toast(`已切换计价公式：${fxPretty(f.expr)}${addTxt}`+(state.pricing==='fixed'?'（一口价模式下不生效）':''),'ok');
-}
-/* 选择使用前才校验字段：缺字段先确认 */
-function useFormula(f){
-  const miss=fxMissing(f.expr);
-  if(miss.length){ state.pendingFormula={f,miss}; openFxNeed(f,miss); return; }
-  applyFormula(f,[]);
-}
-function openFxNeed(f,miss){
-  $('#fxNeedBody').innerHTML=`
-    <div class="diff-hero">
-      <h4>「${esc(f.name)}」缺少 ${miss.length} 个字段</h4>
-      <p>总价 = ${esc(fxPretty(f.expr))}</p>
-    </div>
-    <div class="diff-box">
-      <div class="dt">将为报价单新增并设为必填<span class="n">${miss.length}</span></div>
-      <div class="chips">${miss.map(l=>`<span class="chip new">${esc(l)}</span>`).join('')}</div>
-      <div class="dl">这些字段为数字类型、全产品共用；已有产品该字段为空，需补填后才能提交。确认后立即切换公式并按新公式重算总价。</div>
-    </div>`;
-  $('#fxNeedFoot').innerHTML=`<button class="btn outline" data-close>取消</button>
-    <button class="btn primary" id="fxNeedOk">新增 ${miss.length} 个字段并使用</button>`;
-  $('#fxNeedOk').onclick=()=>{
-    const pend=state.pendingFormula; state.pendingFormula=null;
-    closeModal($('#modal-fxneed'));
-    if(!pend) return;
-    const added=fxEnsureFields(pend.f.expr).map(a=>a.label);
-    applyFormula(pend.f,added);
-  };
-  openModal('modal-fxneed');
-}
-$('#btnFormula').onclick=openFormulaModal;
-$('#btnFxUse').onclick=()=>{
-  const f=state.fxPick; if(!f) return;
-  if(state.formula&&state.formula.id===f.id){ toast('该公式已在使用中'); return; }
-  closeModal($('#modal-formula'));
-  useFormula(f);
-};
-$('#btnFxSave').onclick=()=>{
-  const name=$('#fxName').value.trim();
-  const expr=$('#fxExpr').value.trim();
-  if(!name){ toast('请给公式起个名字','err'); return; }
-  if(name.length>16){ toast('公式名称请控制在 16 字以内','err'); return; }
-  if([...FX_PRESETS,...state.customFormulas].some(f=>f.name===name)){ toast(`已有同名公式「${name}」`,'err'); return; }
-  const err=fxCheck(expr);   /* 只校验语法，不校验字段 */
-  if(err){ toast(err,'err'); return; }
-  const f={id:'fx'+Date.now().toString(36),name,expr:fxNorm(expr),custom:true};
-  state.customFormulas.unshift(f);
-  state.fxPick=f;
-  $('#fxName').value=''; $('#fxExpr').value='';
-  renderFormulaModal();
-  toast(`已保存公式「${name}」，点「使用该公式」后生效`,'ok');
-};
-$('#modal-formula').addEventListener('click',e=>{
-  const del=e.target.closest('[data-fxdel]');
-  if(del){
-    const id=del.dataset.fxdel;
-    if(state.formula&&state.formula.id===id){ toast('正在使用该公式，请先切换到其他公式','err'); return; }
-    state.customFormulas=state.customFormulas.filter(f=>f.id!==id);
-    if(state.fxPick&&state.fxPick.id===id) state.fxPick={...state.formula};
-    renderFormulaModal();
-    toast('已删除自定义公式');
-    return;
-  }
-  const vb=e.target.closest('[data-fxvar]');
-  if(vb){
-    const inp=$('#fxExpr');
-    inp.value=(inp.value||'')+vb.dataset.fxvar;
-    inp.focus();
-    return;
-  }
-  const it=e.target.closest('[data-fx]');
-  if(it){
-    const f=findFormula(it.dataset.fx);
-    if(f){ state.fxPick=f; renderFormulaModal(); }
-  }
-});
-$('#fxExpr').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){ e.preventDefault(); $('#btnFxSave').click(); }
 });
 
 $('#searchInput').addEventListener('input',e=>{
@@ -9018,8 +8854,8 @@ try{ savedSettings=JSON.parse(localStorage.getItem(configStorage)||'{}')||{}; }c
 for(const cat of ['doorwin','bath']){
   const saved=savedSettings[cat]||{};
   settings[cat]={
-    layout:saved.layout||{},parameters:saved.parameters||[],
-    mode:saved.mode||(cat==='doorwin'?'all':'none'),
+    rules:saved.rules||{},layout:saved.layout||{},parameters:saved.parameters||[],
+    mode:saved.mode||'all',
     overrides:saved.overrides||{},groups:saved.groups||{},defaults:saved.defaults||{},
     sale:saved.sale||[],buy:saved.buy||[]
   };
@@ -9063,6 +8899,7 @@ function renderConfig(){
   const available=products.filter(it=>!cfg.overrides[it.id]);
   const groups=partsByCategory[cat].map(f=>cfg.groups[f.key]||f.group);
   $('#cfgBody').innerHTML=`
+    ${priceConfig(cat)}
     <section class="cfg-box"><h3>SPU 工作台</h3>
       <p>按品类设置报价单中的工作台入口。单独设置的产品系列优先使用自己的规则。</p>
       <div class="cfg-rule"><b>默认显示规则</b><select class="inp" id="cfgMode">${options(modes,cfg.mode)}</select></div>
@@ -9073,7 +8910,7 @@ function renderConfig(){
       <select class="inp" id="cfgAction" aria-label="单独显示规则"><option value="all">显示</option><option value="none">隐藏</option></select><button id="addRule">＋ 添加规则</button></div>`:''}
     </section>
     ${cat==='doorwin'?piConfig():''}
-    <section class="cfg-box"><h3>报价单 · 更多配件归类</h3><p>为各配件填写组名并选择默认款式。在报价单「更多配件」中可按组填入空白项，已选款式会随组合导出。</p>
+    <section class="cfg-box"><h3>报价单 · 更多配件归类</h3><p>为各配件填写组名并选择默认款式。产品卡片仅展示已保存的配件，请在工作台中修改。已选款式会随组合导出。</p>
       <datalist id="groupNames">${[...new Set(groups)].map(g=>`<option value="${esc(g)}"></option>`).join('')}</datalist>
       <div class="part-config">${partsByCategory[cat].map((f,i)=>`<label><span>${f.label}</span>
         <input class="inp" aria-label="${f.label}组名" data-group-key="${f.key}" maxlength="24" list="groupNames" value="${esc(groups[i])}">
@@ -9116,6 +8953,7 @@ $('#cfgBody').onchange=e=>{
 };
 $('#cfgBody').onclick=e=>{
   const cfg=settings[configCat];
+  if(e.target.dataset.cost)return editCost(e.target.dataset.cost);
   if(e.target.id==='piAdd')return addPiField();
   if(e.target.id==='addRule'){
     const id=$('#cfgSpu').value;
@@ -9138,7 +8976,15 @@ function openOrderDialog(title,html,action,onConfirm){
   };
   dialog.showModal();
 }
-function openBathWorkbench(p){
+function openBathWorkbench(p,focusParts=false){
+  const parts=partGroups(p).map(([group,fields])=>`<h4>${esc(group)}</h4><div class="cfg-row">${fields.map(f=>{
+    const val=accRaw(p,f.key);
+    const opts=[...new Set(['',...f.choices.split('、'),val])];
+    return `<label><span>${esc(f.label)}</span><select class="inp" data-bath-part="${f.key}">${opts.map(v=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(v||'不选')}</option>`).join('')}</select></label>`;
+  }).join('')}</div>`).join('');
+  const defaults=settings.bath.defaults;
+  const controls=()=>$$('#bathEditor [data-bath-part]');
+  const readParts=()=>({...p.acc,...Object.fromEntries(controls().map(el=>[el.dataset.bathPart,el.value]))});
   const fields=TYPE_FIELDS.bath.filter(f=>f.type!=='calc'&&f.type!=='auto');
   const html=fields.map(f=>{
     const v=tvRaw(p,f.key);
@@ -9147,15 +8993,28 @@ function openBathWorkbench(p){
       `<input class="inp" name="${f.key}" value="${esc(v)}" ${numeric?'type="number" min="0" step="any"':''}>`;
     return `<label><span>${f.label}</span>${control}</label>`;
   }).join('');
-  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div class="cfg-row">${html}</div><p id="bathTotal"></p>`,'确认并保存',()=>{
-    Object.assign(p.tv,Object.fromEntries(new FormData($('#orderForm'))),{_priceAuto:false});
+  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div id="bathEditor"><div class="cfg-row">${html}</div>${parts}${Object.values(defaults).some(Boolean)?'<button type="button" id="bathDefaults">为空白项填入默认配件</button>':''}<p id="bathTotal"></p></div>`,'确认并保存',()=>{
+    const data=Object.fromEntries(new FormData($('#orderForm')));
+    if(!canWork(currentQuote))return false;
+    p.acc=readParts();
+    if(accCount(p))state.accOpen.add(p.id);
+    if(num(data.b_price)!==num(p.tv.b_price))p.tv._manual=true;
+    Object.assign(p.tv,data,{_priceAuto:!p.tv._manual});updateBill(p);
     syncMirror(p);renderAll();
   });
   const update=()=>{
     const values=Object.fromEntries(new FormData($('#orderForm')));
-    $('#bathTotal').textContent='销售金额 '+fmt(tvCalc({tv:values}).amt);
+    const test={...p,acc:readParts(),tv:{...p.tv,...values}};
+    if(num(values.b_price)!==num(p.tv.b_price)){test.tv._manual=true;test.tv._priceAuto=false}
+    updateBill(test);
+    $('#bathTotal').textContent='建议销售单价 '+fmt(tvCalc(test).sugg)+'　销售金额 '+fmt(tvCalc(test).amt);
   };
-  $('#orderBody .cfg-row').oninput=update;
+  $('#bathEditor').oninput=update;
+  if($('#bathDefaults'))$('#bathDefaults').onclick=()=>{
+    for(const el of controls())if(!el.value)el.value=defaults[el.dataset.bathPart]||'';
+    update();
+  };
+  if(focusParts)controls()[0]?.focus();
   update();
 }
 function orderColumns(kind){
@@ -9524,6 +9383,7 @@ function enterQuote(q,origin){
   quoteOrigin=origin;
   currentQuote=q;
   Object.assign(state,newQuoteState(),histClone(access==='view'&&lastVersion(q)?lastVersion(q).data:q.data));
+  if(canWork(q))state.products.forEach(updateBill);
   state.savedAt=state.savedAt?new Date(state.savedAt):null;
   for(const product of state.products) uid=Math.max(uid,Number(product.id.match(/^p(\d+)$/)?.[1])||0);
   for(const space of state.spaces) spaceUid=Math.max(spaceUid,Number(space.id.match(/^s(\d+)$/)?.[1])||0);
@@ -9672,7 +9532,7 @@ window.addEventListener('pagehide',()=>{
   readQuotes();
   renderAssistants();
   renderInfo();
-  renderPricingUI();
+  
   renderOppList();
   renderSummary();
   renderHistory();
