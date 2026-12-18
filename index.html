@@ -1550,7 +1550,7 @@ body{padding-left:var(--rail)}
       <button class="btn primary" id="flowModify">修改报价</button>
       <button class="btn primary" id="btnSubmit" data-page-node-id="BWCIsBGcMxTZlVix8LdAMO">提交报价</button>
       <details id="flowMore"><summary class="btn outline">更多 ▾</summary><div>
-        <button id="flowCopy">复制为新草稿</button><button id="flowDetach">解除绑定</button><button id="flowDelete">删除草稿</button>
+        <button id="flowCopy">复制为新草稿</button><button id="flowDelete">删除草稿</button>
       </div></details>
     </div>
   </div>
@@ -6679,7 +6679,7 @@ function renderOppList(){
   const blocked=locked||linked.length>0;
   $('#btnBindDraft').hidden=blocked;
   $('#btnNewDraft').hidden=!linked.length&&locked;
-  $('#oppQuoteAction').textContent=linked.length>1?'处理重复关联':
+  $('#oppQuoteAction').textContent=linked.length>1?'查看关联异常':
     linked.length?(canWork(linked[0])?'编辑报价':'查看报价'):'新增草稿报价';
   const n=rows.length;
   const cnt=$('#oppCount'); if(cnt) cnt.textContent=n;
@@ -9196,7 +9196,7 @@ function paintFlow(){
  $('#exportSale').textContent=rev?'导出销售单 · '+versionName(v):'导出销售单';
  $('#exportBuy').textContent=rev?'导出采购单 · '+versionName(v):'导出采购单';
  show('btnPlib',work);show('btnSave',work);show('btnSubmit',work);
- show('flowBind',draft&&!bound);show('flowDetach',draft&&bound);show('flowDelete',draft);
+ show('flowBind',draft&&!bound);show('flowDelete',draft&&!bound);
  show('flowModify',p==='submitted'&&accessTo(q)==='edit');show('flowDiscard',rev);
  show('flowHistory',v);show('exportSale',v);show('exportBuy',v);
  $('#btnSubmit').disabled=!bound;
@@ -9205,7 +9205,7 @@ function paintFlow(){
  $('#qStatus').className='qi-status '+(p==='draft'&&bound?'bound':p);
  $('#qStatus').textContent=lifeLabels[p]+(v?' · '+versionName(v):'');
  $('#quoteLinkState').textContent=bound?'已绑定商机 · '+q.oppId+' · '+getOppStatus():'未绑定商机';
- const hint=p==='locked'?'关联商机已备货，当前报价不可编辑。':!work&&p!=='submitted'?'当前报价仅可查看。':!bound?'请先绑定商机，再提交正式报价。':draft?'已绑定商机，提交后将生成首个正式版本。':rev?'当前正在编辑草稿，导出使用最近一次正式提交的版本。':'当前为正式报价，修改时会创建工作草稿。';
+ const hint=p==='locked'?'关联商机已备货，当前报价不可编辑。':!work&&p!=='submitted'?'当前报价仅可查看。':!bound?'请先绑定商机，再提交正式报价。':draft?'已绑定商机，无法解除绑定。提交后将生成首个正式版本。':rev?'当前正在编辑草稿，导出使用最近一次正式提交的版本。':'当前为正式报价，修改时会创建工作草稿。';
  $('#flowNote').innerHTML=`<span>${hint}</span>${v?`<b>${versionName(v)}　${money(v.total,v.data.currency)}</b><span class="sync-${v.sync}">ERP 模拟同步 · ${syncLabels[v.sync]}</span>${['failed','pending'].includes(v.sync)&&accessTo(q)==='edit'?'<button id="retrySync">'+(v.sync==='failed'?'重新同步':'模拟同步')+'</button>':''}`:''}`;
  $('#formalBody').innerHTML=work?'':`<h3>${v?'正式报价明细 · '+versionName(v):'报价明细'}</h3>${itemTable(v?.data||q.data)}`;
  $('.qb-note').textContent=rev?'当前草稿金额':work?'当前报价金额':'只读';
@@ -9244,20 +9244,19 @@ function revise(q,origin){
 function draftAction(action){
  const q=currentQuote;if(!canWork(q))return;
  const discard=action==='discard',del=action==='delete';
- if(discard!==(q.data.status==='revising'))return;
- const title=discard?'放弃本次修改':del?'删除草稿':'解除绑定';
- openOrderDialog(title,`<p>${discard?'未提交的改动将被丢弃，恢复最新正式报价。':del?'草稿将移入回收站并解除商机关联，恢复时为未绑定草稿。':'保留草稿内容并解除与当前商机的关联。'}</p>`,title,()=>{
-   if(!canWork(currentQuote)||q.id!==currentQuote.id)return false;
+ const allowed=row=>canWork(row)&&(discard?row.data.status==='revising'&&!!lastVersion(row):
+   del&&!row.oppId&&row.data.status==='draft'&&!lastVersion(row));
+ if(!allowed(q))return;
+ const title=discard?'放弃本次修改':'删除草稿';
+ const message=discard?'未提交的改动将被丢弃，恢复最新正式报价。':'草稿将移入回收站，可在报价列表中恢复。';
+ openOrderDialog(title,'<p>'+message+'</p>',title,()=>{
+   if(!allowed(currentQuote)||q.id!==currentQuote.id)return false;
    if(!discard&&!captureQuote())return false;
    const v=lastVersion(q);
    const next=discard?{...currentQuote,data:{...histClone(v.data),history:q.data.history||[],status:'submitted'},total:v.total}:
-     {...currentQuote,oppId:null,deleted:del,updated:Date.now()};
+     {...currentQuote,deleted:true};
    next.updated=Date.now();
-   if(!discard){
-     next.data=histClone(next.data);
-     syncProjectSpaces(next.data,null);
-   }
-   if(!writeQuote(next,!discard))return false;
+   if(!writeQuote(next))return false;
    if(del){currentQuote=null;resetFilters();goPage('page-quotes')}
    else enterQuote(next,quoteOrigin);
  });
@@ -9320,32 +9319,9 @@ function updateOpportunity(){
     });
   $('#orderDialog').classList.add('compact');
 }
-function resolveLinks(){
-  const rows=relatedQuotes();
-  if(rows.length<2) return;
-  if(rows.some(q=>accessTo(q)!=='edit')) return toast('需要所有关联报价的编辑权限才能处理','err');
-  openOrderDialog('请选择该商机保留的报价单',`
-    <p>旧版中有多份报价关联了 ${esc(OPP.id)}。请选择一份保留关联，其余报价将转为未绑定，产品和历史版本均会保留。</p>
-    ${rows.map(q=>`<label style="display:block;padding:10px 0"><input type="radio" name="keep" required value="${esc(q.id)}"> ${esc(q.id)} · ${esc(PTYPE_NAME[q.data.ptype]||'未指定')} · ${fmt(q.total)} · ${histClock(q.updated)}</label>`).join('')}`,'确认保留',()=>{
-    const keep=$('#orderBody input:checked')?.value;
-    if(!keep) return false;
-    opportunityAction(()=>{
-      const latest=relatedQuotes();
-      if(latest.length!==rows.length||latest.some(q=>!rows.some(old=>old.id===q.id&&old.revision===q.revision)||accessTo(q)!=='edit')){
-        return toast('关联记录有更新，请重新选择','err');
-      }
-      for(const q of latest){
-        if(q.id===keep) continue;
-        const detached={...q,oppId:null,updated:Date.now()};
-        if(!writeQuote(detached,true)) return;
-        if(currentQuote?.id===q.id) currentQuote=detached;
-      }
-    });
-  });
-}
 function openRelated(){
   const rows=relatedQuotes();
-  if(rows.length>1) return resolveLinks();
+  if(rows.length>1) return toast('存在多份历史关联报价，请联系管理员核查。可在报价列表中查看。','err');
   if(rows.length===1){
     if(!accessTo(rows[0])) return toast('该商机已有关联报价，当前用户无查看权限','err');
     return enterQuote(rows[0],'page-opp');
@@ -9408,7 +9384,7 @@ function readQuotes(){
     }
   }catch{ toast('本地存储不可用，报价仅在当前页面有效','err'); }
 }
-function writeQuote(q,resolveDuplicate=false){
+function writeQuote(q){
   const prior=quoteRecords.get(q.id);
   if(q.oppId && (prior?.oppId?prior.data.ptype!==q.data.ptype:PTYPE_NAME[q.data.ptype]!==OPP.category)){
     rejectCategoryChange();
@@ -9422,7 +9398,10 @@ function writeQuote(q,resolveDuplicate=false){
   const key=quotePrefix+q.id;
   try{
     const existing=JSON.parse(localStorage.getItem(key)||'null');
-    if(existing?.oppId&&existing.oppId!==q.oppId&&!resolveDuplicate) return false;
+    if((prior?.oppId&&prior.oppId!==q.oppId)||(existing?.oppId&&existing.oppId!==q.oppId)||(q.oppId&&q.deleted)){
+      toast('已绑定的报价不能解除绑定、更换商机或删除','err');
+      return false;
+    }
     if(existing&&existing.revision!==q.revision){
       toast('另一窗口已更新这份报价，请刷新后查看最新版本','err');
       return false;
@@ -9548,7 +9527,7 @@ function bindDraft(id){
   openOrderDialog('绑定商机',`
     <p>${esc(OPP.id)} · ${esc(OPP.project)} · ${esc(OPP.category)}</p>
     <label>报价草稿<select class="inp" id="bindChoice">${matches.map(q=>`<option value="${esc(q.id)}">${esc(q.id)} · ${fmt(q.total)}</option>`).join('')}</select></label>
-    <p>绑定后产品品类将锁定，其他报价内容仍可编辑。商机已备货时只可查看。每个商机限一份报价，首次提交前可解除绑定。</p>`,'确认绑定',()=>{
+    <p>绑定后产品品类将锁定，其他报价内容仍可编辑。商机已备货时只可查看。每个商机限一份报价，确认后无法解除绑定或删除已绑定草稿。</p>`,'确认绑定',()=>{
       const chosen=$('#bindChoice').value;
       opportunityAction(()=>{
         if(!canLink()) return;
@@ -9583,7 +9562,7 @@ $('#quoteRows').onclick=e=>{
  if(!q||!accessTo(q))return;
  const a=e.target.dataset.action;
  if(a==='restore'&&q.deleted&&accessTo(q)==='edit'){
-   if(persistFlow({...q,deleted:false,oppId:null})){resetFilters();toast('已恢复为未绑定草稿','ok')}
+   if(persistFlow({...q,deleted:false})){resetFilters();toast('已恢复草稿','ok')}
    return;
  }
  if(q.deleted)return;
@@ -9603,7 +9582,7 @@ $('#flowCopy').onclick=()=>{
 $('#flowHistory').onclick=versionHistory;
 $('#flowDiscard').onclick=()=>draftAction('discard');
 $('#flowDelete').onclick=()=>draftAction('delete');
-$('#flowDetach').onclick=()=>draftAction('detach');
+
 document.addEventListener('click',e=>{
  if(!e.target.closest('#flowMore summary'))$('#flowMore').open=false;
 });
