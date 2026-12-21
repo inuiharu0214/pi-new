@@ -357,6 +357,9 @@ table.opp-t td{
 .pc-more.open .acc-grid{display:grid}
 .acc-f{display:flex;flex-direction:column;gap:4px;min-width:0}
 .acc-f .fl{margin:0}
+.ask-summary{margin:0 14px 10px;padding:9px 12px;border-radius:6px;display:flex;align-items:center;gap:12px;background:#fff7e8;color:#924800;font-size:12px}
+.ask-summary div{display:flex;flex-wrap:wrap;gap:6px 18px;flex:1}
+.ask-summary button{color:var(--brand);font-weight:600}
 .acc-value{font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
 .acc-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink3);font-size:12px}
 .acc-note button,#bathDefaults{color:var(--brand);font-weight:600;padding:5px 0}
@@ -1200,12 +1203,87 @@ body{padding-left:var(--rail)}
 #cfgStatus{margin-left:auto;color:var(--ink2);font-size:13px}
 .cfg-box,.order-dialog{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
 .cfg-box{margin-bottom:16px}
+#groupBoard h2{margin:0}
+#groupBoard [data-pool=add]{background:var(--brand);color:white;padding:8px 14px;border-radius:6px}
+.pool-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
+.bank-wrap{position:sticky;top:136px;border:1px solid #dee6f1;border-radius:9px;padding:10px 6px 6px;background:#f7f9fc}
+#poolFilter{width:calc(100% - 8px);margin:0 4px 6px;font-size:13px;height:34px}
+.field-bank{max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:thin}
+.field-bank b{display:block;font-size:12px;padding:10px 8px 6px;color:#516886}
+.buckets{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start}
+.bucket{border:1px solid #dce4ef;border-radius:9px;background:white;min-width:0}
+.bucket-head,.pool-item{display:flex;align-items:center;gap:7px;padding:8px 10px;cursor:grab;font-size:13px}
+.pool-item[hidden]{display:none}
+.pool-item span:nth-child(2),.bucket-head strong{flex:1;overflow-wrap:anywhere}
+.bucket-head{background:#f2f6fc;border-radius:9px 9px 0 0;padding:12px 10px;font-size:14px}
+.pool-grip{color:#9caec6;font-size:17px;line-height:1}
+#groupBoard small{color:#6b7f99;font-size:11px;font-weight:400}
+.pool-item span small{display:block}
+.pool-item>small{background:#f2f5fa;padding:2px 6px;border-radius:4px}
+#groupBoard small.own{color:#1168bd;background:#e9f3ff}
+.bucket-body{padding:5px;min-height:62px}
+.pool-item{border-radius:5px;min-height:37px}
+.bucket-body .pool-item+.pool-item{border-top:1px solid #f0f3f8}
+.pool-item:hover{background:#eef5ff}
+#groupBoard button{font-size:12px;color:#516987;white-space:nowrap;padding:3px 2px}
+#groupBoard button:hover{color:#146fea}
+#groupBoard button[data-pool=delete]:hover{color:#c22}
+#groupBoard button[data-pool=move],#groupBoard button[data-pool=order]{font-size:16px}
+#groupBoard .dragging{opacity:.42}
+.drop-mark{outline:2px solid #79aeff;background:#f3f8ff}
+.drop-before{box-shadow:0 -3px #1677ff}
+.drop-after{box-shadow:0 3px #1677ff}
+.drop-empty{text-align:center;border:1px dashed #ccd9ea;padding:18px 0;color:#71819a;font-size:13px;border-radius:6px}
+#orderBody :is(#poolName,#newParent,#newIndex){width:100%;height:38px;margin:8px 0 12px;display:block}
+#bathEditor output{padding:8px;color:#345}
+@media(max-width:820px){.pool-layout{grid-template-columns:1fr}.bank-wrap{position:static}.field-bank{max-height:175px}}
+.pool-tags [draggable],.pool-list summary[draggable]{cursor:grab}.pool-tags [draggable]:hover{background:#deecff}.pool-layout .pool-item,.bucket-head{user-select:none}.pool-layout .pool-item:active,.bucket-head:active{cursor:grabbing}
+.cfg{padding-top:0}
+.cfg-dock{position:sticky;top:58px;z-index:12;background:var(--bg,#f5f7fa);padding:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cfg-dock .cfg-tabs{margin:0;border:none}
+.cfg-dock nav{display:flex;align-items:center;border-left:1px solid #d4dce8;padding-left:16px;gap:5px}
+.cfg-dock nav button{font-size:13px;padding:7px 13px;border-radius:6px;color:#52627b}
+.cfg-dock nav button:hover{background:white}
+.cfg-dock nav [aria-current]{background:#e3eeff;color:#125fc6;font-weight:600}
+.cfg-stage{outline:none;display:flow-root}
+.cfg-stage:last-child{min-height:calc(100vh - 100px)}
+.cfg-stage h2{font-size:18px;margin:6px 0 14px;font-weight:600}
+.pool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.pool-list details{border:1px solid #e1e8f1;border-radius:7px;align-self:start;overflow:hidden;background:white}
+.pool-list summary{display:flex;align-items:center;cursor:pointer;font-size:13px;gap:6px;padding:11px 12px;list-style:none}
+.pool-list summary::after{content:'›';color:#70829c;font-size:17px;line-height:14px}
+.pool-list details[open] summary::after{transform:rotate(90deg)}
+.pool-list summary:hover,.pool-list details[open] summary{background:#f4f8ff}
+.pool-list summary small{margin-left:auto;color:#697c94;font-size:12px}
+.pool-list ul{list-style:none;margin:0;padding:4px 12px 8px;max-height:210px;overflow:auto}
+.pool-list li{padding:6px 0;border-top:1px solid var(--line2);font-size:12px;overflow-wrap:anywhere}
+.pool-list em{font-size:11px;color:#98500a;background:#fff3da;border-radius:4px;font-style:normal;padding:2px 4px}
+.pool-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pool-tags span{border-radius:5px;background:#f1f5fa;padding:7px 10px;font-size:13px;overflow-wrap:anywhere}
+.pool-tags small,.cfg-box h3 small{font-size:12px;color:#62748c;margin-left:6px;font-weight:400}
+.pool-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pool-head button{font-size:13px;color:var(--brand)}
+.cfg-box.catalog{padding:16px 20px}
+.catalog>summary{cursor:pointer;font-size:14px;font-weight:600}
+.catalog>summary small{font-size:12px;font-weight:400;color:#68788b;margin-left:8px}
+.catalog .pool-tags{margin-bottom:0}
+#costRules select{width:100%;min-width:0}
+#costRules .cost-list>div{grid-template-columns:minmax(100px,1fr) 1.35fr}
+#costRules h4{margin:20px 0 6px;color:#53637a;font-size:13px}
+#groupBoard .pool-head h2{margin:0}
+#groupBoard .pool-head button{border:1px solid #bed8ff;padding:7px 12px;border-radius:6px}
+#cfgBody .cfg-rule .inp{min-width:min(135px,100%)}
+#cfgBody .part-config label{font-size:13px}
+#cfgBody .cfg-box{overflow-wrap:anywhere}
+@media(max-width:800px){.cfg-dock nav{border:0;padding:0}.cfg-dock{gap:5px}.cfg-dock nav button{padding:6px 8px}.cfg-pair{grid-template-columns:1fr}}
+
 .cost-rule{margin:12px 0;padding:11px 14px;background:#edf5ff;color:#175076;border-radius:6px;font-size:14px}
 .cost-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:0 24px}
 .cost-list>div{display:grid;align-items:center;grid-template-columns:1fr 1.4fr auto;gap:10px;padding:10px 4px;border-top:1px solid var(--line2);font-size:13px;overflow-wrap:anywhere}
 .cost-list small{display:block;font-size:11px;color:#65748a;margin-top:2px}
-#orderBody #costExpr,#orderBody #costVariant{margin:7px 0;display:block;width:100%;font-size:15px}
-#orderBody [data-insert]{border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+#orderDialog:has(#orderPreview){width:min(1280px,95vw)}
+#orderPreview{height:clamp(300px,54vh,720px)}
+#costRules .cost-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
 .pi-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
 .pi-config section{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .pi-config b{display:block;background:#f5f8fd;padding:10px 14px;font-size:14px}
@@ -1228,7 +1306,7 @@ body{padding-left:var(--rail)}
 .acc-heading{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--ink2);padding-top:6px}
 .acc-heading button{margin-left:12px;color:var(--brand);font-weight:400}
 .part-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:10px}
-.part-config label{display:grid;grid-template-columns:76px 1fr 1.45fr;align-items:center;gap:6px}
+.part-config label{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:6px}
 .part-config .inp{min-width:0;width:100%;height:34px}
 .order-dialog{width:min(820px,94vw);max-height:88vh;margin:auto;padding:0;color:var(--ink);box-shadow:var(--sh-lg)}
 .order-dialog::backdrop{background:rgba(16,24,40,.4)}
@@ -1305,20 +1383,35 @@ body{padding-left:var(--rail)}
 #formalBody h3{font-size:15px;padding:18px}
 .qi-ver{border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:12px;overflow:auto}
 .qi-ver summary{cursor:pointer;font-weight:600}
-#flowMore{position:relative}
-#flowMore summary{list-style:none}
-#flowMore div{position:absolute;top:100%;right:0;background:white;padding:5px;border:1px solid var(--line);border-radius:6px;box-shadow:var(--sh-lg);width:146px;z-index:20}
-#flowMore button{display:block;width:100%;padding:9px;text-align:left;border-radius:4px}
-#flowMore button:hover{background:var(--brand-soft)}
+:is(#flowMore,#exportMenu){position:relative}
+:is(#flowMore,#exportMenu) summary{list-style:none}
+:is(#flowMore,#exportMenu) div{position:absolute;top:100%;right:0;background:white;padding:5px;border:1px solid var(--line);border-radius:6px;box-shadow:var(--sh-lg);width:146px;z-index:20}
+:is(#flowMore,#exportMenu) button{display:block;width:100%;padding:9px;text-align:left;border-radius:4px}
+:is(#flowMore,#exportMenu) button:hover{background:var(--brand-soft)}
 #flowDelete{color:var(--danger)}
 #quoteResult{display:flex;justify-content:space-between;flex-wrap:wrap}
 
 #quoteLinkState{display:flex;align-items:center;gap:10px}
 
 #btnBindDraft[hidden],#btnNewDraft[hidden]{display:none}
+.drawing,.draw-add,.elev-read{background:#f7faff;border:1px solid #dbe6f4;color:#146bd4;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:32px;font-size:12px}
+.drawing img{height:46px;width:48px;object-fit:contain}
+.elev-read{color:var(--ink);justify-content:flex-start;padding:0 10px}
+.drawing-modal{width:min(580px,92vw);border:0;border-radius:14px;padding:20px;margin:auto}
+.drawing-modal::backdrop{background:#13243c66}
+.drawing-modal div{display:flex;justify-content:space-between}
+.drawing-modal img{width:100%;max-height:72vh}
+.drawing-modal button{color:var(--brand)}
+
 #page-opp .opp-acts{flex-wrap:wrap;max-width:275px}
 #oppStock{flex-basis:100%;width:fit-content;background:transparent;color:var(--ink2);padding:0 0 4px}
 @media(max-width:1180px){#page-opp .opp-acts{grid-column:1/-1;grid-row:auto;max-width:none;justify-self:start;padding:0}}
+.ask-field{min-width:0;display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#fff8eb;border:1px solid #f6d9a6;border-radius:8px;font-size:12px;color:#874300}
+.ask-field b{display:block;font-size:12px;font-weight:600}
+.ask-field input{width:100%;height:33px;box-sizing:border-box;background:white;border:1px solid #d6dce5;padding:0 9px;color:#14243b;border-radius:5px;font-size:14px}
+.ask-field input:focus{outline:2px solid #b8d5ff;border-color:#4285ed}
+.ask-field small{font-size:11px;line-height:1.5;color:#875624}
+.ask-field input[aria-invalid=true]{border-color:#d4432e}
 </style>
 </head>
 <body data-page-node-id="M50KeQfcl1hOb6gN133c5Y">
@@ -1360,7 +1453,7 @@ body{padding-left:var(--rail)}
 <section class="page" id="page-config">
   <header class="topnav"><b>报价配置</b><span id="cfgStatus" role="status"></span></header>
   <main class="cfg">
-    <div class="cfg-tabs"><button data-config="doorwin">门窗</button><button data-config="bath">卫浴</button></div>
+<div class="cfg-dock">    <div class="cfg-tabs"><button data-config="doorwin">门窗</button><button data-config="bath">卫浴</button></div><nav aria-label="品类配置导航"><button data-stage="cfgFields" aria-current="location">配件归类</button><button data-stage="cfgPrices">计价配置</button></nav></div>
     <div id="cfgBody"></div>
   </main>
 </section>
@@ -1539,8 +1632,11 @@ body{padding-left:var(--rail)}
     <div class="tb-actions" data-page-node-id="ssyvkUBL9yHa4jXrxHw3Jy">
       <button class="btn outline" id="flowHistory">历史版本</button>
       <button class="btn outline" id="flowDiscard">放弃修改</button>
-      <button class="btn outline" id="exportSale">导出销售单</button>
-      <button class="btn outline" id="exportBuy">导出采购单</button>
+      <details id="exportMenu"><summary class="btn outline">导出单据 ▾</summary><div>
+        <button id="exportQuote">导出报价单</button>
+        <button id="exportSale">导出销售单</button>
+        <button id="exportBuy">导出采购单</button>
+      </div></details>
       <button class="btn outline" id="btnPreview" data-page-node-id="pvBtnTop">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1.6 8s2.4-4.2 6.4-4.2S14.4 8 14.4 8s-2.4 4.2-6.4 4.2S1.6 8 1.6 8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.9" stroke="currentColor" stroke-width="1.35"/></svg>
         预览报价
@@ -2649,6 +2745,50 @@ body{padding-left:var(--rail)}
     .sum-price{font-size:21px}
     .editbar-acts{margin-left:0;width:100%}
   }
+  .plan-title,.mode-bar,#modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .plan-title b,.mode-bar b{font-size:13px}
+  .plan-help{font-size:12px;color:#64748b;line-height:1.6;margin:6px 0 12px}
+  .legacy-note{font-size:13px;color:#984912;background:#fff6df;padding:10px}
+  .mode-bar{margin:12px 0 18px;gap:16px}
+  #modes{flex:1;display:grid;grid-template-columns:repeat(5,minmax(64px,1fr));gap:8px}
+  #modes button{display:grid;justify-items:center;gap:4px;padding:8px 2px;border:1px solid #dde5eb;border-radius:9px;font:inherit;font-size:12px;color:#475569;background:white;cursor:pointer}
+  #modes button[aria-pressed=true]{border-color:#1677ff;color:#1265d5;background:#f1f7ff;box-shadow:0 0 0 1px #1677ff inset}
+.pi-plan .split-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.pi-plan .diagram-wrap{order:-1}
+.pi-plan .diagram-head{flex-wrap:wrap;gap:8px}
+.pi-plan .diagram-hint{font-size:12px;color:#53657c}
+#diagram{overflow:auto;background:radial-gradient(#dde6f1 .85px,transparent 1px) 0 0/16px 16px,#f8fafc;border-radius:10px}
+#diagram svg{min-width:620px}
+#diagram .dim{cursor:text}
+#diagram .dim:hover rect,#diagram .dim:focus rect{fill:#dbeafe;stroke:#1677ff}
+#diagram .dcell:hover rect,#diagram .picked rect{fill:#eaf3ff;stroke:#1677ff;filter:none}
+.plan-pop{position:fixed;z-index:99999;background:white;border:1px solid #dee5ef;border-radius:14px;padding:14px;width:min(284px,94vw);box-shadow:0 10px 38px #11254b26;color:#24364b;font:13px/1.5 system-ui;max-height:90vh;overflow:auto}
+.plan-pop small{display:block;color:#617188;margin:7px 0}
+.plan-pop section{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.plan-pop button{background:white;border:1px solid #dbe4ee;border-radius:7px;color:#334155;font:12px system-ui;padding:7px 4px;cursor:pointer;display:grid;justify-items:center;gap:3px}
+.plan-pop button:hover,.plan-pop button[aria-pressed=true]{background:#eff6ff;border-color:#1677ff;color:#1263ce}
+.plan-pop footer{display:flex;gap:8px;margin-top:10px}
+.plan-pop footer button{flex:1}
+.plan-pop input{width:100%;height:36px;border:1px solid #1677ff;border-radius:6px;padding:0 8px;font-size:16px}
+.plan-pop button[type=submit]{background:#1677ff;color:white}
+.plan-pop [role=alert]{color:#b42318}
+.pi-plan .tree-head,.pi-plan .trow{padding-inline:12px}
+.pi-plan .toolbar{flex-wrap:wrap;margin:0}
+.pi-plan .toolbar strong{font-size:14px;margin-right:auto}
+  .pi-plan .tree-head,.pi-plan .trow{grid-template-columns:18px 79px minmax(95px,1fr) 62px 80px 22px;gap:6px}
+  .pi-plan .trow .mcell select{padding-left:9px}
+  .pi-plan .tree{overflow:auto}
+  .pi-plan .diagram-wrap{background:#fff}
+#diagram svg{max-height:590px}
+  @media(max-width:865px){.pi-plan .split-grid{grid-template-columns:1fr}.pi-plan .tree-head,.pi-plan .trow{min-width:425px}}
+  @media(max-width:540px){#modes{grid-template-columns:repeat(3,1fr)}}
+
+.ask-field{min-width:0;display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#fff8eb;border:1px solid #f6d9a6;border-radius:8px;font-size:12px;color:#874300}
+.ask-field b{display:block;font-size:12px;font-weight:600}
+.ask-field input{width:100%;height:33px;box-sizing:border-box;background:white;border:1px solid #d6dce5;padding:0 9px;color:#14243b;border-radius:5px;font-size:14px}
+.ask-field input:focus{outline:2px solid #b8d5ff;border-color:#4285ed}
+.ask-field small{font-size:11px;line-height:1.5;color:#875624}
+.ask-field input[aria-invalid=true]{border-color:#d4432e}
 </style>
 </head>
 <body data-page-node-id="IY8GtXLOLOUUWr0GU84uuE">
@@ -2751,7 +2891,7 @@ body{padding-left:var(--rail)}
         </div>
       </div>
       <label class="field" data-page-node-id="VLT5DGfQAtbBbDmsU5H2Kt">
-        <span class="lbl" data-page-node-id="Baz5dBsyzCkw1BnmFknxJl">樘数</span>
+        <span class="lbl" data-page-node-id="Baz5dBsyzCkw1BnmFknxJl">数量</span>
         <div class="ctl" data-page-node-id="J4j22ZmwllG7l2jlvF9gpM"><input id="qty" type="number" min="1" step="1" class="has-unit" value="1" data-page-node-id="GQ3rrqXshOFmrwmVyFbVkl" /><span class="unit" data-page-node-id="uTfl6eUpJqoFmubD7uwA92">樘</span></div>
       </label>
     </div>
@@ -2858,7 +2998,7 @@ body{padding-left:var(--rail)}
     <div class="sash-wrap" id="sashWrap" data-page-node-id="OgCTvZ2fnu7Aijt0m1Z6dD"></div>
   </section>
 
-  <div class="foot-note" data-page-node-id="rBozONMh5shFsxVjzXL9ka">※ 演示环境，所有单价与产品数据均为模拟值。计价面积按外框宽 × 外框高计算，单价类配件按面积计价、按樘数累计。</div>
+  <div class="foot-note" data-page-node-id="rBozONMh5shFsxVjzXL9ka">※ 演示环境，所有单价与产品数据均为模拟值。计价面积按外框宽 × 外框高计算，单价类配件按面积计价、按数量累计。</div>
 </main>
 
 <!-- 底部结算条 -->
@@ -3190,9 +3330,7 @@ function renderArea() {
       }
       // 只有一行 / 行内只有一列时，与整体尺寸保持一致
       if (k === 'h' && state.rows.length === 1) state.rows[0].h = num(el.value);
-      if (k === 'w' && state.rows.length === 1 && state.rows[0].cols.length === 1) {
-        state.rows[0].cols[0].w = num(el.value);
-      }
+      if(k==='w')for(const r of state.rows)if(r.cols.length===1)r.cols[0].w=num(el.value);
       if (state.rows.length) {
         renderTree(); renderDiagram(); renderSashes();
       }
@@ -3209,7 +3347,7 @@ function fillAccess(sel, list, unitLabel, withPrice = true) {
   list.forEach(it => {
     const o = document.createElement('option');
     o.value = it.id;
-    o.textContent = withPrice ? `${it.n} · ¥${it.p}/${unitLabel}` : it.n;
+    o.textContent = it.needsInquiry ? it.n+' · 需询价' : withPrice ? `${it.n} · ¥${it.p}/${unitLabel}` : it.n;
     sel.appendChild(o);
   });
 }
@@ -3247,69 +3385,43 @@ angleQtyEl.addEventListener('input', () => { state.angleQty = num(angleQtyEl.val
 /* =========================================================
    7. 开启扇
    ========================================================= */
-const sashWrap = $('#sashWrap');
-
-const hasScreen=s=>!!s.screen&&s.screen!=='none';
-const sashQty=s=>s.linked?1:Math.max(1,Math.round(num(s.count)));
-function newSash() {
-  const s={id:++sashSeq,mode:state.preMode||ACCESS.mode[0].id,area:0,linked:null,w:0,h:0,count:1,
-    handle:'h1',hinge:'n1',hw:'w1',screen:'none',sHandle:'sh1',sHinge:'sn1',sHw:'sw1',guard:'no'};
-  for(const [key,name] of Object.entries(state.partDefaults||{})){
-    const opt=name&&ACCESS[key]?.find(o=>o.n===name||o.n.startsWith(name+'（'));
-    if(opt)s[key]=opt.id;
-  }
-  return s;
-}
-function renderSashes(){
-  if(typeof piRenderSashes==='function')piRenderSashes();
-}
-function updateSashHints(){
-  for(const card of $$('.pi-card .sash')){
-    const s=state.sashes.find(x=>x.id===Number(card.dataset.id));
-    if(!s?.linked)continue;
-    for(const key of ['w','h']){
-      const input=card.querySelector('[data-field="'+key+'"]');
-      if(input)input.value=s[key];
-    }
-  }
-}
-$('#addSash').addEventListener('click',()=>{
- state.sashes.push(newSash());renderSashes();recompute();
- const inputs=$$('.pi-card input[data-field="w"]');
- inputs.at(-1)?.focus();
-});
 const piRoot=$('#viewWorkbench');
-function sashFor(el){
- const card=el.closest('.sash[data-id]');
- return card&&state.sashes.find(x=>x.id===Number(card.dataset.id));
+let extraFields=[];
+let manualUnit=null;
+const sharedKeys=['handle','sHandle','hinge','sHinge','hw','sHw','guard','screen'];
+const meshKeys=['sHandle','sHinge','sHw'];
+const hasMesh=()=>!!state.common?.screen&&state.common.screen!=='none';
+function renderSashes(){
+ if(typeof piRenderSashes==='function')piRenderSashes();
 }
 piRoot.addEventListener('input',e=>{
- const s=sashFor(e.target),k=e.target.dataset.field;
- if(!s||s.linked||!['w','h','count'].includes(k))return;
- s[k]=Math.max(0,num(e.target.value));
- s.area=s.w*s.h/1e6;
- recompute();
+ if(!e.target.dataset.askPrice)return;
+ state.inquiryPrices[e.target.dataset.askPrice]=e.target.value.trim();recompute();
 });
 piRoot.addEventListener('change',e=>{
- const s=sashFor(e.target),k=e.target.dataset.field;
- if(!s||!k||e.target.tagName!=='SELECT')return;
- s[k]=e.target.value;
- if(k==='screen')renderSashes();
- recompute();
+ const k=e.target.dataset.shared;
+ if(!k)return;
+ state.common[k]=e.target.value;
+ renderSashes();recompute();
 });
 piRoot.addEventListener('click',e=>{
- const s=sashFor(e.target);
- if(!s)return;
-  if (e.target.closest('[data-act="del"]')) {
-    // 若来自分格联动，删除后该分格回到「固定」
-    if (s.linked) {
-      const f = findColByKey(s.linked);
-      if (f) { f.col.open = false; f.col.sId = null; }
-    }
-    state.sashes = state.sashes.filter(x => x.id !== s.id);
-    renderSashes(); renderTree(); renderDiagram(); recompute(); return;
-  }
+ const btn=e.target.closest('[data-opening]');
+ if(!btn)return;
+ state.mode=btn.dataset.opening;
+ renderDiagram();renderSashes();recompute();
 });
+$('#addSash').onclick=()=>{
+ if(!W_()||!H_())return toast('请先填写外框宽和外框高');
+ if(!state.rows.length)addRowHandler();
+ const r=state.rows.at(-1);r.collapsed=false;
+ if(!r.cols.length)r.cols.push(newCol(W_()));
+ const col=r.cols.at(-1),width=num(col.w);
+ if(width<2)return toast('请先填写分格列宽');
+ col.w=Math.ceil(width/2);
+ r.cols.push({...newCol(width-col.w),open:true});
+ refreshAll();
+ $('#tree input[data-col="'+r.cols.at(-1).id+'"]')?.focus();
+};
 
 /* =========================================================
    7.5 分格与图示（分格行 → 分格列 树状结构）
@@ -3345,26 +3457,30 @@ function cellLabel(key) {
   return `R${state.rows.indexOf(f.row) + 1}C${f.row.cols.indexOf(f.col) + 1}`;
 }
 /* 分格尺寸 → 开启扇宽高 / 面积 */
-function syncLinked() {
-  state.sashes.forEach(s => {
-    if (!s.linked) return;
-    const d = cellDims(s.linked);
-    s.w = d.w; s.h = d.h;
-    s.area = (d.w * d.h) / 1000000;
-  });
+function syncLinked(){
+ state.sashes=state.rows.flatMap(r=>r.cols.filter(c=>c.open).map(c=>({
+   linked:rowKey(r,c),w:num(c.w),h:num(r.h),area:num(c.w)*num(r.h)/1e6
+ })));
 }
+function glyph(mode,x,y,w,h){
+ const right=x+w,bot=y+h;
+ if(mode==='固定')return `<text x="${x+w/2}" y="${y+h/2}" dominant-baseline="central" text-anchor="middle" font-family="Arial" font-size="${Math.min(20,h*.56,w*.68)}" fill="#149455">F</text>`;
+ const path=(mode==='上悬'?'':`M${right} ${y}L${x} ${y+h/2}L${right} ${bot}`)+(mode.includes('悬')||mode==='内开内倒'?`M${x} ${bot}L${x+w/2} ${y}L${right} ${bot}`:'');
+ return `<path d="${path}" stroke="#149455" stroke-width="1.6" fill="none" ${mode.startsWith('内')?'stroke-dasharray="4 3"':''} pointer-events="none"/>`;
+}
+function sharedMode(){return ACCESS.mode.find(o=>o.id===state.mode)?.n||'内开'}
 
 /* ---------- 树状表渲染 ---------- */
 function colRowHTML(r, c, ci) {
   const area = (num(c.w) * num(r.h)) / 1000000;
   return `<div class="trow trow-l2" data-col="${c.id}">
     <span class="tconn"></span>
-    <span class="tname"><b>分格列 ${ci + 1}</b><i>宽</i></span>
+    <span class="tname"><b>${c.open?'活动扇':'固定扇'} ${ci + 1}</b><i>宽</i></span>
     <div class="ctl"><input type="number" min="0" step="1" class="has-unit" data-k="cw" data-row="${r.id}" data-col="${c.id}" value="${num(c.w) || ''}" placeholder="0" /><span class="unit">mm</span></div>
     <span class="tarea">${f3(area)}<i>㎡</i></span>
     <div class="mcell ${c.open ? 'on' : ''}"><select data-key="${rowKey(r, c)}">
       <option value="0" ${c.open ? '' : 'selected'}>固定</option>
-      <option value="1" ${c.open ? 'selected' : ''}>开扇</option>
+      <option value="1" ${c.open ? 'selected' : ''}>活动扇</option>
     </select></div>
     <button class="icon-btn" data-act="del-col" data-row="${r.id}" data-col="${c.id}" title="删除该分格列">✕</button>
   </div>`;
@@ -3380,7 +3496,7 @@ function renderTree() {
     return;
   }
 
-  let h = `<div class="tree-head"><span></span><span>分格</span><span>尺寸</span><span>面积</span><span>开启方式</span><span></span></div>`;
+  let h = `<div class="tree-head"><span></span><span>分格</span><span>尺寸</span><span>面积</span><span>分格类型</span><span></span></div>`;
 
   state.rows.forEach((r, ri) => {
     const rh = num(r.h);
@@ -3438,14 +3554,17 @@ function updateSums() {
   const open = state.rows.reduce((a, r) => a + r.cols.filter(c => c.open).length, 0);
 
   const rs = $('#rowSum');
-  rs.textContent = `行高合计 ${sh} / 外框 ${H || 0} mm`;
-  rs.classList.toggle('bad', state.rows.length > 0 && H > 0 && sh !== H);
+
+  const valid=W>0&&H>0&&sh===H&&state.rows.every(r=>num(r.h)>0&&r.cols.every(c=>num(c.w)>0)&&r.cols.reduce((s,c)=>s+num(c.w),0)===W);
+  rs.textContent=(valid?'✓ 尺寸吻合':'请核对尺寸')+' · 行高合计 '+sh+' / '+H+' mm';
+  rs.classList.toggle('bad',!valid);
+
   $('#cellPill').textContent = `${total} 分格 · ${open} 开扇`;
 }
 
 /* ---------- 立面图示 ---------- */
 function renderDiagram() {
-  const wrap = $('#diagram');
+  const wrap = $('#diagram'); dismissPlan();
   const W = W_(), H = H_();
   if (W <= 0 || H <= 0) {
     wrap.innerHTML = `<div class="cfg-empty" style="padding:38px 10px">填写外框宽 / 高后显示立面图示</div>`;
@@ -3459,7 +3578,7 @@ function renderDiagram() {
   let sumH = sumHmm;
   if (sumH <= 0) { hw.forEach((_, i) => { hw[i] = 1; }); sumH = hw.length; }
 
-  const vw = 400, vh = 430, padL = 50, padR = 38, padT = 16, padB = 46;
+  const vw=840,vh=496,padL=110,padR=110,padT=28,padB=68;
   const aw = vw - padL - padR, ah = vh - padT - padB;
   const sc = Math.min(aw / W, ah / H);
   const dw = W * sc, dh = H * sc;
@@ -3467,6 +3586,13 @@ function renderDiagram() {
   const y0 = Math.round((padT + (ah - dh) / 2) * 10) / 10;
 
   let g = '';
+  let labels='';
+  function dim(kind,key,x,y,value,w=76,h=26){
+    const name={cw:'列宽',rh:'行高',w:'外框宽',h:'外框高'}[kind];
+    const txt=(kind.length===1?name+' ':'')+value;
+    if(w<12||h<10)return '';
+    return `<g class="dim" data-dim="${kind}" data-ref="${key}" role="button" tabindex="0" aria-label="${name} ${value} 毫米" transform="translate(${x} ${y})"><title>点击编辑${name}</title><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="5" fill="#eff6ff" stroke="#cbdff9"/><text text-anchor="middle" dominant-baseline="central" font-size="${Math.min(14,h*.63,w/(txt.length*.8))}" font-weight="500" fill="#155ebe">${txt}</text></g>`;
+  }
   let y = y0;
   let widthMismatch = false;
 
@@ -3490,71 +3616,44 @@ function renderDiagram() {
       const cwr = Math.round(cw * 10) / 10;
       const chr = Math.round(bandH * 10) / 10;
 
-      const lbl = (cwr >= 32 && chr >= 18)
-        ? `<text x="${(px + cwr / 2).toFixed(1)}" y="${(py + chr / 2 + 3.8).toFixed(1)}" text-anchor="middle" font-size="${cwr < 52 ? 9 : 11}" font-weight="600" fill="${open ? '#a2732f' : '#a9b2c0'}" style="pointer-events:none">${open ? '开扇' : '固定'}</text>`
-        : '';
-      const dim = (cwr >= 60 && chr >= 40)
-        ? `<text x="${(px + cwr / 2).toFixed(1)}" y="${(py + chr / 2 + 18).toFixed(1)}" text-anchor="middle" font-size="8.6" fill="${open ? '#c0956a' : '#b9c1cd'}" style="pointer-events:none">${num(c.w)}×${num(r.h)}</text>`
-        : '';
-
-      g += `<g class="dcell" ${key ? `data-key="${key}"` : ''} style="cursor:${key ? 'pointer' : 'default'}">
-        <rect x="${px}" y="${py}" width="${cwr}" height="${chr}" fill="${open ? '#fbf1e3' : '#f6f8fb'}" stroke="${open ? '#cc9a5f' : '#d8dee8'}" stroke-width="1"/>${lbl}${dim}
-      </g>`;
+      const mode=open?sharedMode():'固定';
+      g+=`<g class="dcell" role="button" tabindex="0" ${key?'data-key="'+key+'"':''}><title>${mode} · ${num(c.w)} × ${num(r.h)} mm</title>
+       <rect x="${px}" y="${py}" width="${cwr}" height="${chr}" fill="${open?'#f1fbf6':'#fff'}" stroke="#149455" stroke-width="1.8"/>
+       ${cwr>0&&chr>0?glyph(mode,px,py,cwr,chr):''}
+       </g>`;
+      if(key&&cwr>0&&chr>0)labels+=dim('cw',key,px+cwr/2,py+chr-Math.min(18,chr/2),num(c.w),Math.min(76,cwr-2),Math.min(26,chr-2));
       x += cw;
     });
     y += bandH;
 
-    if (bandH >= 18) {
-      g += `<text x="${(x0 - 7).toFixed(1)}" y="${(bandY + bandH / 2 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#98a2b3">${num(r.h)}</text>`;
-    }
+    labels+=dim('rh',r.id,x0-48,bandY+bandH/2,num(r.h),76,Math.min(26,bandH-2));
+
+
     if (ri > 0) {
       g += `<line x1="${(x0 - 4).toFixed(1)}" y1="${bandY.toFixed(1)}" x2="${x0}" y2="${bandY.toFixed(1)}" stroke="#c6ced9" stroke-width="1"/>`;
     }
   });
 
   // 外框
-  g += `<rect x="${x0}" y="${y0}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="none" stroke="#3f4d64" stroke-width="2"/>`;
+  g += `<rect x="${x0}" y="${y0}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="none" stroke="#149455" stroke-width="2"/>`;
   // 总尺寸
-  g += `<text x="${(x0 + dw / 2).toFixed(1)}" y="${(y0 + dh + 20).toFixed(1)}" text-anchor="middle" font-size="10" fill="#667085">外框宽 ${W} mm</text>`;
-  g += `<text x="${(x0 + dw + 20).toFixed(1)}" y="${(y0 + dh / 2).toFixed(1)}" text-anchor="middle" font-size="10" fill="#667085" transform="rotate(-90 ${(x0 + dw + 20).toFixed(1)} ${(y0 + dh / 2).toFixed(1)})">外框高 ${H} mm</text>`;
+  labels+=dim('w','',x0+dw/2,y0+dh+28,W,136,30)+dim('h','',x0+dw+55,y0+dh/2,H,106,30);
+  g+=labels;
+
 
   const hMismatch = state.rows.length > 0 && sumHmm !== H;
   if (hMismatch || widthMismatch) {
     const tip = hMismatch ? `行高合计 ${sumHmm} ≠ 外框高 ${H}` : `列宽合计与外框宽 ${W} 不一致`;
-    g += `<text x="${(padL - 10).toFixed(1)}" y="${vh - 10}" font-size="8.6" fill="#b42318">${tip}，图示已等比示意</text>`;
+    g += `<text x="${(padL - 10).toFixed(1)}" y="${vh - 10}" font-size="13" fill="#b42318">${tip}，图示已等比示意</text>`;
   }
 
   wrap.innerHTML = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 
 /* ---------- 单元格开启方式 ---------- */
-function setCellOpen(key, open) {
-  const f = findColByKey(key);
-  if (!f) return;
-  const cell = f.col;
-
-  if (open) {
-    if (!cell.sId) {
-      const s = newSash();
-      s.linked = key;
-      const d = cellDims(key);
-      s.w = d.w; s.h = d.h;
-      s.area = (d.w * d.h) / 1000000;
-      state.sashes.push(s);
-      cell.sId = s.id;
-    }
-    cell.open = true;
-  } else {
-    if (cell.sId) state.sashes = state.sashes.filter(x => x.id !== cell.sId);
-    cell.sId = null;
-    cell.open = false;
-  }
-
-  syncLinked();
-  renderSashes();
-  renderTree();
-  renderDiagram();
-  recompute();
+function setCellOpen(key,open){
+ const f=findColByKey(key);if(!f)return;
+ f.col.open=open;refreshAll();
 }
 
 function refreshAll() {
@@ -3600,8 +3699,10 @@ function addColHandler(rowId) {
 function deleteRow(id) {
   const row = findRowById(id);
   if (!row) return;
-  // 删除行 → 连带删除其下所有分格列及对应开启扇
-  state.sashes = state.sashes.filter(s => !(s.linked && s.linked.startsWith(`r${id}c`)));
+  if(state.rows.length===1)return toast('至少保留一行分格');
+  const i=state.rows.indexOf(row),next=state.rows[i+1]||state.rows[i-1];
+  next.h=num(next.h)+num(row.h);
+
   state.rows = state.rows.filter(r => r.id !== id);
   refreshAll();
 }
@@ -3609,8 +3710,11 @@ function deleteRow(id) {
 function deleteCol(rowId, colId) {
   const row = findRowById(rowId);
   if (!row) return;
-  const key = `r${rowId}c${colId}`;
-  state.sashes = state.sashes.filter(s => s.linked !== key);
+  if(row.cols.length===1)return toast('每行至少保留一个分格');
+  const i=row.cols.findIndex(c=>c.id===colId);if(i<0)return;
+  const next=row.cols[i+1]||row.cols[i-1];
+  next.w=num(next.w)+num(row.cols[i].w);
+
   row.cols = row.cols.filter(c => c.id !== colId);
   refreshAll();
 }
@@ -3685,54 +3789,151 @@ treeEl.addEventListener('input', e => {
   rerenderTreeKeepFocus();
 });
 
-/* 图示点击切换 */
-$('#diagram').addEventListener('click', e => {
-  const g = e.target.closest('[data-key]');
-  if (!g || !g.dataset.key) return;
-  setCellOpen(g.dataset.key, !getCell(g.dataset.key).open);
+function dismissPlan(){
+ document.querySelector('.plan-pop')?.remove();
+ document.querySelector('#diagram .picked')?.classList.remove('picked');
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.plan-pop'))dismissPlan()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.plan-pop')){e.stopPropagation();dismissPlan()}},true);
+window.addEventListener('blur',dismissPlan);
+document.addEventListener('scroll',e=>{if(!e.target.closest?.('.plan-pop'))dismissPlan()},true);
+function planPopup(e,html){
+ dismissPlan();
+ const box=document.createElement('div');box.className='plan-pop';box.innerHTML=html;
+ document.body.append(box);
+ box.style.left=Math.max(4,Math.min(e.clientX+5,innerWidth-box.offsetWidth-12))+'px';
+ box.style.top=Math.max(4,Math.min(e.clientY+5,innerHeight-box.offsetHeight-24))+'px';
+ return box;
+}
+function cellMenu(e,node){
+ const key=node.dataset.key,f=findColByKey(key);if(!f)return;
+ const {row,col}=f;
+ const modes=[{id:'fixed',n:'固定'},...ACCESS.mode];
+ const split='<footer><button data-cut="col">＋ 左右分格</button><button data-cut="row">＋ 上下分整行</button></footer>';
+ const box=planPopup(e,`<b>${cellLabel(key)}　${col.w} × ${row.h} mm</b>${e.type==='click'?split:''}
+ <small>固定仅作用于本格，开启方式同步所有活动扇</small>
+ <section>${modes.map(o=>`<button data-choice="${o.id}" aria-pressed="${o.id===(col.open?state.mode:'fixed')}"><svg width="26" height="26" viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" stroke="#149455" fill="white" stroke-width="2"/>${glyph(o.n,3,3,28,28)}</svg>${o.n}</button>`).join('')}</section>${e.type==='click'?'':split}`);
+ node.classList.add('picked');
+ box.onclick=ev=>{
+   const b=ev.target.closest('button');if(!b)return;
+   dismissPlan();
+   if(b.dataset.choice){
+     col.open=b.dataset.choice!=='fixed';
+     if(col.open)state.mode=b.dataset.choice;
+   }else if(b.dataset.cut==='col'){
+     const w=Math.floor(num(col.w)/2);if(w<1)return toast('列宽不足，无法拆分');
+     col.w-=w;row.cols.splice(row.cols.indexOf(col)+1,0,newCol(w));
+   }else{
+     const h=Math.floor(num(row.h)/2);if(h<1)return toast('行高不足，无法拆分');
+     row.h-=h;state.rows.splice(state.rows.indexOf(row)+1,0,{id:++rowSeq,h,collapsed:false,cols:row.cols.map(c=>newCol(num(c.w)))});
+   }
+   row.collapsed=false;refreshAll();
+ };
+}
+function editDim(e,node){
+ const {dim:k,ref}=node.dataset,cell=findColByKey(ref);
+ const axis=k==='cw'?'w':k==='rh'?'h':k;
+ const list=k==='cw'?cell.row.cols:k==='rh'?state.rows:null;
+ const item=k==='cw'?cell.col:k==='rh'?findRowById(+ref):state;
+ const outer=!list||list.length===1;
+ const label={cw:'列宽',rh:'行高',w:'外框宽',h:'外框高'}[k];
+ const box=planPopup(e,`<form><b>编辑${label}（mm）</b><small>${outer?(list?'同步调整外框尺寸':'按比例调整分格尺寸'):'保持外框不变，自动调整相邻分格'}</small><input aria-label="${label}" type="number" min="1" step="1" required value="${num(item[axis])}"><div role="alert"></div><footer><button type="button">取消</button><button type="submit">确定</button></footer></form>`);
+ const field=box.querySelector('input');field.focus({preventScroll:true});field.select();
+ box.querySelector('button').onclick=dismissPlan;
+ box.querySelector('form').onsubmit=ev=>{
+   ev.preventDefault();const value=field.valueAsNumber;
+   const fail=msg=>box.querySelector('[role=alert]').textContent=msg;
+   if(!Number.isSafeInteger(value)||value<1)return fail('请输入正整数');
+   if(outer){
+     const groups=axis==='w'?state.rows.map(r=>r.cols):[state.rows];
+     if(groups.some(g=>g.length>value))return fail('外框尺寸过小，请先减少分格');
+     for(const group of groups){
+       let remaining=value,weight=group.reduce((n,c)=>n+num(c[axis]),0);
+       group.forEach((c,i)=>{
+         const left=group.length-i,old=num(c[axis]);
+         const next=left===1?remaining:Math.max(1,Math.min(remaining-left+1,Math.round(remaining*(weight?old/weight:1/left))));
+         weight-=old;remaining-=next;c[axis]=next;
+       });
+     }
+     const el=axis==='w'?wEl:hEl;el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));
+   }else{
+     const i=list.indexOf(item),other=list[i+1]||list[i-1];
+     const rest=(axis==='w'?W_():H_())-value-list.reduce((n,c)=>n+(c===item||c===other?0:num(c[axis])),0);
+     if(rest<1)return fail('相邻分格至少保留 1 mm，请减小尺寸');
+     item[axis]=value;other[axis]=rest;
+   }
+   dismissPlan();refreshAll();
+ };
+}
+const drawingRoot=$('#diagram');
+drawingRoot.addEventListener('click',e=>{
+ const dim=e.target.closest('[data-dim]'),cell=e.target.closest('.dcell[data-key]');
+ if(dim)editDim(e,dim);else if(cell)cellMenu(e,cell);
 });
+drawingRoot.addEventListener('contextmenu',e=>{
+ const cell=e.target.closest('.dcell[data-key]');if(cell){e.preventDefault();cellMenu(e,cell)}
+});
+drawingRoot.addEventListener('keydown',e=>{
+ if(!['Enter',' '].includes(e.key))return;
+ const rect=e.target.getBoundingClientRect();e.preventDefault();
+ e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:rect.left,clientY:rect.top}));
+});
+
+
+
+
+
 
 /* =========================================================
    8. 计算
    ========================================================= */
-function partMath(expr,price,qty,area,base){
-  const v={单价:price,配件单价:price,用量:qty,数量:qty,面积:area,基础价:base};
-  const src=String(expr).replace(/\s/g,'').replaceAll('×','*').replaceAll('÷','/');
-  if(!src||src.length>90)throw Error('请输入 1 至 90 个字符');
-  const a=src.match(/\d+(?:\.\d+)?|[\u4e00-\u9fff]+|./g)||[];
-  let i=0;
-  function atom(){
-    const t=a[i++];
-    if(t==='('){const n=sum();if(a[i++]!==')')throw Error('缺少右括号');return n}
-    if(Object.hasOwn(v,t))return v[t];
-    if(/^\d/.test(t))return Number(t);
-    throw Error(t?'不支持的变量或符号「'+t+'」':'表达式不完整');
-  }
-  function product(){
-    let n=atom();
-    while(a[i]==='*'||a[i]==='/'){
-      const op=a[i++];
-      if(op==='/'&&!(Number(a[i])>0))throw Error('除数须为正数常量');
-      const x=atom();n=op==='*'?n*x:n/x;
-    }
-    return n;
-  }
-  function sum(){
-    let n=product();
-    while(a[i]==='+'||a[i]==='-'){const op=a[i++],x=product();n+=op==='+'?x:-x}
-    return n;
-  }
-  const out=sum();
-  if(i!==a.length)throw Error('请检查运算符和括号');
-  if(!Number.isFinite(out)||Math.abs(out)>1e10)throw Error('计算金额超出范围');
-  return Math.round(out*100)/100;
+// 单价和计价用量在工作台与报价卡片使用同一口径。
+function renderInquiryFields(root,lines,prices,target){
+ const active=lines.filter(l=>l.inquiryId);
+ const ids=new Set(active.map(l=>l.inquiryId));
+ for(const id of Object.keys(prices))if(!ids.has(id))delete prices[id];
+ for(const box of root.querySelectorAll('.ask-field'))if(!ids.has(box.dataset.ask))box.remove();
+ for(const line of active){
+   const id=line.inquiryId;
+   let box=Array.from(root.querySelectorAll('.ask-field')).find(el=>el.dataset.ask===id);
+   if(!box){
+     const anchor=target(line);
+     if(!anchor)continue;
+     box=document.createElement('div');
+     box.className='ask-field';box.dataset.ask=id;
+     box.innerHTML='<b></b><input type="text" inputmode="decimal" autocomplete="off" placeholder="线下询价后填写，可填 0"><small></small>';
+     const field=box.querySelector('input');
+     field.value=prices[id]??'';
+     field.setAttribute('aria-label',line.name+'询价单价（元）');
+     field.dataset.askPrice=id;
+     anchor.after(box);
+   }
+   box.querySelector('b').textContent=(root.id==='askOnly'&&line.sashIndex?'活动扇 '+line.sashIndex+' · ':'')+'需询价 · '+line.name+'（元）';
+   const field=box.querySelector('input');
+   const invalid=!!field.value.trim()&&!validInquiry(field.value);
+   field.setAttribute('aria-invalid',String(invalid));
+   box.querySelector('small').textContent=invalid?'请填写非负单价，最多两位小数':line.pending?'请线下询价，提交报价前须填写单价':'已填单价 · 配件金额 ¥'+line.value.toFixed(2);
+ }
 }
-function priceLine(rules,key,name,price,qty,area,base){
- const expr=rules[key+'|'+name]||rules[key]||'单价 × 用量';
- const line={key,name,price,qty,area,expr};
+function inquiryKey(series,key,name,group=''){
+ return JSON.stringify([series||'',key,name,group]);
+}
+function validInquiry(v){
+ return v!=null && /^\d+(?:\.\d{1,2})?$/.test(String(v).trim()) && Number.isSafeInteger(Math.round(Number(v)*100));
+}
+function priceLine(rules,key,name,price,qty,area,base,inquiryId='',prices={}){
+ const method=rules[key]||'auto';
+ const usage=method==='once'?1:method==='area'?area:method==='included'?0:qty;
+ const line={key,name,price,qty,area,method,usage};
+ if(inquiryId){
+   const raw=prices[inquiryId];
+   Object.assign(line,{needsInquiry:true,inquiryId});
+   if(!validInquiry(raw))return {...line,price:null,pending:true,value:0};
+   line.price=price=Number(raw);
+ }
  try{
-   const value=partMath(expr,price,qty,area,base);
-   if(value<0&&price>=0)throw Error('配件价格不能为负数');
+   const value=Math.round(price*usage*100)/100;
+   if(!Number.isFinite(value)||Math.abs(value)>1e10||usage<0)throw Error('配件金额超出范围');
    return {...line,value};
  }catch(e){return {...line,value:0,error:e.message}}
 }
@@ -3752,32 +3953,31 @@ function compute() {
   for(const [key,label,usage,autoArea] of [
    ['glass','玻璃配置',state.glassAuto?area:num(state.glassArea),state.glassAuto],
    ['casing','包套',num(state.casingArea)],['tube','方管',num(state.tubeArea)],['angle','角铝',num(state.angleQty)],
-   ['style','款式',area,true],['color','型材颜色',area,true],['shape','窗框形状',1],['bead','压线',1],['subframe','副窗框',1]]){
+   ['style','款式',area,true],['color','型材颜色',area,true],['shape','窗框形状',1],['bead','压线',1],['subframe','副窗框',1],...extraFields.filter(f=>ser?.parts?.[f.key]).map(f=>[f.key,f.label,1])]){
     acc[key]=0;
     const o=findP(ACCESS[key],state[key+'Type']);
-    if(!o||['no','none','a0','c0','t0'].includes(o.id))continue;
-    const l=priceLine(rules,key,o.n,o.p,usage,area,baseAmt);
+    if(!o||o.n==='不选'||['no','none','a0','c0','t0'].includes(o.id))continue;
+    const l=priceLine(rules,key,o.n,o.p,usage,area,baseAmt,o.needsInquiry?inquiryKey(ser?.id,key,o.n):'',state.inquiryPrices);
     lines.push({...l,autoArea:!!autoArea});
     acc[key]=l.value;
-    accList.push({k:label,f:o.n+' · 单价 ¥'+o.p+' · 用量 '+Number(usage.toFixed(4)),v:l.value,g:'acc'});
+    accList.push({k:label,f:o.n+(l.pending?' · 待询价':' · 单价 ¥'+l.price)+' · 用量 '+Number(l.usage.toFixed(4)),v:l.value,g:'acc'});
   }
   const accTotal=Object.values(acc).reduce((a,b)=>a+b,0);
-  const sashRows=[];let sashTotal=0,sashAreaSum=0;
-  state.sashes.forEach((s,i)=>{
-    const count=sashQty(s),a=num(s.area),idx=String(i+1).padStart(2,'0');
-    const parts=[];let sub=0;
-    sashAreaSum+=a*count;
-    for(const key of ['mode','handle','hinge','hw','guard',...(hasScreen(s)?['sHandle','sHinge','screen']:[])]){
-      const item=findP(ACCESS[key],s[key]);
+  const sashRows=[],count=state.sashes.length;
+  const sashAreaSum=state.sashes.reduce((n,s)=>n+s.area,0);
+  let sashTotal=0;
+  if(count&&state.common){
+    for(const key of ['mode',...sharedKeys]){
+      if(meshKeys.includes(key)&&!hasMesh())continue;
+      const item=findP(ACCESS[key],key==='mode'?state.mode:state.common[key]);
       if(!item||['no','none'].includes(item.id))continue;
-      const l=priceLine(rules,key,item.n,item.p,key==='mode'?a*count:count,a,baseAmt);
-      lines.push({...l,sash:true});
-      sub+=l.value;parts.push(item.n+' ¥'+money(l.value));
+      const amount=key==='mode'?sashAreaSum:count;
+      const line=priceLine(rules,key,item.n,item.p,amount,sashAreaSum,baseAmt,item.needsInquiry?inquiryKey(ser?.id,key,item.n):'',state.inquiryPrices);
+      lines.push({...line,sash:true});sashTotal+=line.value;
+      sashRows.push({name:item.n,detail:line.pending?'待询价':`单价 ¥${money(line.price)} × ${Number(line.usage.toFixed(4))}`,v:line.value});
     }
-    s._amt=sub;sashTotal+=sub;
-    sashRows.push({idx,name:'活动扇 '+idx+' × '+count,mode:findP(ACCESS.mode,s.mode)?.n||'',area:a*count,screen:hasScreen(s),detail:parts.join(' + '),v:sub});
-  });
-  const areaInvalid=area>0&&sashAreaSum>=area;
+  }
+  const areaInvalid=area>0&&sashAreaSum>area+1e-7;
   const unitTotal=Math.round((baseAmt+accTotal+sashTotal)*100)/100;
   const total=Math.round(unitTotal*qty*100)/100;
   return {
@@ -3795,6 +3995,17 @@ function compute() {
 function recompute() {
   const c = compute();
 
+  const stats=piRoot.querySelectorAll('[data-stat]');
+  if(stats.length){
+    const sale=manualUnit??c.unitTotal;
+    const v={rowHeights:state.rows.map(r=>r.h).join(' / ')+' mm',colWidths:state.rows.map(r=>r.cols.map(c=>c.w).join(' + ')).join(' / ')+' mm',
+      cellTypes:state.rows.map(r=>r.cols.map(c=>c.open?'活动':'固定').join(' · ')).join(' / '),sashCount:state.sashes.length+' 扇',sashArea:f3(c.sashAreaSum)+' ㎡',
+      t_unit:'樘',t_sug:'¥ '+money(c.unitTotal),t_price:'¥ '+money(sale),t_disc:c.unitTotal?(sale/c.unitTotal*100).toFixed(2)+'%':'—',t_amt:'¥ '+money(sale*c.qty)};
+    for(const el of stats)el.textContent=v[el.dataset.stat];
+  }
+  if(state.inquiryPrices&&!state.loadingParts){
+    renderInquiryFields(piRoot,c.frameBill.lines,state.inquiryPrices,l=>piRoot.querySelector('[data-pi-key="'+l.key+'"]'));
+  }
   // 头部基准单价 / 批量带入的销售单价
   $('#baseOut').textContent = c.ser ? `¥ ${money(c.ser.base)} /${c.ser.unit||"㎡"}` : '—';
   const pp = $('#pricePill');
@@ -3814,26 +4025,20 @@ function recompute() {
   });
   $('#accOut').textContent = '¥ ' + money(c.accTotal);
 
-  // 开启扇金额
-  $$('.sash', sashWrap).forEach(card => {
-    const s = state.sashes.find(x => x.id === Number(card.dataset.id));
-    const amt = card.querySelector('[data-amt]');
-    if (s && amt) amt.textContent = '¥ ' + money(s._amt || 0);
-  });
-
-  // 面积提示
+  if($('#areaPill')){
   const pill = $('#areaPill');
   pill.innerHTML = `已用面积 <b>${f3(c.sashAreaSum)}</b> / ${f3(c.area)} ㎡`;
   pill.classList.toggle('warn', c.areaInvalid);
+  }
 
   // 底部
   $('#totalOut').textContent = money(c.total);
-  $('#chipUnit').textContent = `单樘 ¥ ${money(c.unitTotal)}`;
+  $('#chipUnit').textContent = (c.frameBill.lines.some(l=>l.pending)?'暂计 · ':'')+`单樘 ¥ ${money(c.unitTotal)}`;
   $('#chipQty').textContent = `${c.qty} 樘`;
   $('#chipArea').textContent = `计价面积 ${f3(c.area)} ㎡`;
   $('#chipWarn').hidden = !c.areaInvalid;
 
-  updateSashHints();
+
   renderDetail(c);
 }
 
@@ -3886,25 +4091,25 @@ function renderDetail(c) {
   h += mrow('配件合计', '按各配件计价规则汇总', c.accTotal, 'sum');
 
   // 开启扇
-  h += mgrp(`三 · 开启扇（${state.sashes.reduce((a,s)=>a+sashQty(s),0)} 扇 · 合计 ${f3(c.sashAreaSum)} ㎡）`);
+  h += mgrp(`三 · 开启扇（${state.sashes.length} 扇 · 合计 ${f3(c.sashAreaSum)} ㎡）`);
   if (c.sashRows.length === 0) {
     h += `<div class="mrow"><div><div class="k" style="color:var(--muted)">当前为固定扇，无开启扇选配</div></div><div class="v mzero">¥ 0.00</div></div>`;
   } else {
     c.sashRows.forEach(r => {
-      h += mrow(`${r.name} · ${r.mode}${r.screen ? ' · 含纱扇' : ''}`, `${f3(r.area)} ㎡ — ${r.detail}`, r.v);
+      h += mrow(r.name,r.detail,r.v);
     });
   }
-  h += mrow('开启扇合计', '多扇叠加', c.sashTotal, 'sum');
+  h += mrow('开启扇合计', '公共配件按用量汇总', c.sashTotal, 'sum');
 
   // 汇总
   h += mgrp('四 · 合计');
   h += mrow('建议销售单价', `基础销售价 ¥${money(c.baseAmt)} + 配件 ¥${money(c.accTotal)} + 开启扇 ¥${money(c.sashTotal)}`, c.unitTotal);
-  h += `<div class="mrow sub"><div><div class="k">樘数</div><div class="f">按单樘单价累计</div></div><div class="v">× ${c.qty} 樘</div></div>`;
+  h += `<div class="mrow sub"><div><div class="k">数量</div><div class="f">按单樘单价累计</div></div><div class="v">× ${c.qty} 樘</div></div>`;
   h += `<div class="mrow total"><div><div class="k">产品总价</div><div class="f">单樘 ¥${money(c.unitTotal)} × ${c.qty} 樘</div></div><div class="v">¥ ${money(c.total)}</div></div>`;
 
   if (c.areaInvalid) {
     h += `<div class="mrow" style="border:1px solid #f6d8d5;background:var(--warn-soft);border-radius:9px;padding:10px 12px;margin-top:12px">
-      <div><div class="k" style="color:var(--warn);font-weight:600">开启扇面积校验未通过</div><div class="f" style="color:#c0552f">开启扇总面积 ${f3(c.sashAreaSum)} ㎡ 必须小于计价面积 ${f3(c.area)} ㎡</div></div>
+      <div><div class="k" style="color:var(--warn);font-weight:600">开启扇面积校验未通过</div><div class="f" style="color:#c0552f">开启扇总面积 ${f3(c.sashAreaSum)} ㎡ 不得超过计价面积 ${f3(c.area)} ㎡</div></div>
       <div class="v" style="color:var(--warn)">待调整</div>
     </div>`;
   }
@@ -4409,28 +4614,42 @@ $('#pricePill').addEventListener('click', () => {
 </script>
 <script type="text/plain" id="wbBridge">
 const piSafe=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let piDefault={},piFields,piSashes=[];
+let piDefault={},piFields;
 const piOptions={glass:'㎡',color:'㎡',style:'㎡',casing:'㎡',tube:'㎡',angle:'个',shape:'樘',bead:'樘',subframe:'樘'};
 function piLoadParts(pre={}){
  const ser=currentSeries();
  const parts=ser?.parts||piDefault;
  for(const [key,items] of Object.entries(parts)) ACCESS[key]=items;
+ for(const {key} of extraFields){
+   const box=piFields[key],list=parts[key]||[];
+   box.hidden=!list.length;box.style.display=list.length?'':'none';
+   if(!list.length){delete state[key+'Type'];continue}
+   const select=box.querySelector('select');
+   fillAccess(select,list,'件',true);
+   const prev=state.seriesId===ser?.id?state[key+'Type']:null;
+   select.value=state[key+'Type']=(list.find(o=>o.n===pre[key])||list.find(o=>o.id===prev)||list[0]).id;
+ }
+ for(const card of $$('.pi-card',piRoot)){
+   const boxes=[...card.querySelectorAll('.pi-grid > [data-pi-key]')];
+   card.style.display=boxes.length&&boxes.every(el=>el.hidden)?'none':'';
+ }
  for(const [key,unit] of Object.entries(piOptions)){
    const id=key+'Type',el=$('#'+id),list=ACCESS[key];
    fillAccess(el,list,unit,list.some(item=>item.p!==0));
    const chosen=list.find(o=>o.n===pre[key])||list.find(o=>o.id===state[id])||list[0];
    el.value=state[id]=chosen.id;
  }
- state.preMode=ACCESS.mode.find(o=>o.n===pre.mode)?.id||ACCESS.mode[0].id;
- for(const s of state.sashes){
-   for(const k of ['handle','sHandle','hinge','sHinge','hw','mode','guard','screen']){
-     if(k==='screen'&&typeof s.screen==='boolean') s.screen=s.screen?'mesh':'none';
-     if(!ACCESS[k].some(o=>o.id===s[k])) s[k]=ACCESS[k][0].id;
-   }
-   s.count=s.linked?1:Math.max(1,Math.round(num(s.count)));
-   if(s.area&&!s.w&&!s.h){s.w=1000;s.h=Math.round(s.area*1000)}
+ state.mode=ACCESS.mode.find(o=>o.id===state.mode)?.id||ACCESS.mode.find(o=>o.n===(pre.mode||state.initialMode))?.id||ACCESS.mode[0].id;
+ for(const k of sharedKeys){
+   const list=ACCESS[k],name=state.partDefaults[k];
+   const choice=list.find(o=>o.id===state.common[k])||list.find(o=>name&&(o.n===name||o.n.startsWith(name+'（')))||list[0];
+   state.common[k]=choice.id;
+   const select=piFields[k].querySelector('select');
+   fillAccess(select,list,'扇',list.some(o=>o.p));
+   select.value=choice.id;
  }
  state.seriesId=ser?.id||'';
+ renderDiagram();
  renderSashes();recompute();
 }
 function piField(f){
@@ -4458,17 +4677,41 @@ function piBuild(schema){
    piFields.areaOut.querySelector('.lbl').textContent='计价面积';
    piFields.price=$('#baseOut').closest('.head-right');
    piFields.acc=$('#accOut').closest('.head-right');
-   piFields.sash=$('#addSash').closest('.head-right');
+   for(const k of sharedKeys){
+     const el=document.createElement('label');el.className='field';
+     el.innerHTML=`<span class="lbl"></span><div class="ctl"><select data-shared="${k}"></select></div>`;
+     piFields[k]=el;
+   }
+   const diagram=document.createElement('div');diagram.className='pi-plan';
+   diagram.innerHTML=`<div class="plan-title"><b>分格与活动扇尺寸</b></div>
+    <p class="plan-help">先在图上划分门窗、调整尺寸，再到下方表格核对。所有活动扇共用一种开启方式。</p>
+    <div class="mode-bar" data-pi-key="mode"><b>统一开启方式</b><div id="modes"></div></div>`;
+   $('.plan-title',diagram).append($('#cellPill'),$('#areaPill'));
    $('#addSash').textContent='＋ 添加活动扇';
-   const diagram=document.createElement('details');
-   diagram.className='pi-plan';
-   diagram.innerHTML='<summary>分格与图示　</summary>';
-   diagram.querySelector('summary').append($('#cellPill'));
-   diagram.append($('#addRow').closest('.toolbar'),$('#tree').closest('.split-grid'));
+   const toolbar=$('#addRow').closest('.toolbar');toolbar.prepend($('#addSash'));
+   const split=$('#tree').closest('.split-grid'),panel=$('.diagram-wrap',split);
+   $('.diagram-hint',panel).textContent='点击分格添加行列 · 右键设置开启方式 · 点击蓝色尺寸修改（mm）';
+   $('.sub-title',panel).textContent='立面图';
+   toolbar.insertAdjacentHTML('afterbegin','<strong>分格核对</strong>');
+   split.prepend(panel);$('#tree').before(toolbar);diagram.append(split);
+   $('.legend',diagram).textContent='F 固定扇　虚线 内开　实线 外开 / 上悬';
    piFields.diagram=diagram;
+   piFields.mode=diagram.querySelector('.mode-bar');
+   piFields.mode.style.gridColumn=diagram.style.gridColumn='1 / -1';
+   for(const k of ['glassArea','casingArea','tubeArea','angleQty']){
+     const ctl=$('#'+k).closest('.ctl');ctl.parentNode.classList.add('one');
+     const el=document.createElement('label');el.className='field';
+     el.innerHTML='<span class="lbl"></span>';el.append(ctl);piFields[k]=el;
+   }
+   for(const k of ['rowHeights','colWidths','cellTypes','sashCount','sashArea','t_unit','t_sug','t_price','t_disc','t_amt']){
+     const el=document.createElement('div');el.className='field';
+     el.innerHTML='<span class="lbl"></span><output style="display:block;padding:10px 12px;background:#f5f8fd;border-radius:8px;overflow-wrap:anywhere" data-stat="'+k+'"></output>';
+     piFields[k]=el;
+   }
    for(const el of [cat2El,cat3El,supEl,serEl])el.addEventListener('change',()=>piLoadParts());
  }
- piSashes=[];
+
+ extraFields=schema.flatMap(g=>g.fields.filter(f=>f.extra));
  $$('.card',root).forEach(el=>el.remove());
  for(const g of schema){
    const card=document.createElement('section');
@@ -4478,35 +4721,31 @@ function piBuild(schema){
    const head=$('.card-head',card),grid=$('.grid',card);
    if(has('series'))head.append(piFields.price);
    if(has('style'))head.append(piFields.acc);
-   for(const f of g.fields.filter(f=>!f.sash)){
-     const box=piField(f);box.dataset.piKey=f.key;grid.append(box);
+   for(const f of g.fields){
+     const box=piField(f);if(f.extra)piFields[f.key]=box;box.dataset.piKey=f.key;grid.append(box);
+     if(box.querySelector('[data-stat]')||['glassArea','tubeArea','casingArea','angleQty'].includes(f.key))box.querySelector('.lbl').textContent=f.label;
    }
    if(!grid.children.length)grid.remove();
-   if(has('areaOut'))card.append(piFields.diagram);
-   const fields=g.fields.filter(f=>f.sash);
-   if(fields.length){
-     const main=has('count');
-     const wrap=main?sashWrap:document.createElement('div');
-     wrap.className='sash-wrap';
-     if(main)head.append(piFields.sash);
-     card.append(wrap);piSashes.push({fields,wrap,main});
+
+   if(has('handle')){
+     const hint=document.createElement('div');hint.id='commonHint';hint.className='plan-help';grid.before(hint);
    }
+   for(const f of g.fields.filter(f=>sharedKeys.includes(f.key)))piFields[f.key].querySelector('.lbl').textContent=f.label;
    $('.foot-note',root).before(card);
  }
  setupCollapsible();
 }
 function piRenderSashes(){
- for(const {wrap,fields,main} of piSashes){
-   wrap.innerHTML=state.sashes.map((s,i)=>{
-     const controls=fields.map(f=>{
-       const key=f.key,k=key==='sw'?'w':key==='sh'?'h':key;
-       const count=k==='count';
-       if(['w','h','count'].includes(k))return `<label class="field"><span class="lbl">${f.label}</span><div class="ctl"><input type="number" class="has-unit" data-field="${k}" min="1" step="1" value="${num(s[k])||''}" ${s.linked?'readonly':''}><span class="unit">${count?'个':'mm'}</span></div></label>`;
-       const disabled=['sHinge','sHandle'].includes(k)&&!hasScreen(s);
-       return `<label class="field"><span class="lbl">${f.label}</span><div class="ctl"><select data-field="${k}" ${disabled?'disabled':''}>${disabled?'<option>未选纱窗</option>':ACCESS[k].map(o=>`<option value="${piSafe(o.id)}" ${s[k]===o.id?'selected':''}>${piSafe(o.n)}${o.p?' · ¥'+o.p+(k==='mode'?'/㎡':'/个'):''}</option>`).join('')}</select></div></label>`;
-     }).join('');
-     return `<div class="sash" data-id="${s.id}"><div class="sash-head"><div class="sash-title">活动扇 ${i+1} ${s.linked?' · '+cellLabel(s.linked)+' 联动':''}</div>${main?'<div class="sash-right"><span data-amt class="sash-amt"></span><button class="icon-btn" data-act="del" title="移除活动扇">×</button></div>':''}</div><div class="grid pi-grid">${controls}</div></div>`;
-   }).join('')||'<div class="empty">暂无活动扇，整窗按固定扇计价</div>';
+ if(!piFields||!$('#modes'))return;
+ syncLinked();
+ const n=state.sashes.length;
+ $('#modes').innerHTML=ACCESS.mode.map(o=>`<button type="button" data-opening="${o.id}" aria-pressed="${state.mode===o.id}"><svg viewBox="0 0 34 34" width="32" height="32"><rect x="3" y="3" width="28" height="28" fill="white" stroke="#149455" stroke-width="1.8"/>${glyph(o.n,3,3,28,28)}</svg>${o.n}</button>`).join('');
+ $('#commonHint').textContent=n?'每樘 '+n+' 扇 · 活动扇共用配件，默认按活动扇数量计价。':'当前为固定窗。请在立面图中添加活动扇。';
+ for(const k of sharedKeys){
+   const el=piFields[k].querySelector('select');
+   el.disabled=!n||(meshKeys.includes(k)&&!hasMesh());
+   el.value=state.common[k];
+   if(meshKeys.includes(k)&&!hasMesh())el.selectedIndex=-1;
  }
 }
 function piInit(p){
@@ -4525,7 +4764,7 @@ function piInit(p){
    (((CATALOG[state.cat2]??={})[state.cat3]??={})[state.supplier]??=[]).push({name:state.series,base:p.oldPrice||0,unit:'㎡'});
  }else Object.assign(state,{cat2:'',cat3:'',supplier:'',series:''});
  state.params=p.state?.params||{};
- piBuild(p.layout);
+ manualUnit=p.manualUnit??null;piBuild(p.layout);
  piLoadParts(p.state?{}:p.pre);
 }
 
@@ -4647,9 +4886,40 @@ function piInit(p){
       }
       d.qty=num(p.prefill.qty)||d.qty;
     }
-    d.sashes=d.sashes||[];
+    piFields?.diagram?.querySelector('.legacy-note')?.remove();
+    for(const r of d.rows||[]){rowSeq=Math.max(rowSeq,+r.id||0);for(const c of r.cols||[])colSeq=Math.max(colSeq,+c.id||0)}
+    const legacy=!d.common&&p.state?d.sashes||[]:[];
+    const old=legacy[0]||{};
+    d.common=d.common||Object.fromEntries(sharedKeys.map(k=>[k,old[k]]));
+    d.mode=d.mode||'';
+    d.initialMode=p.pre?.mode||'';
+    d.seriesId=d.seriesId||p.spuId||'';
+    d.sashes=[];
+    if(legacy.length){
+      if(typeof old.screen==='boolean')d.common.screen=old.screen?'mesh':'none';
+      const loose=legacy.filter(s=>!s.linked);
+      if(loose.length){
+        const rows=d.rows.some(r=>r.cols.some(c=>c.open))?d.rows:[];
+        for(const s of loose){
+          const w=num(s.w),h=num(s.h);
+          const count=Math.max(1,Math.round(num(s.count)));
+          const last=rows.at(-1);
+          const row=last&&last.h===h&&!last.id?last:{h,cols:[]};
+          if(row!==last)rows.push(row);
+          for(let i=0;i<count;i++)row.cols.push({...newCol(w),open:true});
+        }
+        for(const r of rows)if(!r.id){
+          r.id=++rowSeq;
+          const rest=d.w-r.cols.reduce((a,c)=>a+num(c.w),0);
+          if(rest>0)r.cols.push(newCol(rest));
+        }
+        const rem=d.h-rows.reduce((a,r)=>a+num(r.h),0);
+        if(rem>0)rows.push({id:++rowSeq,h:rem,cols:[newCol(d.w)]});
+        d.rows=rows;
+      }
+    }
     Object.assign(state, d);
-    state.componentRules=p.rules||{};state.partDefaults=p.partDefaults||{};
+    state.loadingParts=true;state.inquiryPrices={...p.inquiryPrices};state.componentRules=p.rules||{};state.partDefaults=p.partDefaults||{};
     for(const id of ['shapeType','beadType','subframeType'])state[id]=d[id]||'';
     piInit(p);
 
@@ -4662,7 +4932,17 @@ function piInit(p){
       r.cols.forEach(function(c){ colSeq = Math.max(colSeq, +c.id||0); });
     });
     if(!Array.isArray(state.sashes)) state.sashes = [];
-    state.sashes.forEach(function(s){ sashSeq = Math.max(sashSeq, +s.id||0); });
+    if(legacy.length){
+      for(const k of sharedKeys){
+        const item=ACCESS[k].find(o=>o.id===state.common[k]);
+        if(!item?.needsInquiry)continue;
+        const values=legacy.filter(s=>s[k]===item.id).map(s=>p.inquiryPrices?.[inquiryKey(state.seriesId,k,item.n,s.id)]);
+        if(values.length&&values.every(v=>validInquiry(v)&&+v===+values[0]))state.inquiryPrices[inquiryKey(state.seriesId,k,item.n)]=values[0];
+      }
+      const note=document.createElement('p');note.className='legacy-note';
+      note.textContent='旧版活动扇已转为分格，公共配件沿用首扇配置。请核对尺寸、开启方式和配件后保存。';
+      piFields.diagram.prepend(note);
+    }
 
     syncWorkbenchInputs();
     ['glassType','casingType','tubeType','angleType','styleType','colorType'].forEach(function(id){
@@ -4675,33 +4955,18 @@ function piInit(p){
     angleQtyEl.value   = num(state.angleQty)   ? String(num(state.angleQty)) : '';
     renderArea();
     try{ if(typeof detailOpen!=='undefined' && detailOpen) toggleDetail(false); }catch(e){}
+    state.loadingParts=false;
     refreshAll();
     try{ syncDrawerOffset(); }catch(e){}
     window.scrollTo(0, 0);
-    if(p.focusParts) requestAnimationFrame(()=>$('#addSash').scrollIntoView({block:'center'}));
+    if(p.focusParts) requestAnimationFrame(()=>{
+      const field=piRoot.querySelector('[data-ask-price][aria-invalid=true]')||Array.from(piRoot.querySelectorAll('[data-ask-price]')).find(el=>!el.value)||piRoot.querySelector('[data-ask-price]');
+      (field||(state.sashes.length?$('#commonHint'):$('#addSash'))).scrollIntoView({block:'center'});
+      field?.focus({preventScroll:true});
+    });
   }
 
-  function openModeName(){
-    var cat3 = String(state.cat3||'');
-    var sashes = state.sashes||[];
-    if(!sashes.length){
-      if(/推拉/.test(cat3)) return '推拉';
-      if(/折叠/.test(cat3)) return '折叠';
-      return '固定';
-    }
-    const actual=pick(ACCESS.mode,sashes[0].mode)?.n;
-    if(['内开内倒','外开','内开','推拉','折叠'].includes(actual))return actual;
-    if(/内开内倒/.test(cat3)) return '内开内倒';
-    if(/推拉/.test(cat3)) return '推拉';
-    if(/折叠/.test(cat3)) return '折叠';
-    if(/外开|外平开/.test(cat3)) return '外开';
-    if(/平开/.test(cat3)) return '平开';
-    if(/上悬/.test(cat3)) return '外开';
-    var modes = sashes.map(function(s){ return s.mode; });
-    if(modes.indexOf('m2')>=0 || modes.indexOf('m3')>=0) return '外开';
-    return '内开';
-  }
-
+  function openModeName(){return state.sashes.length?sharedMode():'固定'}
   function modelOf(name){
     var m = String(name||'').trim().match(/^[A-Za-z0-9][A-Za-z0-9+\-]*/);
     return m ? m[0] : String(name||'').trim();
@@ -4710,19 +4975,12 @@ function piInit(p){
   function buildResult(){
     var c = compute();
     var sashes = state.sashes||[];
-    var screens = sashes.filter(hasScreen);
-    var glass = pick(ACCESS.glass, state.glassType);
-
-    var hNames = uniqJoin(sashes.map(function(s){ var x=pick(ACCESS.handle, s.handle); return x?x.n:''; }));
-    var nNames = uniqJoin(sashes.map(function(s){ var x=pick(ACCESS.hinge, s.hinge); return x?x.n:''; }));
-    var wNames = uniqJoin(sashes.map(function(s){ var x=pick(ACCESS.hw, s.hw); return x?x.n:''; }));
-    var shNames = uniqJoin(screens.map(function(s){ var x=pick(ACCESS.sHandle, s.sHandle); return x?x.n:''; }));
-    var snNames = uniqJoin(screens.map(function(s){ var x=pick(ACCESS.sHinge, s.sHinge); return x?x.n:''; }));
-    var swNames = uniqJoin(screens.map(function(s){ var x=pick(ACCESS.screen, s.screen); return x?x.n:''; }));
-    var screenTxt = '';
-    if(screens.length){
-      screenTxt = '纱窗 ×' + screens.reduce((a,s)=>a+sashQty(s),0) + (swNames ? '（' + swNames + '）' : '');
-    }
+    const glass=pick(ACCESS.glass,state.glassType);
+    const commonName=k=>{
+      if(!sashes.length||meshKeys.includes(k)&&!hasMesh()||['no','none'].includes(state.common[k]))return '';
+      return pick(ACCESS[k],state.common[k])?.n||'';
+    };
+    renderDiagram();
 
     return {
       w: num(state.w), h: num(state.h),
@@ -4737,29 +4995,26 @@ function piInit(p){
       basePrice: r2(c.basePrice),
       unitTotal: r2(c.unitTotal),
       total: r2(c.total),
-      sashCount: sashes.reduce((a,s)=>a+sashQty(s),0),
-      screenCount: screens.reduce((a,s)=>a+sashQty(s),0),
-      accNames: {
-        a_glassHandle: hNames,
-        a_glassHinge: nNames,
-        a_glassHW: wNames,
-        a_screenHandle: shNames,
-        a_screenHinge: snNames,
-        a_guardrail:uniqJoin(sashes.map(s=>s.guard==='no'?'':pick(ACCESS.guard,s.guard)?.n||'')),
-        a_screen: screenTxt
-      },
+      sashCount:sashes.length,screenCount:hasMesh()?sashes.length:0,
+      elevation:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#diagram svg').outerHTML),
+      accNames:{a_glassHandle:commonName('handle'),a_glassHinge:commonName('hinge'),a_glassHW:commonName('hw'),
+        a_screenHandle:commonName('sHandle'),a_screenHinge:commonName('sHinge'),a_screenHW:commonName('sHw'),
+        a_guardrail:commonName('guard'),a_screen:commonName('screen')},
       extras: (c.accList||[]).map(function(x){ return {k:x.k, f:x.f, v:r2(x.v)}; }),
-      state: JSON.parse(JSON.stringify({...state,componentRules:undefined}))
+      state: JSON.parse(JSON.stringify({...state,componentRules:undefined,sashes:undefined,partDefaults:undefined}))
     };
   }
 
   function onConfirm(){
     var c = compute();
+    const invalid=piRoot.querySelector('.ask-field input[aria-invalid=true]');
+    if(invalid){invalid.focus();toast('请填写有效的询价单价，或留空稍后补填');return}
     if(c.frameBill.lines.some(x=>x.error)){toast('配件价格异常，请检查用量或联系报价配置管理员');return}
     if(!c.ser || !state.series){ toast('请先选择完整的产品系列'); return; }
     if(!(num(state.w)>0 && num(state.h)>0)){ toast('请先填写外框宽与外框高'); return; }
-    if(!Number.isInteger(+state.qty)||+state.qty<1){toast('樘数须为正整数');return}
-    if(state.sashes.some(s=>!(s.w>0&&s.h>0&&Number.isInteger(s.count)&&s.count>=1))){toast('请填写活动扇宽、高及正整数个数');return}
+    if(!Number.isInteger(+state.qty)||+state.qty<1){toast('数量须为正整数');return}
+    if(!state.rows.length||state.rows.some(r=>!r.cols.length||!(r.h>0)||r.cols.some(c=>!(c.w>0)))){toast('请补齐分格行高和列宽');return}
+    if(state.rows.some(r=>r.cols.reduce((a,c)=>a+num(c.w),0)!==W_())||state.rows.reduce((a,r)=>a+num(r.h),0)!==H_()){toast('请核对行高与列宽合计，或使用均分按钮');return}
     if([state.wall,state.sill,state.glassArea,state.angleQty,state.casingArea,state.tubeArea].some(v=>num(v)<0)){
       toast('尺寸和用量不能为负数');return;
     }
@@ -4917,16 +5172,17 @@ PTYPES.forEach(t=>{ PTYPE_NAME[t.key]=t.name; PTYPE_BY_NAME[t.name]=t.key; });
 /* 被品类字段接管的通用字段：选定品类后这些列在卡片/表格里让位 */
 const TYPE_HIDE_KEYS=['model','size','qty','unit','price','discount','amount'];
 
-/* 门窗：按洞口宽高与系列单价计算；计价数量随樘数 / 洞口面积带出 */
+/* 门窗：按洞口宽高与系列单价计算；计价数量随数量 / 洞口面积带出 */
 const TYPE_FIELDS={
   doorwin:[
     {key:'t_model', label:'型号',      type:'text',   req:true,  ph:'如 DW-S75'},
     {key:'t_w',     label:'洞口宽',    type:'number', req:true,  unit:'mm'},
     {key:'t_h',     label:'洞口高',    type:'number', req:true,  unit:'mm'},
     {key:'t_series',label:'产品系列',  type:'text',   req:true,  ph:'如 75 系列断桥铝'},
-    {key:'t_open',  label:'开启方式',  type:'select', req:true,  options:['内开内倒','内开','外开','推拉','平开','折叠','固定']},
+    {key:'t_open',label:'开启方式',type:'select',req:true,options:['内开','内开内倒','外开','上悬','外开上悬','固定']},
+    {key:'t_elevation',label:'立面图',type:'drawing'},
     {key:'t_glass', label:'玻璃',      type:'text',   req:true,  ph:'5+12A+5 双钢中空'},
-    {key:'t_leaf',  label:'樘数',      type:'number', req:true,  unit:'樘'},
+    {key:'t_leaf',  label:'数量',      type:'number', req:true,  unit:'樘'},
     {key:'t_unit',  label:'计价单位',  type:'unit',   req:true,  options:['樘','㎡','套']},
     {key:'t_sug',   label:'建议销售单价',type:'auto',   unit:'元', hint:'基础销售价 + 配件合计'},
     {key:'t_price', label:'销售单价',  type:'money',  req:true,  hint:'默认等于建议销售价，可改'},
@@ -4957,7 +5213,8 @@ const ACC_FIELDS=[
   {key:'a_screenHinge', label:'纱扇铰链',   ph:'如 纱窗专用铰链'},
   {key:'a_glassHW',     label:'玻扇五金',   ph:'如 传动器 / 锁点组'},
   {key:'a_guardrail',   label:'开启位护栏', ph:'如 隐形护栏 900 高'},
-  {key:'a_screen',      label:'纱窗',       ph:'如 304 金刚网'}
+  {key:'a_screen',label:'纱窗',ph:'如 304 金刚网'},
+  {key:'a_screenHW',label:'纱扇五金',ph:'如 标准纱扇五金包'}
 ];
 const ACC_LABEL={}; ACC_FIELDS.forEach(f=>{ACC_LABEL[f.key]=f.label;});
 const accRaw=(p,k)=>(p&&p.acc&&p.acc[k]!=null)?p.acc[k]:'';
@@ -4996,7 +5253,7 @@ const seriesRate=(model,unit)=>{
 };
 /* 门窗洞口面积（㎡） */
 const doorArea=p=>{ const w=tvNum(p,'t_w'),h=tvNum(p,'t_h'); return (w>0&&h>0)?w*h/1e6:0; };
-/* 计价数量的自动值：按樘 → 樘数；按㎡ → 洞口面积 × 樘数。
+/* 计价数量的自动值：按樘 → 数量；按㎡ → 洞口面积 × 数量。
    洞口未复尺（面积为 0）时沿用产品库带入的建议数量，避免加购后金额直接变 0 */
 function autoQty(p){
   const u=tvRaw(p,'t_unit')||'樘';
@@ -5073,6 +5330,7 @@ function tvCellInner(p,f){
   if(fIsDisc(f)) v=c.sugg>0?c.disc.toFixed(2)+'%':'—';
   else if(f.type==='auto'){
     const bill=p.tv?._bill;
+    if(bill?.lines.some(l=>l.pending))return '<span style="color:#aa5500">待询价</span>';
     if(bill?.lines.some(l=>l.error))return '<span style="color:var(--danger)">配件计价异常</span>';
     const tip=bill?['基础销售价 '+fmt(bill.base),...bill.lines.map(l=>l.name+' '+fmt(l.value)),'建议销售单价 '+fmt(c.sugg)].join('\n'):'';
     v=tip?'<span title="'+esc(tip)+'">'+fmt(c.sugg)+'</span>':fmt(c.sugg);
@@ -5472,7 +5730,29 @@ function control(p,f,sm){
 }
 
 /* 类型字段控件 */
+function elevationField(p){
+ const src=p.tv?.t_elevation;
+ if(!src)return showWorkbench(p)&&canWork(currentQuote)?'<button type="button" data-act="wb" class="draw-add">＋ 在工作台绘制</button>':'—';
+ return `<button type="button" class="drawing" data-zoom-drawing title="放大立面图"><img src="${esc(src)}" alt="${esc(p.tv.t_open)}立面图"><span>查看大图</span></button>`;
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-zoom-drawing]');
+ if(!btn)return;
+ const panel=document.createElement('dialog');
+ panel.className='drawing-modal';
+ panel.innerHTML='<div><b>门窗立面图</b><button type="button">关闭 ×</button></div>';
+ panel.append(btn.querySelector('img').cloneNode());
+ document.body.append(panel);
+ panel.querySelector('button').onclick=()=>panel.close();
+ panel.onclose=()=>panel.remove();
+ panel.showModal();
+});
 function typeControl(p,f,sm){
+  if(f.key==='t_elevation')return elevationField(p);
+  if(p.tv?.t_elevation&&['t_open','t_w','t_h'].includes(f.key)){
+    if(!showWorkbench(p))return '<span class="ro-box">'+esc(p.tv[f.key])+'</span>';
+    return `<button type="button" class="elev-read" data-act="wb" title="在工作台调整尺寸和开启方式">${esc(p.tv[f.key])}</button>`;
+  }
   const c=tvCalc(p);
   const cls='inp'+(sm?' sm':'');
   if(fIsAmt(f)) return `<div class="ro-amt ${sm?'sm':''}" data-amt="${p.id}">${fmt(c.amt)}</div>`;
@@ -5483,8 +5763,8 @@ function typeControl(p,f,sm){
     return `<div class="ro-box ro-lock ${sm?'sm':''}" data-tv="${p.id}:${f.key}" title="${esc(f.hint||'')}">${tvCellInner(p,f)}</div>`;
   }
   if(f.type==='select'||f.type==='unit'){
-    const opts=f.options||UNITS;
-    const cur=String(getVal(p,f)||opts[0]);
+    const opts=[...(f.options||UNITS)];
+    const cur=String(getVal(p,f)||opts[0]);if(!opts.includes(cur))opts.push(cur);
     return `<select class="${cls}" data-pid="${p.id}" data-k="${f.key}">${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   }
   const type=f.type==='money'||f.type==='number'?'number':'text';
@@ -5567,20 +5847,27 @@ function cardHTML(p,i){
       </div>
       <div class="pc-fields">${fields.map(f=>cellHTML(p,f)).join('')}</div>
     </div>
+    ${inquirySummary(p)}
     ${accSectionHTML(p)}
   </article>`;
 }
 
 /* 卡片底部「更多配件」：默认收起，点击展开；只读展示工作台保存的配件 */
+function inquirySummary(p){
+ const rows=p.tv?._bill?.lines.filter(l=>l.needsInquiry)||[];
+ if(!rows.length)return '';
+ return `<div class="ask-summary"><b>需询价</b><div>${rows.map(l=>`<span>${l.sashIndex?'活动扇 '+l.sashIndex+' · ':''}${esc(l.name)}　${l.pending?'待填单价':fmt(l.price)}</span>`).join('')}</div>
+ ${canWork(currentQuote)?`<button type="button" data-act="wb" data-wb-parts>${rows.some(l=>l.pending)?'填写询价':'修改询价'}</button>`:''}</div>`;
+}
 function accSectionHTML(p){
   if(!partsByCategory[state.ptype]) return '';
-  const groups=partGroups(p);
+  const groups=partGroups(state.ptype,p);
   const open=state.accOpen.has(p.id);
-  const n=accCount(p);
-  const values=groups.map(([group,fields])=>`<div class="acc-heading">${esc(group)}</div>`+
-    fields.map(f=>`<div class="acc-f"><span class="fl">${esc(f.label)}</span><span class="acc-value">${esc(accRaw(p,f.key)||'—')}</span></div>`).join('')).join('');
-  const note=!canWork(currentQuote)?'当前报价只读':!showWorkbench(p)?'当前产品未启用工作台':
-    `<span>${state.ptype==='doorwin'?'配件随活动扇配置更新':'配件随卫浴工作台保存更新'}</span><button type="button" data-act="wb" data-wb-parts>在工作台编辑</button>`;
+  const n=groups.reduce((n,[,fields])=>n+fields.length,0);
+  const values=!groups.length?'<div class="acc-heading">暂无已选配件</div>':groups.map(([group,fields])=>`<div class="acc-heading">${esc(group)}</div>`+
+    fields.map(f=>`<div class="acc-f"><span class="fl">${esc(f.label)}</span><span class="acc-value">${esc(f.value)}</span></div>`).join('')).join('');
+  const note=!canWork(currentQuote)?'当前报价只读':!showWorkbench(p)?'标品按产品库规格报价':
+    `<span>${state.ptype==='doorwin'?'配件随门窗工作台保存更新':'配件随卫浴工作台保存更新'}</span><button type="button" data-act="wb" data-wb-parts>在工作台编辑</button>`;
   return `<div class="pc-more ${open?'open':''}" data-more="${p.id}">
     <button class="pc-more-h" type="button" data-acc-toggle="${p.id}" aria-expanded="${open?'true':'false'}">
       <span class="chev"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -5683,7 +5970,7 @@ function tableHTML(list){
   const W={ck:30,idx:26,image:44,__space:84,code:92,name:132,model:64,size:92,qty:56,unit:66,price:84,discount:82,amount:96,remark:110,boxes:66,perbox:76,width:60,height:60,act:64,
     /* 品类字段（门窗 / 卫浴） */
     t_model:100,t_sug:100,t_price:100,t_disc:76,t_amt:110,
-    t_w:86,t_h:86,t_series:124,t_open:96,t_glass:140,t_leaf:70,t_unit:86,
+    t_w:86,t_h:86,t_series:124,t_open:106,t_elevation:125,t_glass:140,t_leaf:70,t_unit:86,
     b_model:100,b_size:116,b_series:124,b_material:84,b_install:84,b_qty:70,b_unit:86,b_sug:100,b_price:100,b_disc:76,b_amt:110};
   /* 品类列的单位放到表头，给输入框让出宽度 */
   const colUnit=c=>{
@@ -5728,7 +6015,7 @@ function tableHTML(list){
       <td class="idx num" style="width:26px">${String(i+1).padStart(2,'0')}</td>
       ${tds}
       <td style="width:96px"><div class="tacts">
-        ${showWorkbench(p)?'<button class="wb-btn" data-act="wb">工作台</button>':''}
+         ${p.tv?._bill?.lines.some(l=>l.needsInquiry)?'<button class="wb-btn" data-act="wb" data-wb-parts>需询价</button>':''} ${showWorkbench(p)?'<button class="wb-btn" data-act="wb">工作台</button>':''}
         <button class="tact" data-act="del" title="删除产品">✕</button>
       </div></td>
     </tr>`;
@@ -5875,6 +6162,7 @@ document.addEventListener('dragend',()=>{
 });
 
 function renderSummary(){
+  $('.qb-lab').textContent=state.products.some(p=>p.tv?._bill?.lines.some(l=>l.pending))?'暂计总额 · 待询价':'报价总额';
   let catalogTotal=0, customTotal=0;
   state.products.forEach(p=>{
     if(p.isCustomProduct===true) customTotal+=amountOf(p);
@@ -6553,8 +6841,8 @@ function wbPostInit(){
   f.contentWindow.postMessage({
     source:'ga-quote', type:'init',
     data:{productId:p.id,name:p.name||'',state:wbStateOf(p),prefill:wbPrefillOf(p),
-      focusParts:wbFocusParts,partDefaults:Object.fromEntries(Object.entries(linkedParts).map(([k,key])=>[key,accRaw(p,k)||settings.doorwin.defaults[k]||''])),
-      rules:settings.doorwin.rules,layout:piLayout(),catalog:PLIB.filter(it=>it.cat==='doorwin').map(doorSeries),
+      inquiryPrices:p.tv?.inquiryPrices||{},focusParts:wbFocusParts,partDefaults:Object.fromEntries(Object.entries(linkedParts).map(([k,key])=>[key,accRaw(p,k)||''])),
+      manualUnit:p.tv?._manual?num(p.tv.t_price):null,      rules:settings.doorwin.rules,layout:piLayout(),catalog:PLIB.filter(it=>it.cat==='doorwin').map(doorSeries),
       defaultParts:doorParts,spuId:p.spuId,oldPrice:p.tv?._wb?.basePrice,
       pre:{glass:p.tv?.t_glass,color:p.custom?.['x_颜色'],mode:p.tv?.t_open,...p.libraryOptions}}
   },'*');
@@ -6565,7 +6853,10 @@ function openWorkbench(pid,focusParts=false){
   if(!canWork(currentQuote))return;
   const p=state.products.find(x=>x.id===pid);
   if(!p) return;
-  if(!showWorkbench(p)) return;
+  if(!showWorkbench(p)){
+    if(focusParts&&p.tv?._bill?.lines.some(l=>l.needsInquiry))openInquiryOnly(p);
+    return;
+  }
   if(state.ptype==='bath') return openBathWorkbench(p,focusParts);
   if($('#drawerPreview').classList.contains('show')) closePreview();
   if(blockedCategory('doorwin'))return rejectCategoryChange();
@@ -6594,7 +6885,6 @@ function applyWorkbenchData(p,d){
   if(!p||!d) return;
   if(!p.tv) p.tv={};
   const tv=p.tv;
-  const hadWb=!!tv._wb;
   const unitTotal=num(d.unitTotal);
   const item=PLIB.find(it=>it.cat==='doorwin'&&it.id===d.state?.seriesId);
   if(item){
@@ -6609,11 +6899,13 @@ function applyWorkbenchData(p,d){
   tv.t_h=d.h==null?'':String(d.h);
   tv.t_series=d.series||'';
   tv.t_open=d.openMode||'内开';
+  tv.t_elevation=d.elevation;
   tv.t_glass=d.glass||'';
   tv.t_leaf=String(d.qty||1);
   tv.t_unit='樘';
   if(!tv._manual)tv.t_price=String(unitTotal);
   tv._frameBill=d.frameBill;
+  tv.inquiryPrices={...d.state.inquiryPrices};
   tv._linkedNames=d.accNames;
   delete tv._bill;
   /* 建议销售价随工作台单樘价带出，避免被通用价目表覆盖 */
@@ -6632,8 +6924,8 @@ function applyWorkbenchData(p,d){
   /* 活动扇配件回填 */
   if(!p.acc) p.acc=accDefaults();
   const names=d.accNames||{};
-  const managed=['a_glassHandle','a_screenHandle','a_glassHinge','a_screenHinge','a_glassHW','a_guardrail','a_screen'];
-  if(num(d.sashCount)>0||hadWb){
+  const managed=Object.keys(linkedParts);
+  {
     managed.forEach(k=>{ p.acc[k]=names[k]||''; });
     if(accCount(p)>0) state.accOpen.add(p.id);
   }
@@ -6808,7 +7100,7 @@ const PLIB_ART={
   faucet:`<path d="M88 184V98c0-26 20-44 46-44h10"/><path d="M144 54v28"/><path d="M122 82h44v14h-44z"/><path d="M72 184h82"/><path d="M100 112h14"/>`,
   towel:`<path d="M70 82h120"/><path d="M86 82v28c0 8 6 12 14 12h24"/><rect x="150" y="68" width="38" height="26" rx="4"/><path d="M66 186h128"/><path d="M86 150h38M150 150h38"/>`
 };
-const plibOpt=(key,label,opts)=>({key,label,options:opts.map(o=>Array.isArray(o)?{label:o[0],delta:o[1]}:{label:o,delta:0})});
+const plibOpt=(key,label,opts)=>({key,label,options:opts.map(o=>Array.isArray(o)?{label:o[0],delta:o[1],needsInquiry:o[2]===true}:{label:o,delta:0})});
 const PLIB_GLASS=[['5+20A+5 双钢化中空',0],['6+16A+6 Low-E',180],['三玻两腔 Low-E',360]];
 const PLIB_COLOR=[['氟碳灰',0],['香槟金',60],['星空黑',80],['木纹转印',150]];
 /* 三级品类对应的开启 / 轨道 / 扇数配置（系列规格第一项） */
@@ -6825,7 +7117,7 @@ const PLIB_OPEN={
 const doorParts = {
   shape:[{id:'rect',n:'标准矩形',p:0},{id:'arc',n:'拱形顶',p:0},{id:'circle',n:'圆形',p:0},{id:'corner',n:'转角 L 型',p:0},{id:'trap',n:'梯形',p:0}],
   bead:[{id:'flat',n:'平压线',p:0},{id:'round',n:'圆弧压线',p:0},{id:'square',n:'方压线',p:0}],
-  guard:[{id:'no',n:'无',p:0},{id:'hidden',n:'隐形护栏',p:0},{id:'rail',n:'铝合金护栏',p:0}],
+  guard:[{id:'no',n:'无',p:0},{id:'hidden',n:'隐形护栏',p:0,needsInquiry:true},{id:'rail',n:'铝合金护栏',p:0}],
   screen:[{id:'none',n:'无',p:0},{id:'mesh',n:'304 金刚网',p:75},{id:'plus',n:'加强金刚网',p:140}],
   subframe:[{id:'no',n:'无',p:0},{id:'al',n:'铝合金副窗框',p:0},{id:'steel',n:'钢副窗框',p:0}],
   glass: [
@@ -6867,15 +7159,11 @@ const doorParts = {
     { id: 'k5', n: '木纹转印', p: 150 }
   ],
   /* 开启扇 */
-  mode: [
-    { id: 'm1', n: '平开（内开）', p: 520 },
-    { id: 'm2', n: '外开', p: 560 },
-    { id: 'm3', n: '上悬', p: 480 }
-  ],
+  mode:['内开','内开内倒','外开','上悬','外开上悬'].map((n,i)=>({id:'open'+i,n,p:0})),
   handle: [
     { id: 'h1', n: '国产标准执手', p: 85 },
     { id: 'h2', n: '德国好博执手', p: 260 },
-    { id: 'h3', n: '智能指纹执手', p: 880 }
+    { id: 'h3', n: '智能指纹执手', p: 0, needsInquiry:true }
   ],
   hinge: [
     { id: 'n1', n: '普通合页（2 只）', p: 60 },
@@ -6904,7 +7192,7 @@ const DS=(id,group,l2,l3,supplier,name,model,price,unit,qty0,kind,desc,over)=>{
   const o=over||{}, op=PLIB_OPEN[l3]||PLIB_OPEN.casement;
   return {
     id, cat:'doorwin', group, l2, l3, supplier, kind, name, model, price, unit, qty0, desc,
-    specs:[plibOpt('open',op.label,o.open||op.opts),
+    specs:[plibOpt(({sliding:'track',folding:'panels',drift:'driftStyle',lift:'liftStyle',seal:'sealStyle',skylight:'drive'})[l3]||'open',op.label,o.open||op.opts),
            plibOpt('glass','玻璃配置',o.glass||PLIB_GLASS),
            plibOpt('color','颜色',o.color||PLIB_COLOR)]
   };
@@ -7107,6 +7395,19 @@ const PLIB=[
      {size:[['标准出水嘴',0],['加长出水面',120]],install:[['入墙式',0],['台面式',-160]]})
 ];
 const PLIB_ITEM=id=>PLIB.find(x=>x.id===id)||null;
+// 模拟产品库返回的系列专属字段，归类以字段编码为准。
+PLIB_ITEM('cg-gj113c').specs.push(plibOpt('sealStrip','密封胶条',[['标准密封条',0],['隔音密封条',85],['定制密封条',0,true]]));
+PLIB_ITEM('cg-gy110c').specs.push(plibOpt('sealStrip','密封胶条',[['标准密封条',0],['耐候密封条',95]]));
+PLIB_ITEM('hq-916c').specs.push(plibOpt('flushPanel','冲水面板',[['标准面板',0],['感应面板',180]]));
+PLIB_ITEM('ap-606c').specs.push(plibOpt('mirror','镜柜',[['不选',0],['智能镜柜',0,true]]));
+function extraSpecs(cat){
+ const known=new Set(cat==='doorwin'?['open',...Object.keys(doorParts)]:['size','install','color',...partsByCategory.bath.map(f=>f.key)]);
+ const fields=new Map();
+ for(const it of PLIB)if(it.cat===cat)for(const {key,label} of it.specs){
+   if(!known.has(key)&&!fields.has(key))fields.set(key,{key,label});
+ }
+ return [...fields.values()];
+}
 const plibCatName=k=>{const c=PLIB_CATS.find(x=>x.key===k);return c?c.name:'';};
 const plibGroupName=k=>{const g=PLIB_GROUPS.find(x=>x.key===k);return g?g.name:'';};
 const plibL2List=cat=>PLIB_L2[cat]||[];
@@ -7140,53 +7441,65 @@ function plibDefaults(it){
   return sel;
 }
 /* 单价 = 基础价 + 规格加价 */
-function partMath(expr,price,qty,area,base){
-  const v={单价:price,配件单价:price,用量:qty,数量:qty,面积:area,基础价:base};
-  const src=String(expr).replace(/\s/g,'').replaceAll('×','*').replaceAll('÷','/');
-  if(!src||src.length>90)throw Error('请输入 1 至 90 个字符');
-  const a=src.match(/\d+(?:\.\d+)?|[\u4e00-\u9fff]+|./g)||[];
-  let i=0;
-  function atom(){
-    const t=a[i++];
-    if(t==='('){const n=sum();if(a[i++]!==')')throw Error('缺少右括号');return n}
-    if(Object.hasOwn(v,t))return v[t];
-    if(/^\d/.test(t))return Number(t);
-    throw Error(t?'不支持的变量或符号「'+t+'」':'表达式不完整');
-  }
-  function product(){
-    let n=atom();
-    while(a[i]==='*'||a[i]==='/'){
-      const op=a[i++];
-      if(op==='/'&&!(Number(a[i])>0))throw Error('除数须为正数常量');
-      const x=atom();n=op==='*'?n*x:n/x;
-    }
-    return n;
-  }
-  function sum(){
-    let n=product();
-    while(a[i]==='+'||a[i]==='-'){const op=a[i++],x=product();n+=op==='+'?x:-x}
-    return n;
-  }
-  const out=sum();
-  if(i!==a.length)throw Error('请检查运算符和括号');
-  if(!Number.isFinite(out)||Math.abs(out)>1e10)throw Error('计算金额超出范围');
-  return Math.round(out*100)/100;
+// 单价和计价用量在工作台与报价卡片使用同一口径。
+function renderInquiryFields(root,lines,prices,target){
+ const active=lines.filter(l=>l.inquiryId);
+ const ids=new Set(active.map(l=>l.inquiryId));
+ for(const id of Object.keys(prices))if(!ids.has(id))delete prices[id];
+ for(const box of root.querySelectorAll('.ask-field'))if(!ids.has(box.dataset.ask))box.remove();
+ for(const line of active){
+   const id=line.inquiryId;
+   let box=Array.from(root.querySelectorAll('.ask-field')).find(el=>el.dataset.ask===id);
+   if(!box){
+     const anchor=target(line);
+     if(!anchor)continue;
+     box=document.createElement('div');
+     box.className='ask-field';box.dataset.ask=id;
+     box.innerHTML='<b></b><input type="text" inputmode="decimal" autocomplete="off" placeholder="线下询价后填写，可填 0"><small></small>';
+     const field=box.querySelector('input');
+     field.value=prices[id]??'';
+     field.setAttribute('aria-label',line.name+'询价单价（元）');
+     field.dataset.askPrice=id;
+     anchor.after(box);
+   }
+   box.querySelector('b').textContent=(root.id==='askOnly'&&line.sashIndex?'活动扇 '+line.sashIndex+' · ':'')+'需询价 · '+line.name+'（元）';
+   const field=box.querySelector('input');
+   const invalid=!!field.value.trim()&&!validInquiry(field.value);
+   field.setAttribute('aria-invalid',String(invalid));
+   box.querySelector('small').textContent=invalid?'请填写非负单价，最多两位小数':line.pending?'请线下询价，提交报价前须填写单价':'已填单价 · 配件金额 ¥'+line.value.toFixed(2);
+ }
 }
-function priceLine(rules,key,name,price,qty,area,base){
- const expr=rules[key+'|'+name]||rules[key]||'单价 × 用量';
- const line={key,name,price,qty,area,expr};
+function inquiryKey(series,key,name,group=''){
+ return JSON.stringify([series||'',key,name,group]);
+}
+function validInquiry(v){
+ return v!=null && /^\d+(?:\.\d{1,2})?$/.test(String(v).trim()) && Number.isSafeInteger(Math.round(Number(v)*100));
+}
+function priceLine(rules,key,name,price,qty,area,base,inquiryId='',prices={}){
+ const method=rules[key]||'auto';
+ const usage=method==='once'?1:method==='area'?area:method==='included'?0:qty;
+ const line={key,name,price,qty,area,method,usage};
+ if(inquiryId){
+   const raw=prices[inquiryId];
+   Object.assign(line,{needsInquiry:true,inquiryId});
+   if(!validInquiry(raw))return {...line,price:null,pending:true,value:0};
+   line.price=price=Number(raw);
+ }
  try{
-   const value=partMath(expr,price,qty,area,base);
-   if(value<0&&price>=0)throw Error('配件价格不能为负数');
+   const value=Math.round(price*usage*100)/100;
+   if(!Number.isFinite(value)||Math.abs(value)>1e10||usage<0)throw Error('配件金额超出范围');
    return {...line,value};
  }catch(e){return {...line,value:0,error:e.message}}
 }
-const linkedParts={a_glassHandle:'handle',a_glassHinge:'hinge',a_glassHW:'hw',a_screenHandle:'sHandle',a_screenHinge:'sHinge',a_guardrail:'guard',a_screen:'screen'};
-function catalogBill(it,sel){
+const linkedParts={a_glassHandle:'handle',a_glassHinge:'hinge',a_glassHW:'hw',a_screenHW:'sHw',a_screenHandle:'sHandle',a_screenHinge:'sHinge',a_guardrail:'guard',a_screen:'screen'};
+function catalogBill(it,sel,prices={}){
  const lines=[];
  for(const spec of it.specs){
   const o=spec.options.find(x=>x.label===sel[spec.key]);
-  if(o)lines.push(priceLine(settings[it.cat].rules,spec.key==='open'?'mode':spec.key,o.label,o.delta,1,1,it.price));
+  if(o&&o.label!=='不选'){
+    const key=spec.key==='open'?'mode':spec.key;
+    lines.push(priceLine(settings[it.cat].rules,key,o.label,o.delta,1,1,it.price,o.needsInquiry?inquiryKey(it.id,key,o.label):'',prices));
+  }
  }
  return {base:it.price,lines};
 }
@@ -7201,16 +7514,19 @@ function updateBill(p){
    if(!t._frameBill)return;
    const source=t._frameBill;
    const base=r2(source.rate*(source.byArea?area:1));
-   b={base,lines:source.lines.map(l=>priceLine(cfg.rules,l.key,l.name,l.price,l.autoArea?area:l.qty,l.sash?l.area:area,base))};
+   b={base,lines:source.lines.map(l=>{
+     const id=l.inquiryId||(doorParts[l.key]?.find(x=>x.n===l.name)?.needsInquiry?inquiryKey(t._wbState?.seriesId,l.key,l.name,l.sashId):'');
+     return {...priceLine(cfg.rules,l.key,l.name,l.price,l.autoArea?area:l.qty,l.sash?l.area:area,base,id,t.inquiryPrices),sashIndex:l.sashIndex};
+   })};
  }else if(item&&item.cat===cat){
    const opts={...plibDefaults(item),...p.libraryOptions};
    if(door){opts.glass=t.t_glass;opts.open=t.t_open}
    else{opts.install=t.b_install;opts.size=t.b_size}
    for(const sp of item.specs){
      if(sp.key==='color')opts.color=p.custom?.[state.fields.find(f=>f.label===sp.label)?.key]||p.custom?.['x_颜色']||opts.color;
-     if(!sp.options.some(o=>o.label===opts[sp.key]))opts[sp.key]=p.libraryOptions?.[sp.key]||sp.options[0].label;
+     if(!sp.options.some(o=>o.label===opts[sp.key]))opts[sp.key]=p.libraryOptions?.[sp.key]||(sp.key!=='open'&&sp.options.some(o=>o.label===p.libraryOptions?.open)?p.libraryOptions.open:sp.options[0].label);
    }
-   b=catalogBill(item,opts);
+   b=catalogBill(item,opts,t.inquiryPrices);
  }else{
    const ref=door?(num(t.t_sugLib)||seriesRate(t.t_model,t.t_unit)*(t.t_unit==='㎡'?1:area)):(num(t.b_sugLib)||num(t.b_sugBase)||num(t.b_price));
    if(!door&&!t.b_sugBase&&ref)t.b_sugBase=ref;
@@ -7222,8 +7538,8 @@ function updateBill(p){
    if(door&&t._wb&&t._linkedNames&&Object.hasOwn(t._linkedNames,f.key))b.lines=b.lines.filter(l=>l.key!==key);
    if(!name)continue;
    const options=door?doorParts[key]:[];
-   const unit=options?.find(o=>o.n===name||o.n.startsWith(name+'（'))?.p||0;
-   b.lines.push(priceLine(cfg.rules,key,name,unit,1,area,b.base));
+   const opt=door?options?.find(o=>o.n===name||o.n.startsWith(name+'（')):f.options?.find(o=>o.name===name);
+   b.lines.push(priceLine(cfg.rules,key,name,opt?.p||0,1,area,b.base,opt?.needsInquiry?inquiryKey(p.spuId,key,name):'',t.inquiryPrices));
  }
  const prev=t._bill?.suggested??t.t_sugWb??t.t_sugLib??t.b_sugLib;
  if(!t._manual&&prev!=null&&num(t[pk])===num(prev))t._priceAuto=true;
@@ -7231,56 +7547,41 @@ function updateBill(p){
  t._bill=b;
  if(t._priceAuto&&!t._manual)t[pk]=String(b.suggested);
 }
+const usageMethods={auto:'按默认用量',once:'按单件',area:'按面积',included:'已含在基础价'};
 function formulaDefinitions(cat){
- const defs=cat==='doorwin'?piBase.filter(f=>f.source==='产品库 · 配件').map(f=>({...f,group:settings.doorwin.layout[f.key]||f.group})):
-  [{key:'size',label:'规格尺寸'},{key:'color',label:'颜色 / 表面'},{key:'install',label:'安装方式'},...partsByCategory.bath];
+ const defs=poolLayout(cat).flatMap(g=>g.fields.filter(f=>f.source==='产品库 · 配件'));
  return defs.map(f=>{
-   const options=new Set(f.choices?.split('、')||[]);
-   if(cat==='doorwin')for(const o of doorParts[f.key]||[])if(!['no','none','a0','t0','c0'].includes(o.id))options.add(o.n);
-   for(const it of PLIB.filter(x=>x.cat===cat)){
-    for(const o of it.specs.find(sp=>(sp.key==='open'?'mode':sp.key)===f.key)?.options||[])options.add(o.label);
+   const part=partsByCategory[cat].find(p=>p.key===f.key);
+   const options=new Set(part?.choices?.split('、')||[]);
+   const ask=new Set((part?.options||[]).filter(o=>o.needsInquiry).map(o=>o.name));
+   if(cat==='doorwin')for(const o of doorParts[f.key]||[]){
+     if(!['no','none','a0','t0','c0'].includes(o.id))options.add(o.n);
+     if(o.needsInquiry)ask.add(o.n);
    }
-   return {...f,options:[...options]};
+   for(const it of PLIB.filter(x=>x.cat===cat)){
+    for(const o of it.specs.find(sp=>(sp.key==='open'?'mode':sp.key)===f.key)?.options||[]){
+     options.add(o.label);if(o.needsInquiry)ask.add(o.label);
+    }
+   }
+   return {...f,options:[...options],ask};
  });
 }
 function priceConfig(cat){
- const rules=settings[cat].rules;
- return `<section class="cfg-box" id="costRules"><h3>配件计价公式</h3>
- <div class="cost-rule">建议销售单价 ＝ 基础销售价 ＋ 所有已选配件价格之和</div>
- <p>按配件分别设置公式，指定款式优先。保存后用于新选品和重新打开的可编辑草稿。已提交版本和手动销售单价保留。</p>
- <div class="cost-list">${formulaDefinitions(cat).map(f=>`<div><span><b>${esc(f.label)}</b><small>${esc(f.group||'系列规格')}</small></span><span>${esc(rules[f.key]||'单价 × 用量')}<small>${Object.keys(rules).filter(k=>k.startsWith(f.key+'|')).length?Object.keys(rules).filter(k=>k.startsWith(f.key+'|')).length+' 款单独配置':'全部款式通用'}</small></span><button class="qi-link" data-cost="${f.key}">配置</button></div>`).join('')}</div></section>`;
-}
-function editCost(key){
- const cat=configCat,def=formulaDefinitions(cat).find(f=>f.key===key),cfg=settings[cat];
- const draft={...cfg.rules};
- let active=key;
- openOrderDialog(def.label+' · 计价公式',`
- <label>适用款式<select class="inp" id="costVariant"><option value="">全部款式（默认）</option>${def.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>
- <p>单价取产品库配件价格或规格价差。无报价的配件单价为 0，可用固定金额 × 用量定价。</p>
- <label>配件价格（元）<input class="inp" maxlength="90" id="costExpr" placeholder="单价 × 用量"></label>
- <div class="cfg-rule">${['单价','用量','面积','基础价','+','−','×','÷','(',')'].map(x=>`<button type="button" data-insert="${x}">${x}</button>`).join('')}<button type="button" id="costReset">恢复默认</button></div>
- <p>${cat==='doorwin'?'门窗工作台按单樘计算。玻璃、颜色、款式、包套、方管按面积，角铝按个，开启方式按本组活动扇总面积，五金按个数。其余用量默认 1。面积为单樘或单扇面积（㎡），选品阶段按一个计价单位估算。':'按单件或单套计算，单项配件的用量和面积默认取 1。产品数量只在行金额中乘一次。'} 除数限正数常量。</p>
- <div class="cost-rule" id="costTrial" role="status"></div>`,'保存公式',()=>{
-   if(!check())return false;
-   cfg.rules=draft;saveSettings();renderConfig();
- });
- const input=$('#costExpr'),sel=$('#costVariant'),out=$('#costTrial');
- function check(){
-   try{
-     const expr=input.value.trim(),n=partMath(expr,100,2,3,1200);
-     if(n<0||partMath(expr,0,1,1,100)<0)throw Error('配件价格不能为负数');
-     out.textContent='试算　单价 100 元，用量 2，面积 3 ㎡，基础价 1,200 元　→　'+n.toFixed(2)+' 元';
-     out.style.color='';$('#orderOK').disabled=false;
-     const fallback=active===key?'单价 × 用量':draft[key]||'单价 × 用量';
-     if(expr===fallback)delete draft[active];else draft[active]=expr;
-     return true;
-   }catch(e){out.style.color='#b42318';out.textContent=e.message;return false}
+ const rules=settings[cat].rules,groups=new Map();
+ for(const f of formulaDefinitions(cat)){
+   const key=f.key;
+   const basis=key==='mode'?'活动扇总面积':Object.values(linkedParts).includes(key)?'活动扇数量':
+     ({glass:'玻璃面积',color:cat==='doorwin'?'计价面积':'1 件',style:'计价面积',casing:'包套面积',tube:'方管面积',angle:'角铝数量'})[key]||'1 件';
+   const opts=Object.entries(usageMethods).filter(([k])=>(k!=='area'||cat==='doorwin')&&(k!=='once'||basis!=='1 件'||rules[key]==='once')).map(([k,n])=>
+     `<option value="${k}" ${(rules[key]||'auto')===k?'selected':''}>${k==='auto'?'默认 · '+basis:k==='area'?'按'+(key==='mode'||Object.values(linkedParts).includes(key)?'活动扇总面积':'计价面积'):n}</option>`).join('');
+   if(!groups.has(f.group))groups.set(f.group,[]);
+   groups.get(f.group).push(`<div><span><b>${esc(f.label)}</b><small>${f.options.length} 款${f.ask.size?' · 含询价款':''}</small></span><select class="inp" data-usage="${esc(key)}" aria-label="${esc(f.label)}计价方式">${opts}</select></div>`);
  }
- function loadRule(){active=key+(sel.value?'|'+sel.value:'');input.value=draft[active]||draft[key]||'单价 × 用量';check()}
- sel.onchange=loadRule;input.oninput=check;
- $('#costReset').onclick=()=>{delete draft[active];loadRule()};
- $$('#orderBody [data-insert]').forEach(btn=>btn.onclick=()=>{input.setRangeText(btn.dataset.insert.replace('−','-'),input.selectionStart,input.selectionEnd,'end');input.focus();check()});
- loadRule();
+ return `<section class="cfg-box" id="costRules">
+ <div class="cost-rule">建议销售单价 ＝ 基础销售价 ＋ 所有已选配件价格之和</div>
+ <p>配件价格按单价与用量相乘。${cat==='doorwin'?'选择“按单件”只计一次，':''}已含在基础价的配件不再加价。需询价款须填写线下单价，可填 0。</p>
+ <p>同一配件的各款式共用计价方式。修改应用于新选品和重新打开的可编辑草稿，保留手动销售单价和正式版本。</p>
+ ${[...groups].map(([name,rows])=>`<h4>${esc(name)}</h4><div class="cost-list">${rows.join('')}</div>`).join('')}</section>`;
 }
 
 function plibUnitPrice(it,sel){return sumBill(catalogBill(it,sel))}
@@ -7408,10 +7709,10 @@ function renderPlibDetail(id){
       ${isCst?`<div class="pd-note">定制品：按现场复尺尺寸生产，报价为参考单价，最终以下单图纸为准。</div>`:''}
       ${it.specs.map(sp=>`
         <div class="pd-sec">
-          <h4>${sp.label}<span>已选 <b data-spec-pick="${sp.key}">${esc(st.spec[sp.key])}</b></span></h4>
+          <h4>${esc(sp.label)}<span>已选 <b data-spec-pick="${sp.key}">${esc(st.spec[sp.key])}</b></span></h4>
           <div class="pd-opts">${sp.options.map(o=>`
             <button class="pd-opt ${o.label===st.spec[sp.key]?'on':''}" data-spec-key="${sp.key}" data-spec-val="${esc(o.label)}">
-              ${esc(o.label)}${o.delta?`<em>${plibDeltaText(o.delta)}</em>`:''}
+              ${esc(o.label)}${o.needsInquiry?'<em>需询价</em>':o.delta?`<em>${plibDeltaText(o.delta)}</em>`:''}
             </button>`).join('')}</div>
         </div>`).join('')}
     </div>`;
@@ -7528,7 +7829,7 @@ function addCatalogProduct(){
   /* 规格逐项落库：进入品类字段的项不重复写自定义字段，其余（颜色等）写入自定义字段 */
   const tvKeys=it.cat==='bath'?{size:1,install:1}:{open:1,glass:1,size:1};
   (it.specs||[]).forEach(sp=>{
-    if(tvKeys[sp.key]) return;
+    if(tvKeys[sp.key]||extraSpecs(it.cat).some(f=>f.key===sp.key)) return;
     const v=sel[sp.key];
     if(!v) return;
     const key=ensureFieldByLabel(sp.label,'text');
@@ -7545,7 +7846,7 @@ function addCatalogProduct(){
       t_leaf:1, t_unit:unit, t_price:price,
       /* 建议销售价随系列单价（含规格加价）带入，默认折扣 100% */
       t_sugLib:price,
-      /* 洞口未复尺前沿用系列建议数量，复尺后计价数量自动改为 面积×樘数 */
+      /* 洞口未复尺前沿用系列建议数量，复尺后计价数量自动改为 面积×数量 */
       _qtySug:qty, _priceAuto:false,
       _lib:{cat:'doorwin',group:it.group,l2:it.l2,l3:it.l3,supplier:it.supplier,series:it.name,at:Date.now()}
     };
@@ -8109,6 +8410,7 @@ function validate(){
   const errs=[];
   state.products.forEach((p,i)=>{
     const miss=[];
+    for(const l of p.tv?._bill?.lines||[])if(l.pending)miss.push(l.name+'询价单价');
     if(p.tv?._bill?.lines.some(x=>x.error))miss.push('配件计算异常');
     if(!p.spaceId) miss.push('所属空间');   /* 空间是归属关系，不在 fields 里 */
     /* 类型行按类型字段校验，通用行按通用字段校验 */
@@ -8129,6 +8431,20 @@ function validate(){
   return errs;
 }
 
+function stopPendingInquiry(){
+  state.products.forEach(updateBill);
+  for(const [i,p] of state.products.entries()){
+    const missing=p.tv?._bill?.lines.filter(l=>l.pending)||[];
+    if(!missing.length)continue;
+    state.collapsed.delete(p.spaceId);
+    state.keyword='';$('#searchInput').value='';
+    renderList();
+    $(`.pcard[data-pid="${p.id}"] .ask-summary`)?.scrollIntoView({block:'center'});
+    toast(`第 ${i+1} 项「${p.name||'未命名产品'}」的${missing.map(l=>l.name).join('、')}需线下询价，请在工作台填写单价（可填 0）`,'err');
+    return true;
+  }
+  return false;
+}
 function doSubmit(){
   if(!canWork(currentQuote)||!currentQuote.oppId)return toast('请先绑定商机','err');
   if(PTYPE_NAME[state.ptype]!==OPP.category)return toast('报价品类与商机不匹配','err');
@@ -8137,6 +8453,7 @@ function doSubmit(){
   if(!state.ptype){toast('请先在报价单顶部选择产品品类','err');return;}
   state.showErrors=true;
   renderList();
+  if(stopPendingInquiry())return;
   const errs=validate();
   if(state.products.some(p=>p.tv?._bill?.lines.some(l=>l.error)))return toast('配件价格异常，请检查用量或联系报价配置管理员','err');
   if(errs.length){
@@ -8161,7 +8478,7 @@ $('#btnSave').onclick=()=>{
   /* 每次保存留一条历史 */
   const rec=pushHistory('save','保存当前报价 · '+state.products.length+' 项');
   if(!captureQuote()) return;
-  toast('已保存并记入历史（'+rec.count+' 项 · '+fmt(rec.total)+'）','ok');
+  toast((sessionOnly?'已暂存，刷新后失效（':'已保存并记入历史（')+rec.count+' 项 · '+fmt(rec.total)+'）','ok');
 };
 
 /* ---- 历史报价 ---- */
@@ -8836,10 +9153,9 @@ function seedHistoryDemo(){
 
 /* 配件按稳定的字段键保存，修改分组时无需改写历史报价。 */
 const partsByCategory={
-  doorwin:ACC_FIELDS.map((f,i)=>({...f,group:['玻扇','纱扇','玻扇','纱扇','玻扇','安全防护','纱扇'][i],
-    choices:['国产标准执手、德国好博执手、智能指纹执手','标准纱扇执手、隐形纱窗执手','普通合页、隐藏式合页、承重铰链','标准纱扇铰链、加强纱扇铰链','标准五金包、加强五金包、进口五金包','隐形护栏','304 金刚网'][i]})),
+  doorwin:ACC_FIELDS,
   bath:[
-    {key:'waterValve',label:'角阀',group:'进水组件',choices:'冷热角阀、三通角阀'},
+    {key:'waterValve',label:'角阀',group:'进水组件',choices:'冷热角阀、三通角阀',options:[{name:'冷热角阀'},{name:'三通角阀',needsInquiry:true}]},
     {key:'waterHose',label:'进水软管',group:'进水组件',choices:'编织软管、波纹管'},
     {key:'drain',label:'下水器',group:'排水组件',choices:'弹跳下水器、翻板下水器'},
     {key:'trap',label:'存水弯',group:'排水组件',choices:'P 型存水弯、S 型存水弯'},
@@ -8849,185 +9165,356 @@ const partsByCategory={
 const orderLabels={
   project:'项目名称',projectNo:'项目编号',quote:'报价单号',customer:'客户名称',owner:'负责人',solution:'方案经理',space:'所属空间',
   category:'产品品类',code:'产品编号',name:'产品名称',model:'型号',series:'产品系列',size:'规格尺寸',
-  opening:'开启方式',glass:'玻璃',leaf:'樘数',material:'材质',install:'安装方式',parts:'配件组合',
+  opening:'开启方式',leaf:'数量（樘）',area:'单件面积（㎡）',material:'材质',install:'安装方式',parts:'配件明细',
   qty:'计价数量',unit:'计价单位',currency:'币种',price:'销售单价',amount:'销售金额',
   vendor:'供应商',cost:'采购价（元）',costAmount:'采购金额（元）'
 };
-const requiredOrderFields={sale:['project','projectNo','name','qty','currency','price','amount'],buy:['name','qty','vendor','cost','costAmount']};
-function orderKeys(cat,kind){
-  const base=['category','code','name','model','series','size',...(cat==='doorwin'?['opening','glass','leaf']:['material','install']),'parts','qty','unit'];
-  return kind==='sale'?['project','projectNo','quote','customer','owner','solution','space',...base,'currency','price','amount']:[...base,'vendor','cost','costAmount'];
+const orderNames={quote:'报价单',sale:'销售单',buy:'采购单'};
+function orderColumns(kind){
+ const base=['name','model','size',...(state.ptype==='doorwin'?['opening','leaf','area']:['material','install']),'parts','qty','unit'];
+ if(kind==='buy')return ['code','series',...base,'vendor','cost','costAmount'];
+ return ['project','projectNo','quote','customer','owner','space',...(kind==='sale'?['solution','code','series']:[]),...base,'currency','price','amount'];
 }
 /* PI 维护卡片与字段映射。产品库只提供系列和逐项配件，不携带卡片名。 */
 const piCards=[
  ['产品与报价','cat2:二级品类 cat3:三级品类 supplier:供应商 series:产品系列'],
  ['主配件','shape:窗框形状'],
- ['尺寸与组合','w:外框宽 h:外框高 wall:墙厚 sill:窗台高 qty:樘数 areaOut:计价面积'],
+ ['尺寸与组合','w:外框宽 h:外框高 wall:墙厚 sill:窗台高 qty:数量 areaOut:计价面积 mode:开启方式'],
  ['标配配置','color:型材颜色 glass:玻璃配置 bead:压线'],
- ['活动扇配置','sw:活动扇宽 sh:活动扇高 count:个数 mode:开启方式 handle:玻扇执手 sHandle:纱扇执手 hinge:玻扇铰链 sHinge:纱扇铰链 hw:玻扇五金 guard:开启位护栏 screen:纱窗'],
+ ['活动扇配置','handle:玻扇执手 sHandle:纱扇执手 hinge:玻扇铰链 sHinge:纱扇铰链 hw:玻扇五金 sHw:纱扇五金 guard:开启位护栏 screen:纱窗'],
  ['增配配置','style:款式 casing:包套 tube:方管 angle:角铝 subframe:副窗框']
 ];
 const piBase=piCards.flatMap(([group,items],i)=>items.split(' ').map(item=>{
  const [key,label]=item.split(':');
- return {key,label,group,sash:i===4,source:i===0?'产品库 · 系列':i===2||['sw','sh','count'].includes(key)?'PI 参数':'产品库 · 配件'};
+ return {key,label,group,sash:key==='mode',source:i===0?'产品库 · 系列':i===2&&key!=='mode'?'PI 参数':'产品库 · 配件'};
 }));
-function piLayout(){
- const cfg=settings.doorwin;
- const fields=[...piBase,...cfg.parameters].map(f=>({...f,group:cfg.layout[f.key]||f.group}));
- return [...new Set([...piCards.map(c=>c[0]),...fields.map(f=>f.group)])].map(name=>({name,fields:fields.filter(f=>f.group===name)})).filter(g=>g.fields.length);
+function poolFields(cat){
+ const cfg=settings[cat],door=cat==='doorwin';
+ const pi=(key,label,group)=>({key,label,group,source:'PI 参数'});
+ const fields=[];
+ if(door){
+   for(const f of piBase){
+     fields.push(f);
+     const pair={glass:['glassArea','玻璃面积'],casing:['casingArea','包套面积'],tube:['tubeArea','方管面积'],angle:['angleQty','角铝数量']}[f.key];
+     if(pair)fields.push(pi(...pair,f.group));
+     if(f.key==='mode')for(const [k,n] of Object.entries({diagram:'立面图',rowHeights:'分格行高',colWidths:'分格列宽',cellTypes:'分格类型',sashCount:'活动扇数量',sashArea:'活动扇面积'}))fields.push(pi(k,n,f.group));
+   }
+   for(const f of TYPE_FIELDS.doorwin.slice(-5))fields.push(pi(f.key,f.label,'报价明细'));
+ }else{
+   for(const f of TYPE_FIELDS.bath){
+     const spec=['b_size','b_install'].includes(f.key);
+     const key=spec?f.key.slice(2):f.key;
+     fields.push({key,label:f.label,group:'产品参数',source:spec?'产品库 · 配件':['b_series','b_model','b_material'].includes(key)?'产品库 · 系列':'PI 参数'});
+     if(key==='size')fields.push({key:'color',label:'颜色 / 表面',group:'外观配置',source:'产品库 · 配件'});
+   }
+   for(const f of partsByCategory.bath)fields.push({key:f.key,label:f.label,group:cfg.groups[f.key]||f.group,source:'产品库 · 配件'});
+ }
+ for(const f of extraSpecs(cat))fields.push({...f,source:'产品库 · 配件',group:'其他配件',extra:true});
+ return fields.map(f=>({...f,group:movable(f)?(cfg.layout[f.key]||f.group):f.group}));
 }
+function movable(f){
+ return f.source==='产品库 · 配件'&&!['size','install','mode'].includes(f.key);
+}
+function poolLayout(cat,editable=false){
+ const cfg=settings[cat],all=poolFields(cat),left=new Map(all.filter(movable).map(f=>[f.key,f]));
+ const groups=new Map();
+ const add=(name,keys=[])=>{
+   if(!groups.has(name))groups.set(name,[]);
+   for(const k of keys)if(left.has(k)){
+     groups.get(name).push({...left.get(k),group:name});left.delete(k);
+   }
+ };
+ for(const g of cfg.board||[])if(g?.name&&Array.isArray(g.keys)&&(!g.keys.length||g.keys.some(k=>left.has(k))))add(cat==='bath'&&g.name==='产品参数'?'外观配置':g.name,g.keys);
+ for(const f of left.values())add(f.group,[f.key]);
+ const result=Array.from(groups,([name,fields])=>({name,fields}));
+ if(editable)return result;
+ const fixed=name=>({name,fields:all.filter(f=>!movable(f)&&f.group===name)});
+ if(cat==='bath')return [fixed('产品参数'),...result];
+ for(const field of all.filter(f=>['glassArea','casingArea','tubeArea','angleQty'].includes(f.key))){
+   const target={glassArea:'glass',casingArea:'casing',tubeArea:'tube',angleQty:'angle'}[field.key];
+   const group=result.find(g=>g.fields.some(f=>f.key===target));
+   if(group)group.fields.splice(group.fields.findIndex(f=>f.key===target)+1,0,field);
+ }
+ const main=result.findIndex(g=>g.fields.some(f=>f.key==='shape'));
+ result.splice(main===0?1:0,0,fixed('尺寸与组合'));
+ return [fixed('产品与报价'),...result,fixed('报价明细')];
+}
+function piLayout(){return poolLayout('doorwin').filter(g=>g.fields.length)}
+function savePool(groups){
+ const cat=configCat,cfg=settings[cat];
+ cfg.board=groups.map(g=>({name:g.name,keys:g.fields.map(f=>f.key)}));
+ for(const g of groups)for(const f of g.fields){
+   cfg.layout[f.key]=g.name;
+   if(cat==='bath')cfg.groups[f.key]=g.name;
+ }
+ saveSettings();
+ const before=$('#groupBoard').getBoundingClientRect().top;
+ const filter=$('#poolFilter').value,scroll=$('.field-bank').scrollTop;
+ renderConfig();
+ $('#poolFilter').value=filter;filterBank();$('.field-bank').scrollTop=scroll;
+ window.scrollBy(0,$('#groupBoard').getBoundingClientRect().top-before);
+}
+function poolMove(groups,key,to,at){
+ const src=groups.find(g=>g.fields.some(f=>f.key===key)),dest=groups[to];
+ if(!src||!dest)return;
+ const idx=src.fields.findIndex(f=>f.key===key);
+ const [f]=src.fields.splice(idx,1);
+ if(src===dest&&idx<at)at--;
+ dest.fields.splice(at,0,f);savePool(groups);
+}
+function poolAction(action,i,key){
+ const gs=poolLayout(configCat,true),g=gs[i],dialog=$('#orderDialog');
+ const options=gs.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v.name)}</option>`);
+ const error=msg=>{$('#poolError').textContent=msg;return false};
+ const note='<p id="poolError" role="alert" style="color:#bf302f"></p>';
+ if(action==='move'){
+   const f=g.fields.find(f=>f.key===key);
+   openOrderDialog('移动「'+f.label+'」',`<label>目标归类<select class="inp" id="newParent">${options.join('')}</select></label><label>插入位置<select class="inp" id="newIndex"></select></label>`,'移动',()=>poolMove(gs,key,+$('#newParent').value,+$('#newIndex').value));
+   const pos=$('#newIndex');
+   $('#newParent').onchange=()=>{const target=gs[+$('#newParent').value];
+     pos.innerHTML=target.fields.map((v,j)=>v.key===key?'':`<option value="${j}">${esc(v.label)}之前</option>`).join('')+`<option value="${target.fields.length}">末尾</option>`;
+     pos.value=target.fields.length;
+   };$('#newParent').onchange();
+ }else if(action==='delete'){
+   const transfer=g.fields.length?`<label>将 ${g.fields.length} 个字段移至<select class="inp" id="newParent">${options.filter((_,j)=>i!==j).join('')||'<option value="-1">待归类</option>'}</select></label>`:'<p>此归类为空。</p>';
+   openOrderDialog('删除「'+g.name+'」？',transfer,'删除归类',()=>{
+     if(g.fields.length){
+       const target=gs[+$('#newParent').value];
+       if(target)target.fields.push(...g.fields);
+       else gs.push({name:'待归类',fields:g.fields});
+     }
+     gs.splice(i,1);savePool(gs);
+   });
+ }else if(action==='order'){
+   openOrderDialog('调整归类顺序',`<label>将「${esc(g.name)}」移至<select id="newIndex" class="inp">${gs.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>第 ${j+1} 位</option>`).join('')}</select></label>`,'移动',()=>{
+     gs.splice(i,1);gs.splice(+$('#newIndex').value,0,g);savePool(gs);
+   });
+ }else{
+   const create=action==='add';
+   openOrderDialog(create?'新增归类':'重命名归类',`<label>归类名称<input id="poolName" class="inp" maxlength="24" placeholder="请输入归类名称" value="${create?'':esc(g.name)}"></label>${note}`,'确定',()=>{
+     const name=$('#poolName').value.trim();
+     if(!name)return error('请填写归类名称');
+     if((configCat==='bath'?['产品参数']:['产品与报价','尺寸与组合','报价明细']).includes(name))return error('该名称用于内置板块，请换一个名称');
+     if(gs.some(v=>v.name===name&&(create||v!==g)))return error('该归类名称已存在');
+     if(create)gs.push({name,fields:[]});else g.name=name;
+     savePool(gs);
+     if(create)requestAnimationFrame(()=>$('.bucket:last-child')?.scrollIntoView({block:'center'}));
+   });
+   $('#poolName').select();
+ }
+ dialog.classList.add('compact');
+}
+
+
+
+
 function doorSeries(it){
  const pool={...doorParts};
- delete pool.sHw;
+
  for(const spec of it.specs){
    const key=spec.key==='open'?'mode':spec.key;
-   pool[key]=spec.options.map((o,i)=>({id:key+i,n:o.label,p:o.delta}));
+   if(key==='mode'){
+     pool.mode=doorParts.mode.map(o=>({...o,needsInquiry:spec.options.some(v=>v.label===o.n&&v.needsInquiry===true),p:spec.options.find(v=>v.label===o.n)?.delta??0}));continue;
+   }
+   pool[key]=spec.options.map((o,i)=>({id:key+i,n:o.label,p:o.delta,needsInquiry:o.needsInquiry===true}));
  }
  return {id:it.id,cat2:plibL2Name(it.l2,it.cat),cat3:plibL3Name(it.l3,it.cat),supplier:it.supplier,name:it.name,model:it.model,base:it.price,unit:it.unit,
    parts:Object.entries(pool).flatMap(([key,list])=>list.map(item=>({key,...item})))};
 }
-function piConfig(){
- const cards=piLayout();
- const options=cards.map(g=>`<option value="${esc(g.name)}"></option>`).join('');
- return `<section class="cfg-box"><h3>门窗定制品工作台</h3>
- <p>每个归类对应一张卡片。选择已有归类或输入新名称，重新打开工作台后生效。配件选项随产品系列切换。</p>
- <datalist id="piGroups">${options}</datalist>
- <div class="cfg-rule">
- <input class="inp" id="piName" placeholder="新参数名称" maxlength="24" aria-label="新参数名称">
- <select class="inp" id="piType" aria-label="参数类型"><option value="number">数值</option><option value="text">文本</option></select>
- <input class="inp" id="piUnit" placeholder="单位（可选）" maxlength="8" aria-label="参数单位">
- <input class="inp" id="piGroup" list="piGroups" value="尺寸与组合" maxlength="24" aria-label="归类">
- <button id="piAdd">＋ 新增 PI 参数</button></div>
- <p id="piNotice" role="status">新增参数随报价保存，不自动加价。</p>
- <div class="pi-config">${cards.map(g=>`<section><b>${esc(g.name)} · ${g.fields.length}</b>${g.fields.map(f=>`
- <label><span>${esc(f.label)}${f.unit?' ('+esc(f.unit)+')':''}<small>${esc(f.source)}</small></span>
- <input class="inp" list="piGroups" maxlength="24" data-pi-group="${esc(f.key)}" value="${esc(g.name)}" aria-label="${esc(f.label)}的卡片归类"></label>`).join('')}</section>`).join('')}</div></section>`;
-}
-function addPiField(){
- const label=$('#piName').value.trim(),group=$('#piGroup').value.trim();
- const fail=msg=>$('#piNotice').textContent=msg;
- if(!label||!group) return fail('请填写参数名称和归类');
- if(piLayout().some(g=>g.fields.some(f=>f.label===label))) return fail('参数名称已存在');
- settings.doorwin.parameters.push({key:'pi_'+Date.now(),source:'PI 参数',label,group,type:$('#piType').value,unit:$('#piUnit').value.trim()});
- saveSettings();renderConfig();
- $('#piNotice').textContent='已添加「'+label+'」至「'+group+'」';
+function fieldCatalog(cat){
+
+ const defs=formulaDefinitions(cat);
+ const list=defs.map(f=>{
+   const ask=f.ask;
+   const mark='<em>需询价</em>';
+   return `<details data-part-field="${f.key}"><summary>${esc(f.label)}${ask.size?'<em>含询价款</em>':''}<small>${f.options.length} 款</small></summary><ul>${f.options.map(v=>`<li>${esc(v)} ${ask.has(v)?mark:''}</li>`).join('')}</ul></details>`;
+ }).join('');
+ const built=poolFields(cat).filter(f=>f.source==='PI 参数'&&!f.type);
+ return `<details class="cfg-box catalog"><summary>产品库字段<small>${defs.length} 项规格与配件 · 按系列自动同步</small></summary>
+ <div class="pool-head"><p>汇总各系列款式，选品时只加载对应系列。</p><button id="poolExpand">展开全部款式</button></div>
+ <div class="pool-list">${list}</div></details>
+ <details class="cfg-box catalog"><summary>PI 内置字段<small>${built.length} 项 · 按品类固定</small></summary>
+ <p>由报价系统维护，尺寸、数量和金额等字段随品类自动带出。</p>
+ <div class="pool-tags">${built.map(f=>`<span>${esc(f.label)}</span>`).join('')}</div></details>`;
 }
 
-const configStorage='crm.quote.settings.v1';
+
+
+
+
+function configTop(){return $('.cfg-dock').getBoundingClientRect().bottom}
+function syncConfigNav(){
+ if(!$('#page-config').classList.contains('active'))return;
+ const top=configTop()+2;
+ const active=$$('.cfg-stage').filter(el=>el.getBoundingClientRect().top<=top).at(-1)||$('.cfg-stage');
+ for(const b of $$('[data-stage]')){
+   if(b.dataset.stage===active?.id)b.setAttribute('aria-current','location');
+   else b.removeAttribute('aria-current');
+ }
+}
+function focusConfig(id){
+ const el=document.getElementById(id);
+ el.focus({preventScroll:true});
+ window.scrollBy({top:el.getBoundingClientRect().top-configTop(),behavior:'instant'});
+ syncConfigNav();
+}
+window.addEventListener('scroll',syncConfigNav,{passive:true});
+window.addEventListener('resize',syncConfigNav);
+$$('[data-stage]').forEach(b=>b.onclick=()=>focusConfig(b.dataset.stage));
+function poolBoard(cat){
+ const gs=poolLayout(cat,true);
+ const item=(f,i,bank)=>`<div class="pool-item" draggable="true" data-field="${esc(f.key)}" title="${esc(f.label)} · ${esc(gs[i].name)}"><span class="pool-grip">⠿</span><span>${esc(f.label)}${bank?`<small>${esc(gs[i].name)}</small>`:''}</span>${bank?'':`<small class="${f.source==='PI 参数'?'own':''}">${f.source==='PI 参数'?'PI':f.source.includes('系列')?'系列':'配件'}</small>`}<button data-pool="move" data-index="${i}" aria-label="移动${esc(f.label)}" title="移动字段">↗</button></div>`;
+ const bank=poolFields(cat).filter(movable).map(f=>item(f,gs.findIndex(g=>g.fields.some(x=>x.key===f.key)),true)).join('');
+ return `<section class="cfg-box" id="groupBoard"><div class="pool-head"><h2>配件归类</h2><button data-pool="add">＋ 新增归类</button></div>
+ <p>拖动配件或归类调整顺序，工作台、报价卡片和单据同步使用。新配件默认放入「其他配件」。</p>
+ <div class="pool-layout"><aside class="bank-wrap"><input type="search" id="poolFilter" class="inp" placeholder="搜索字段" aria-label="搜索字段"><div class="field-bank"><section><b>产品库配件</b>${bank}</section><p hidden>没有匹配的字段</p></div></aside>
+ <div class="buckets">${gs.map((g,i)=>`<section class="bucket" data-bucket="${i}"><div class="bucket-head" draggable="true"><span class="pool-grip">⠿</span><strong>${esc(g.name)} <small>${g.fields.length}</small></strong><button data-pool="order" title="调整归类顺序" aria-label="调整${esc(g.name)}顺序">⇅</button><button data-pool="rename">重命名</button><button data-pool="delete">删除</button></div><div class="bucket-body">${g.fields.map(f=>item(f,i,false)).join('')||'<div class="drop-empty">拖入字段</div>'}</div></section>`).join('')}</div></div></section>`;
+}
+function filterBank(){
+ const q=$('#poolFilter').value.trim().toLowerCase();
+ for(const el of $$('.field-bank .pool-item'))el.hidden=!el.title.toLowerCase().includes(q);
+ for(const section of $$('.field-bank section'))section.hidden=!section.querySelector('.pool-item:not([hidden])');
+ $('.field-bank p').hidden=!!$('.field-bank section:not([hidden])');
+}
+let poolDrag=null;
+const poolRoot=$('#cfgBody');
+poolRoot.addEventListener('input',e=>{if(e.target.id==='poolFilter')filterBank()});
+poolRoot.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pool]');if(!b)return;
+ poolAction(b.dataset.pool,Number(b.dataset.index??b.closest('[data-bucket]')?.dataset.bucket),b.closest('[data-field]')?.dataset.field);
+});
+function resetDrop(){
+ for(const el of $$('#groupBoard .drop-mark,#groupBoard .drop-before,#groupBoard .drop-after'))el.classList.remove('drop-mark','drop-before','drop-after');
+}
+function endPoolDrag(){resetDrop();poolDrag=null;poolRoot.querySelector('.dragging')?.classList.remove('dragging')}
+poolRoot.addEventListener('dragstart',e=>{
+ const node=e.target.closest('[data-field],.bucket-head');if(!node)return;
+ poolDrag={key:node.dataset.field,index:Number(node.closest('[data-bucket]')?.dataset.bucket)};
+ e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',node.innerText);
+ node.classList.add('dragging');
+});
+function poolDrop(e){
+ if(!poolDrag)return;
+ const bucket=e.target.closest('[data-bucket]');resetDrop();if(!bucket)return;
+ e.preventDefault();e.dataTransfer.dropEffect='move';
+ const to=+bucket.dataset.bucket,rows=[...bucket.querySelectorAll('[data-field]')];
+ const {key,index}=poolDrag;
+ let at=rows.findIndex(row=>{const r=row.getBoundingClientRect();return e.clientY<r.top+r.height/2});
+ if(at<0)at=rows.length;
+ if(e.type==='dragover'){
+   if(!key)bucket.classList.add(to<index?'drop-before':'drop-after');
+   else{
+     bucket.classList.add('drop-mark');
+     if(rows.length)(rows[at]||rows.at(-1)).classList.add(rows[at]?'drop-before':'drop-after');
+   }
+   return;
+ }
+ endPoolDrag();
+ const gs=poolLayout(configCat,true);
+ if(key)poolMove(gs,key,to,at);
+ else if(to!==index){const [g]=gs.splice(index,1);gs.splice(to,0,g);savePool(gs)}
+}
+poolRoot.addEventListener('dragover',poolDrop);
+poolRoot.addEventListener('drop',poolDrop);
+poolRoot.addEventListener('dragend',endPoolDrag);
+poolRoot.addEventListener('dragleave',e=>{if(poolDrag&&!e.relatedTarget?.closest?.('[data-bucket]'))resetDrop()});
+
+
+// 受限的文件预览可能没有可用的浏览器存储。会话模式不触碰原有数据。
+let sessionOnly=false;
+const quoteStorage=(()=>{
+  try{
+    const store=window.localStorage;
+    store.getItem('crm.quote.settings.v1');
+    return store;
+  }catch{
+    sessionOnly=true;
+    const memory=Object.create(null);
+    Object.defineProperties(memory,{
+      getItem:{value:key=>memory[key]??null},
+      setItem:{value:(key,value)=>{memory[key]=String(value)}}
+    });
+    const status=document.createElement('p');
+    status.setAttribute('role','status');
+    status.style.cssText='padding:8px;font-size:12px;line-height:1.6;background:#fff6df;color:#854400;border-radius:6px';
+    status.textContent='临时模式：当前环境限制本地存储。刷新或关闭后，本页修改会丢失。';
+    $('.rail').append(status);
+    $('#btnSave').textContent='暂存草稿';
+    return memory;
+  }
+})();
+const configStorage='crm.quote.settings.v2';
 const settings={};
 let savedSettings={};
-try{ savedSettings=JSON.parse(localStorage.getItem(configStorage)||'{}')||{}; }catch{}
+try{ savedSettings=JSON.parse(quoteStorage.getItem(configStorage)||quoteStorage.getItem('crm.quote.settings.v1')||'{}')||{}; }catch{}
 for(const cat of ['doorwin','bath']){
   const saved=savedSettings[cat]||{};
   settings[cat]={
-    rules:saved.rules||{},layout:saved.layout||{},parameters:saved.parameters||[],
-    mode:saved.mode||'all',
-    overrides:saved.overrides||{},groups:saved.groups||{},defaults:saved.defaults||{},
-    sale:saved.sale||[],buy:saved.buy||[]
+    board:Array.isArray(saved.board)?saved.board:null,
+    rules:Object.fromEntries(Object.entries(saved.rules||{}).map(([key,v])=>[key,({'单价 × 用量':'auto','单价':'once','单价 × 面积':'area','0':'included'})[v]||v]).filter(([k,v])=>!k.includes('|')&&Object.hasOwn(usageMethods,v))),
+    layout:saved.layout||{},groups:saved.groups||{}
+
   };
 }
 let configCat='doorwin';
 function saveSettings(){
   try{
-    localStorage.setItem(configStorage,JSON.stringify(settings));
-    $('#cfgStatus').textContent='已自动保存到本机';
+    quoteStorage.setItem(configStorage,JSON.stringify(settings));
+    $('#cfgStatus').textContent=sessionOnly?'仅本次打开有效':'已自动保存到本机';
   }catch{ $('#cfgStatus').textContent='仅本次打开有效'; }
 }
-function partGroups(p){
-  const cat=state.ptype;
-  const groups=new Map();
-  for(const field of partsByCategory[cat]||[]){
-    const name=settings[cat].groups[field.key]||field.group;
-    if(!groups.has(name)) groups.set(name,[]);
-    groups.get(name).push(field);
-  }
-  return [...groups];
+function partGroups(cat,p){
+ const tv=p.tv||{},chosen=new Map();
+ for(const line of tv._bill?.lines||tv._frameBill?.lines||[])if(line.name&&line.name!=='不选')chosen.set(line.key,line.name);
+ for(const f of partsByCategory[cat]||[]){
+   const raw=accRaw(p,f.key);
+   if(raw)chosen.set(linkedParts[f.key]||f.key,raw);
+ }
+ if(cat==='doorwin'&&tv.t_glass)chosen.set('glass',tv.t_glass);
+ const groups=poolLayout(cat).map(g=>[g.name,g.fields.filter(f=>movable(f)&&chosen.has(f.key)).map(f=>({...f,value:chosen.get(f.key)}))]);
+ return groups.filter(([,fields])=>fields.length);
 }
 function assembledParts(p){
-  return partGroups(p).map(([group,fields])=>{
-    const values=fields.filter(f=>accRaw(p,f.key).trim()).map(f=>f.label+' '+accRaw(p,f.key));
-    return values.length?group+'（'+values.join('、')+'）':'';
-  }).filter(Boolean).join(' / ');
+ return partGroups(state.ptype,p).map(([group,fields])=>group+'（'+fields.map(f=>f.label+' '+f.value).join('、')+'）').join('\n');
 }
+
 function showWorkbench(p){
-  const cfg=settings[state.ptype];
-  if(!cfg) return false;
-  const rule=cfg.overrides[p.spuId]||cfg.mode;
-  return rule==='all'||(rule==='catalog'&&!!p.spuId)||(rule==='custom'&&p.isCustomProduct===true);
+  if(!p||!['doorwin','bath'].includes(state.ptype))return false;
+  const group=PLIB_ITEM(p.spuId)?.group||p.tv?._lib?.group;
+  // 已配置的旧报价和手工录入的产品保留工作台，避免已保存的定制数据无法编辑。
+  return group==='cst'||!!p.tv?._wb||!!p.tv?._wbState||p.isCustomProduct===true||(!group&&!p.spuId);
 }
 function renderConfig(){
-  const cat=configCat,cfg=settings[cat];
-  const products=PLIB.filter(it=>it.cat===cat);
+  const cat=configCat;
   $$('[data-config]').forEach(btn=>btn.classList.toggle('active',btn.dataset.config===cat));
-  const options=(values,selected)=>Object.entries(values).map(([key,label])=>`<option value="${esc(key)}" ${key===selected?'selected':''}>${esc(label)}</option>`).join('');
-  const modes={all:'全部显示',catalog:'仅产品库产品',custom:'仅自定义产品',none:'全部隐藏'};
-  const exceptions=products.filter(it=>cfg.overrides[it.id]);
-  const available=products.filter(it=>!cfg.overrides[it.id]);
-  const groups=partsByCategory[cat].map(f=>cfg.groups[f.key]||f.group);
+  const same=$('#cfgBody').dataset.category===cat;
+  const expanded=same?$$('.pool-list details[open]').map(d=>d.dataset.partField):[];
+  $('#cfgBody').dataset.category=cat;
   $('#cfgBody').innerHTML=`
-    ${priceConfig(cat)}
-    <section class="cfg-box"><h3>SPU 工作台</h3>
-      <p>按品类设置报价单中的工作台入口。单独设置的产品系列优先使用自己的规则。</p>
-      <div class="cfg-rule"><b>默认显示规则</b><select class="inp" id="cfgMode">${options(modes,cfg.mode)}</select></div>
-      ${exceptions.map(it=>`<div class="cfg-rule"><span>${esc(it.name)} · ${esc(it.model)}</span>
-        <select class="inp" data-rule="${it.id}">${options({all:'显示',none:'隐藏'},cfg.overrides[it.id])}</select>
-        <button data-remove-rule="${it.id}">恢复默认</button></div>`).join('')}
-      ${available.length?`<div class="cfg-rule"><select class="inp" id="cfgSpu" aria-label="选择产品系列"><option value="">选择产品系列（SPU）</option>${available.map(i=>`<option value="${i.id}">${esc(i.name)} · ${esc(i.model)}</option>`).join('')}</select>
-      <select class="inp" id="cfgAction" aria-label="单独显示规则"><option value="all">显示</option><option value="none">隐藏</option></select><button id="addRule">＋ 添加规则</button></div>`:''}
-    </section>
-    ${cat==='doorwin'?piConfig():''}
-    <section class="cfg-box"><h3>报价单 · 更多配件归类</h3><p>为各配件填写组名并选择默认款式。产品卡片仅展示已保存的配件，请在工作台中修改。已选款式会随组合导出。</p>
-      <datalist id="groupNames">${[...new Set(groups)].map(g=>`<option value="${esc(g)}"></option>`).join('')}</datalist>
-      <div class="part-config">${partsByCategory[cat].map((f,i)=>`<label><span>${f.label}</span>
-        <input class="inp" aria-label="${f.label}组名" data-group-key="${f.key}" maxlength="24" list="groupNames" value="${esc(groups[i])}">
-        <select class="inp" aria-label="${f.label}默认款式" data-part-default="${f.key}">
-          <option value="">不预选</option>
-          ${f.choices.split('、').map(v=>`<option ${cfg.defaults[f.key]===v?'selected':''}>${esc(v)}</option>`).join('')}
-        </select></label>`).join('')}</div>
-    </section>
-    <div class="cfg-pair">${['sale','buy'].map(kind=>`<section class="cfg-box"><h3>${kind==='sale'?'销售单':'采购单'}导出字段</h3>
-      <p>${kind==='sale'?'含项目信息，按报价币种结算。':'含供应商和人民币采购价，排除项目信息。'}</p>
-      <div class="cfg-fields">${orderKeys(cat,kind).map(key=>{
-        const required=requiredOrderFields[kind].includes(key);
-        return `<label><input type="checkbox" data-kind="${kind}" value="${key}" ${required||!cfg[kind].includes(key)?'checked':''} ${required?'disabled':''}>${orderLabels[key]}${required?'<small>必选</small>':''}</label>`;
-      }).join('')}</div></section>`).join('')}</div>`;
-}
-$$('[data-config]').forEach(btn=>btn.onclick=()=>{configCat=btn.dataset.config;renderConfig();});
-$('#cfgBody').onchange=e=>{
-  const el=e.target,cfg=settings[configCat];
-  const {rule,groupKey,kind}=el.dataset;
-  if(el.dataset.piGroup){
-    const key=el.dataset.piGroup;
-    if(el.value.trim()) cfg.layout[key]=el.value.trim();
-    else delete cfg.layout[key];
-    saveSettings();renderConfig();return;
+<section class="cfg-stage" tabindex="-1" id="cfgFields">${poolBoard(cat)}${fieldCatalog(cat)}</section>
+<section class="cfg-stage" id="cfgPrices" tabindex="-1"><h2>计价配置</h2>${priceConfig(cat)}</section>`;
+  syncConfigNav();
+  const updateExpand=()=>$('#poolExpand').textContent=$('.pool-list details:not([open])')?'展开全部款式':'收起全部款式';
+  for(const d of $$('.pool-list details')){
+    d.open=expanded.includes(d.dataset.partField);
+    d.ontoggle=updateExpand;
   }
-  if(el.id==='cfgMode') cfg.mode=el.value;
-  else if(el.dataset.partDefault) cfg.defaults[el.dataset.partDefault]=el.value;
-  else if(rule) cfg.overrides[rule]=el.value;
-  else if(groupKey){
-    const field=partsByCategory[configCat].find(f=>f.key===groupKey);
-    cfg.groups[groupKey]=el.value.trim()||field.group;
-    el.value=cfg.groups[groupKey];
-    const list=$('#groupNames');
-    if(![...list.options].some(o=>o.value===el.value)) list.append(new Option(el.value,el.value));
-  }else if(kind){
-    cfg[kind]=cfg[kind].filter(k=>k!==el.value);
-    if(!el.checked) cfg[kind].push(el.value);
-  }else return;
+  updateExpand();
+}
+$$('[data-config]').forEach(btn=>btn.onclick=()=>{configCat=btn.dataset.config;renderConfig();focusConfig('cfgFields');});
+$('#cfgBody').onchange=e=>{
+  const key=e.target.dataset.usage;
+  if(!key)return;
+  settings[configCat].rules[key]=e.target.value;
   saveSettings();
 };
 $('#cfgBody').onclick=e=>{
-  const cfg=settings[configCat];
-  if(e.target.dataset.cost)return editCost(e.target.dataset.cost);
-  if(e.target.id==='piAdd')return addPiField();
-  if(e.target.id==='addRule'){
-    const id=$('#cfgSpu').value;
-    if(!id) return toast('请先选择一个产品系列','err');
-    cfg.overrides[id]=$('#cfgAction').value;
-  }else if(e.target.dataset.removeRule) delete cfg.overrides[e.target.dataset.removeRule];
-  else return;
-  saveSettings();renderConfig();
+  if(e.target.id==='poolExpand'){
+    const open=!!$('.pool-list details:not([open])');
+    $$('.pool-list details').forEach(el=>el.open=open);
+    e.target.textContent=open?'收起全部款式':'展开全部款式';return;
+  }
+
 };
 function openOrderDialog(title,html,action,onConfirm){
   const dialog=$('#orderDialog');
@@ -9042,27 +9529,87 @@ function openOrderDialog(title,html,action,onConfirm){
   };
   dialog.showModal();
 }
+/* 标品可单独录入线下询价。 */
+function openInquiryOnly(p){
+ const prices={...p.tv.inquiryPrices};
+ openOrderDialog('配件询价工作台','<div id="askOnly" class="cfg-row"></div>','确认并保存',()=>{
+   const bad=$('#askOnly [aria-invalid=true]');
+   if(bad){bad.focus();return false}
+   if(!canWork(currentQuote))return false;
+   p.tv.inquiryPrices=prices;updateBill(p);syncMirror(p);renderAll();
+ });
+ const root=$('#askOnly');
+ const anchors=new Map();
+ for(const l of p.tv._bill.lines.filter(x=>x.needsInquiry)){
+   const el=document.createElement('div');
+   el.hidden=true;root.append(el);anchors.set(l.inquiryId,el);
+ }
+ const update=()=>{
+   const preview={...p,tv:{...p.tv,inquiryPrices:prices}};
+   updateBill(preview);
+   renderInquiryFields(root,preview.tv._bill.lines,prices,l=>anchors.get(l.inquiryId));
+ };
+ root.oninput=e=>{prices[e.target.dataset.askPrice]=e.target.value.trim();update()};
+ update();
+}
 function openBathWorkbench(p,focusParts=false){
-  const parts=partGroups(p).map(([group,fields])=>`<h4>${esc(group)}</h4><div class="cfg-row">${fields.map(f=>{
+  const prices={...p.tv.inquiryPrices};
+  function partControl(f){
     const val=accRaw(p,f.key);
     const opts=[...new Set(['',...f.choices.split('、'),val])];
-    return `<label><span>${esc(f.label)}</span><select class="inp" data-bath-part="${f.key}">${opts.map(v=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(v||'不选')}</option>`).join('')}</select></label>`;
-  }).join('')}</div>`).join('');
-  const defaults=settings.bath.defaults;
+    return `<label><span>${esc(f.label)}</span><select class="inp" data-bath-part="${f.key}">${opts.map(v=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(v||'不选')}${f.options?.find(o=>o.name===v)?.needsInquiry?' · 需询价':''}</option>`).join('')}</select></label>`;
+  }
+
   const controls=()=>$$('#bathEditor [data-bath-part]');
   const readParts=()=>({...p.acc,...Object.fromEntries(controls().map(el=>[el.dataset.bathPart,el.value]))});
-  const fields=TYPE_FIELDS.bath.filter(f=>f.type!=='calc'&&f.type!=='auto');
-  const html=fields.map(f=>{
+  const item=PLIB_ITEM(p.spuId);
+  const spec=item?.specs.find(s=>s.key==='color');
+  const colorKey=state.fields.find(f=>f.label===spec?.label)?.key||'x_颜色';
+  const color=p.custom?.[colorKey]||p.custom?.['x_颜色']||p.libraryOptions?.color||spec?.options[0]?.label||'';
+  function bathControl(field){
+    if(field.extra||item&&['size','install'].includes(field.key)){
+      const sp=item?.specs.find(s=>s.key===field.key);
+      if(!sp)return '';
+      const val=(field.extra?p.libraryOptions?.[sp.key]:p.tv['b_'+sp.key])??sp.options[0]?.label;
+      return `<label><span>${esc(sp.label)}</span><select class="inp" name="b_${esc(sp.key)}" ${field.extra?'data-spec-extra':''}>${sp.options.map(o=>`<option value="${esc(o.label)}" ${o.label===val?'selected':''}>${esc(o.label)}${o.needsInquiry?' · 需询价':''}</option>`).join('')}</select></label>`;
+    }
+    const part=partsByCategory.bath.find(f=>f.key===field.key);
+    if(part)return partControl(part);
+    if(field.key==='color'){
+      const colors=[...new Set([color,...(spec?.options.map(o=>o.label)||formulaDefinitions('bath').find(f=>f.key==='color').options)])];
+      return `<label><span>颜色 / 表面</span><select name="b_color" class="inp">${colors.map(v=>`<option value="${esc(v)}">${esc(v||'请选择')}</option>`).join('')}</select></label>`;
+    }
+    const f=TYPE_FIELDS.bath.find(v=>v.key===field.key||v.key==='b_'+field.key)||field;
+    if(['calc','auto'].includes(f.type))return `<div>${esc(f.label)} <output data-bstat="${f.key}"></output></div>`;
     const v=tvRaw(p,f.key);
     const numeric=['money','number'].includes(f.type);
-    const control=f.options?`<select class="inp" name="${f.key}">${[...new Set([v,...f.options])].map(o=>`<option ${v===o?'selected':''} value="${esc(o)}">${esc(o||'请选择')}</option>`).join('')}</select>`:
-      `<input class="inp" name="${f.key}" value="${esc(v)}" ${numeric?'type="number" min="0" step="any"':''}>`;
-    return `<label><span>${f.label}</span>${control}</label>`;
+    const control=f.options?`<select class="inp" name="${esc(f.key)}">${[...new Set([v,...f.options])].map(o=>`<option ${v===o?'selected':''} value="${esc(o)}">${esc(o||'请选择')}</option>`).join('')}</select>`:
+      `<input class="inp" name="${esc(f.key)}" value="${esc(v)}" ${numeric?'type="number" step="any"':''} ${numeric&&!f.source?'min="0"':''}>`;
+    return `<label><span>${esc(f.label)}${f.source&&f.unit?' ('+esc(f.unit)+')':''}</span>${control}</label>`;
+  }
+
+  const html=poolLayout('bath').map(g=>{
+    const controls=g.fields.map(bathControl).join('');
+    return controls?`<h4>${esc(g.name)}</h4><div class="cfg-row">${controls}</div>`:'';
   }).join('');
-  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div id="bathEditor"><div class="cfg-row">${html}</div>${parts}${Object.values(defaults).some(Boolean)?'<button type="button" id="bathDefaults">为空白项填入默认配件</button>':''}<p id="bathTotal"></p></div>`,'确认并保存',()=>{
+  function readOptions(data){
+    const opts={...p.libraryOptions};
+    for(const el of $$('#bathEditor [data-spec-extra]')){
+      opts[el.name.slice(2)]=el.value;delete data[el.name];
+    }
+    for(const k of ['color','install','size'])if(data['b_'+k])opts[k]=data['b_'+k];
+    return opts;
+  }
+  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div id="bathEditor">${html}<p id="bathTotal"></p></div>`,'确认并保存',()=>{
     const data=Object.fromEntries(new FormData($('#orderForm')));
     if(!canWork(currentQuote))return false;
+    const invalid=$('#bathEditor .ask-field input[aria-invalid=true]');
+    if(invalid){invalid.focus();return false}
+    p.tv.inquiryPrices={...prices};
     p.acc=readParts();
+    p.libraryOptions=readOptions(data);
+    if(data.b_color!==color)p.custom={...p.custom,[colorKey]:data.b_color};
+    delete data.b_color;
     if(accCount(p))state.accOpen.add(p.id);
     if(num(data.b_price)!==num(p.tv.b_price))p.tv._manual=true;
     Object.assign(p.tv,data,{_priceAuto:!p.tv._manual});updateBill(p);
@@ -9070,34 +9617,36 @@ function openBathWorkbench(p,focusParts=false){
   });
   const update=()=>{
     const values=Object.fromEntries(new FormData($('#orderForm')));
-    const test={...p,acc:readParts(),tv:{...p.tv,...values}};
+    const test={...p,libraryOptions:readOptions(values),acc:readParts(),tv:{...p.tv,...values,inquiryPrices:prices}};
+    test.custom={...p.custom,[colorKey]:values.b_color};
     if(num(values.b_price)!==num(p.tv.b_price)){test.tv._manual=true;test.tv._priceAuto=false}
     updateBill(test);
-    $('#bathTotal').textContent='建议销售单价 '+fmt(tvCalc(test).sugg)+'　销售金额 '+fmt(tvCalc(test).amt);
+    const lines=test.tv._bill.lines;
+    const calc=tvCalc(test);
+    for(const el of $$('#bathEditor [data-bstat]'))el.textContent=({b_sug:fmt(calc.sugg),b_disc:calc.disc+'%',b_amt:fmt(calc.amt)})[el.dataset.bstat];
+    renderInquiryFields($('#bathEditor'),lines,prices,l=>(controls().find(el=>el.dataset.bathPart===l.key)||$('#bathEditor [name=b_'+l.key+']')||$('#bathEditor [name=b_series]'))?.closest('label'));
+    $('#bathTotal').textContent=(lines.some(l=>l.pending)?'暂计 · ':'')+'建议销售单价 '+fmt(tvCalc(test).sugg)+'　销售金额 '+fmt(tvCalc(test).amt);
   };
-  $('#bathEditor').oninput=update;
-  if($('#bathDefaults'))$('#bathDefaults').onclick=()=>{
-    for(const el of controls())if(!el.value)el.value=defaults[el.dataset.bathPart]||'';
+  $('#bathEditor').oninput=e=>{
+    if(e.target.dataset.askPrice)prices[e.target.dataset.askPrice]=e.target.value.trim();
     update();
+
   };
-  if(focusParts)controls()[0]?.focus();
   update();
+  if(focusParts)($('#bathEditor [data-ask-price]')||controls()[0])?.focus();
 }
-function orderColumns(kind){
-  const cat=state.ptype;
-  return orderKeys(cat,kind).filter(key=>requiredOrderFields[kind].includes(key)||!settings[cat][kind].includes(key));
-}
+
 function orderValues(p,kind){
   const tv=p.tv||{},qty=qtyOf(p);
   const basic={category:PTYPE_NAME[state.ptype],name:p.name,code:p.code,model:p.model,size:p.size,
-    series:tv.t_series||tv.b_series,opening:tv.t_open,glass:tv.t_glass,leaf:tv.t_leaf,
-    material:tv.b_material,install:tv.b_install,parts:assembledParts(p),qty,unit:unitOf(p)};
+    series:tv.t_series||tv.b_series,opening:tv.t_open,area:doorArea(p)?Number(doorArea(p).toFixed(4)):'',leaf:tv.t_leaf,
+    material:tv.b_material,install:tv.b_install,parts:p._exportParts??assembledParts(p),qty,unit:unitOf(p)};
   if(kind==='buy'){
     return {...basic,vendor:p.vendor,cost:p.purchasePrice,costAmount:r2(p.purchasePrice*qty)};
   }
-  const rate=curOf(state.currency).rate;
-  return {...basic,project:quoteProject().project,projectNo:quoteProject().projectNo,quote:quoteNo(),customer:quoteProject().customer,
-    owner:quoteProject().owner,solution:quoteProject().solution,space:spaceNameOf(p),currency:state.currency,
+  const rate=curOf(state.currency).rate,project=state._exportProject||quoteProject();
+  return {...basic,project:project.project,projectNo:project.projectNo,quote:quoteNo(),customer:project.customer,
+    owner:project.owner,solution:project.solution,space:spaceNameOf(p),currency:state.currency,
     price:r2(priceOf(p)/rate),amount:r2(amountOf(p)/rate)};
 }
 function csvCell(value){
@@ -9114,12 +9663,50 @@ function orderCSV(kind){
   }
   return '\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
-function downloadOrder(kind){
-  const name=kind==='sale'?'销售单':'采购单';
-  const url=URL.createObjectURL(new Blob([orderCSV(kind)],{type:'text/csv;charset=utf-8'}));
+function orderHTML(kind){
+ const buy=kind==='buy',door=state.ptype==='doorwin',title=orderNames[kind];
+ const keys=orderColumns(kind),currency=buy?'CNY':state.currency;
+ const rows=state.products.map(p=>orderValues(p,kind)),first=rows[0];
+ const meta=keys.filter(k=>['project','projectNo','quote','customer','owner','solution'].includes(k));
+ const fields=keys.filter(k=>!meta.includes(k)&&!['name','model','code','series','currency','unit','size','opening','install','material','area','leaf'].includes(k));
+ const image=(src,alt)=>/^data:image\/(png|webp|jpeg|jpg|gif|svg\+xml)[;,]/i.test(src)?`<img src="${esc(src)}" alt="${alt}">`:'—';
+ const money=n=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const total=rows.reduce((s,r)=>s+(buy?r.costAmount:r.amount),0);
+ const cell=(r,k)=>k==='qty'?esc(r.qty+' '+r.unit):['price','amount','cost','costAmount'].includes(k)?money(r[k]):esc(r[k]||'—');
+ const tableRows=rows.map((r,i)=>{
+   const p=state.products[i];
+   const specs=[r.size,r.opening,r.install,r.material,r.area&&r.area+' ㎡ / 樘',r.leaf&&r.unit!=='樘'&&r.leaf+' 樘'].filter(Boolean);
+   const info=['code','series','model'].filter(k=>keys.includes(k)&&r[k]&&r[k]!==r.name);
+   // 默认占位图可能带有空间名，采购单改用通用占位图。
+   const photo=buy&&p.image?.startsWith(phImage('').split('%3Ctext')[0])?phImage('产品图'):p.image;
+   return `<tr><td class="photo">${image(photo,'产品图')}</td>
+     <td><b>${esc(r.name)}</b><small>${esc([...new Set(info.map(k=>r[k]))].join(' · '))}</small></td>
+     ${door?`<td class="drawing">${image(p.tv?.t_elevation,'立面图')}</td>`:''}
+     <td class="spec">${esc(specs.join('\n')||'—')}</td>
+     ${fields.map(k=>`<td class="${k}">${cell(r,k)}</td>`).join('')}
+    </tr>`;
+ }).join('');
+ return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+ <style>
+ *{box-sizing:border-box}body{font:13px/1.65 "Microsoft YaHei",sans-serif;color:#172f4d;margin:0 auto;padding:26px;max-width:1550px}
+ header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #235aa0;padding:0 0 12px}
+ h1{font-size:25px;margin:0;letter-spacing:.1em}small{display:block;color:#536981}section{display:flex;flex-wrap:wrap;gap:6px 32px;margin:14px 0}
+ section span{color:#617589;margin-right:9px}table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}th,td{border:1px solid #dbe3ee;padding:10px 8px;text-align:left;overflow-wrap:anywhere;white-space:pre-line}.qty{white-space:nowrap}.spec{min-width:9.5em}th{white-space:nowrap;background:#edf4fc;color:#214d83}
+ .photo{width:8%}.drawing{width:15%}img{display:block;width:100%;max-height:150px;object-fit:contain}.parts{width:24%}
+ .price,.cost,.amount,.costAmount{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}footer{padding:14px 0;border:none}footer b{font-size:18px;color:#174f96}tr{break-inside:avoid}
+ @media screen{table{min-width:900px}}@page{size:A4 landscape;margin:10mm}@media print{body{padding:0}table{font-size:9pt}th,td{padding:6px}footer{break-inside:avoid}}
+ </style></head><body>
+ <header><h1>${title}</h1><div>${esc(PTYPE_NAME[state.ptype])}　/　${esc(currency)}　/　${dashDate(Date.now())}</div></header>
+ <section>${meta.map(k=>`<div><span>${orderLabels[k]}</span>${esc(first[k]||'—')}</div>`).join('')}</section>
+ <table><thead><tr><th>产品图</th><th>产品 / 型号</th>${door?'<th>立面图</th>':''}<th>规格尺寸</th>${fields.map(k=>`<th>${orderLabels[k]}</th>`).join('')}</tr></thead>
+ <tbody>${tableRows}</tbody></table><footer><span>共 ${rows.length} 项</span><b>合计　${esc(currency)} ${money(total)}</b></footer></body></html>`;
+}
+function downloadOrder(kind,format='html'){
+  const name=orderNames[kind],csv=format==='csv';
+  const url=URL.createObjectURL(new Blob([csv?orderCSV(kind):orderHTML(kind)],{type:csv?'text/csv;charset=utf-8':'text/html;charset=utf-8'}));
   const link=document.createElement('a');
   link.href=url;
-  link.download=name+'_'+PTYPE_NAME[state.ptype]+'_'+dashDate(Date.now())+'.csv';
+  link.download=name+'_'+PTYPE_NAME[state.ptype]+'_'+dashDate(Date.now())+'.'+format;
   document.body.append(link);
   link.click();
   link.remove();
@@ -9135,24 +9722,32 @@ function exportOrder(kind){
 function exportSnapshot(kind,snapshotData){
   if(!state.products.length) return toast('请先添加产品','err');
   if(!settings[state.ptype]) return toast('请先选择报价单的产品品类','err');
-  if(kind==='sale'&&!currentQuote?.oppId) return toast('导出销售单前请先在报价列表绑定商机','err');
-  if(kind==='sale') return downloadOrder(kind);
+  const format=`<label style="display:flex;gap:12px;align-items:center;font-size:14px">导出格式<select class="inp" id="orderFormat">
+  <option value="html">图文版 HTML · 可打印或另存 PDF</option><option value="csv">数据版 CSV · 不含图片</option></select></label>`;
+  if(kind!=='buy'){
+    const info=kind==='sale'?'包含项目、客户、系列、产品编号和销售金额。仅导出单据，正式订单在 ERP 创建。':'包含项目、客户、产品规格和报价金额，不含采购价与供应商。';
+    openOrderDialog('导出'+orderNames[kind],`<p>${info}</p>${format}<iframe title="单据预览" sandbox="" style="margin-top:16px;width:100%;border:1px solid #dae2ec" id="orderPreview"></iframe>`,'确认导出',()=>useData(snapshotData,()=>downloadOrder(kind,$('#orderFormat').value)));
+    const preview=$('#orderPreview');preview.srcdoc=orderHTML(kind);
+    $('#orderFormat').onchange=e=>preview.hidden=e.target.value==='csv';
+    return;
+  }
   const rows=state.products.map((p,i)=>{
     const vendor=p.vendor||p.tv?._wb?.supplier||p.tv?._lib?.supplier||'';
     return `<div class="buy-row"><span>${i+1}. ${esc(p.name||p.model||'未命名产品')}<br>${qtyOf(p)} ${esc(unitOf(p))}</span>
       <input class="inp" aria-label="供应商" required pattern=".*\\S.*" placeholder="填写供应商" value="${esc(vendor)}">
       <input class="inp" aria-label="采购价" required type="number" min="0" step="0.01" placeholder="元 / ${esc(unitOf(p))}" value="${esc(p.purchasePrice??'')}"></div>`;
   }).join('');
-  openOrderDialog('导出采购单',`<p>请核对每项的供应商与人民币采购单价。仅用于本次导出，不改变正式报价。</p>
+  openOrderDialog('导出采购单',`<p>请核对每项的供应商与人民币采购单价。不含项目、客户及销售价格。仅用于本次导出。</p>${format}
     <div class="buy-row"><b>产品 / 计价数量</b><b>供应商</b><b>采购价（元）</b></div>${rows}`,'确认导出',()=>{
     const inputs=$$('#orderBody .buy-row input');
     snapshotData.products.forEach((p,i)=>{
       p.vendor=inputs[2*i].value.trim();
       p.purchasePrice=Number(inputs[2*i+1].value);
     });
-    useData(snapshotData,()=>downloadOrder(kind));
+    useData(snapshotData,()=>downloadOrder(kind,$('#orderFormat').value));
   });
 }
+$('#exportQuote').onclick=()=>exportOrder('quote');
 $('#exportSale').onclick=()=>exportOrder('sale');
 $('#exportBuy').onclick=()=>exportOrder('buy');
 
@@ -9164,7 +9759,7 @@ let currentQuote=null;
 let quoteOrigin='page-quotes';
 const statusKey='crm.opp.status.'+OPP.id;
 function getOppStatus(){
-  try{return localStorage.getItem(statusKey)||OPP.status;}
+  try{return quoteStorage.getItem(statusKey)||OPP.status;}
   catch{return OPP.status;}
 }
 function stocked(q){
@@ -9174,15 +9769,19 @@ function canWork(q){
  return !!q&&!q.deleted&&accessTo(q)==='edit'&&q.data.status!=='submitted';
 }
 function snapshot(q){
- const {history,...data}=q.data;
- return {n:(q.versions?.length||0)+1,at:q.updated,total:q.total,data:histClone(data),sync:'pending'};
+ const {history,...source}=q.data;
+ const data=histClone(source);
+ const {project,projectNo,customer,owner,solution}=quoteProject();
+ data._exportProject={project,projectNo,customer,owner,solution};
+ useData(data,()=>data.products.forEach(p=>p._exportParts=assembledParts(p)));
+ return {n:(q.versions?.length||0)+1,at:q.updated,total:q.total,data,sync:'pending'};
 }
 function useData(data,fn){
  const old={...state};
- try{Object.assign(state,histClone(data));return fn()}finally{Object.assign(state,old)}
+ try{Object.assign(state,histClone(data));return fn()}finally{delete state._exportProject;Object.assign(state,old)}
 }
 function itemTable(data){
- return useData(data,()=>`<div class="qi-wrap"><table class="qi-table"><thead><tr><th>产品名称</th><th>空间</th><th>系列 / 型号</th><th>计价数量</th><th>单价</th><th>小计</th></tr></thead><tbody>${state.products.map(p=>`<tr><td>${esc(p.name||'未命名产品')}</td><td>${esc(spaceNameOf(p))}</td><td>${esc(p.tv?.t_series||p.tv?.b_series||p.model||'—')}</td><td>${qtyOf(p)} ${esc(unitOf(p))}</td><td>${money(priceOf(p),state.currency)}</td><td>${money(amountOf(p),state.currency)}</td></tr>`).join('')||'<tr><td colspan="6">暂无产品</td></tr>'}</tbody></table></div>`);
+ return useData(data,()=>`<div class="qi-wrap"><table class="qi-table"><thead><tr><th>产品名称</th>${state.ptype==='doorwin'?'<th>立面图</th>':''}<th>空间</th><th>系列 / 型号</th><th>计价数量</th><th>单价</th><th>小计</th></tr></thead><tbody>${state.products.map(p=>`<tr><td>${esc(p.name||'未命名产品')}</td>${state.ptype==='doorwin'?'<td>'+(p.tv?.t_elevation?elevationField(p):'—')+'</td>':''}<td>${esc(spaceNameOf(p))}</td><td>${esc(p.tv?.t_series||p.tv?.b_series||p.model||'—')}</td><td>${qtyOf(p)} ${esc(unitOf(p))}</td><td>${money(priceOf(p),state.currency)}</td><td>${money(amountOf(p),state.currency)}</td></tr>`).join('')||'<tr><td colspan="6">暂无产品</td></tr>'}</tbody></table></div>`);
 }
 function paintFlow(){
  const q=currentQuote;if(!q)return;
@@ -9193,12 +9792,12 @@ function paintFlow(){
  $('#curSelect').disabled=!work;
  $('#flowMore').open=false;
  $('#flowCopy').title='复制当前内容，不继承商机关联和正式版本';
- $('#exportSale').textContent=rev?'导出销售单 · '+versionName(v):'导出销售单';
- $('#exportBuy').textContent=rev?'导出采购单 · '+versionName(v):'导出采购单';
+ $('#exportMenu').open=false;
+ $('#exportMenu summary').textContent=(rev?'导出 '+versionName(v):'导出单据')+' ▾';
  show('btnPlib',work);show('btnSave',work);show('btnSubmit',work);
  show('flowBind',draft&&!bound);show('flowDelete',draft&&!bound);
  show('flowModify',p==='submitted'&&accessTo(q)==='edit');show('flowDiscard',rev);
- show('flowHistory',v);show('exportSale',v);show('exportBuy',v);
+ show('flowHistory',v);show('exportMenu',v);
  $('#btnSubmit').disabled=!bound;
  $('#btnSubmit').textContent=rev?'重新提交':'提交报价';
  $('#btnSubmit').title=bound?'':'请先绑定商机';
@@ -9217,6 +9816,7 @@ function persistFlow(next){
  return true;
 }
 function submitVersion(){
+ if(canWork(currentQuote)&&stopPendingInquiry()){closeModal($('#modal-submit'));return}
  if(!canWork(currentQuote)||currentQuote.oppId!==OPP.id||!state.products.length||validate().length||PTYPE_NAME[state.ptype]!==OPP.category)return toast('请核对商机状态、品类和必填项','err');
  if(!captureQuote())return;
  const q=currentQuote;
@@ -9265,6 +9865,8 @@ function draftAction(action){
 function copyDraft(){
  if(!currentQuote||!accessTo(currentQuote))return;
  const data=histClone(!canWork(currentQuote)&&lastVersion(currentQuote)?lastVersion(currentQuote).data:currentQuote.data);
+ delete data._exportProject;
+ for(const p of data.products)delete p._exportParts;
  Object.assign(data,{status:'draft',history:[],savedAt:null});
  syncProjectSpaces(data,null);
  const next={id:'Q'+dashDate(Date.now()).replaceAll('-','')+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase(),ownerId:currentUser.id,owner:currentUser.name,oppId:null,data,total:r2(state.products.reduce((a,p)=>a+amountOf(p),0))};
@@ -9288,7 +9890,15 @@ function opportunityAction(fn){
     renderQuoteList();
     return result;
   };
-  if(navigator.locks) return navigator.locks.request('crm.opp.'+OPP.id,run);
+  if(!sessionOnly){
+    let started=false;
+    try{
+      if(navigator.locks)return navigator.locks.request('crm.opp.'+OPP.id,()=>{started=true;return run()}).catch(err=>{
+        if(!started&&err.name==='SecurityError')return run();
+        throw err;
+      });
+    }catch(err){if(started||err.name!=='SecurityError')throw err}
+  }
   return run();
 }
 function canLink(){
@@ -9313,7 +9923,7 @@ function updateOpportunity(){
       opportunityAction(()=>{
         if(next==='已备货'&&relatedQuotes().length>1) return toast('请先处理重复关联','err');
         OPP.status=next;
-        try{localStorage.setItem(statusKey,next);}
+        try{quoteStorage.setItem(statusKey,next);}
         catch{toast('商机状态仅在当前窗口有效','err');}
       });
     });
@@ -9348,7 +9958,7 @@ function refreshQuoteAccess(){
   renderQuoteList();
 }
 window.addEventListener('storage',e=>{
-  if(e.key===statusKey||e.key?.startsWith(quotePrefix)) refreshQuoteAccess();
+  if(!sessionOnly&&(e.key===statusKey||e.key?.startsWith(quotePrefix))) refreshQuoteAccess();
 });
 
 function accessTo(q){
@@ -9367,10 +9977,10 @@ function visibleQuotes(){
 }
 function readQuotes(){
   try{
-    for(const key of Object.keys(localStorage)){
+    for(const key of Object.keys(quoteStorage)){
       if(!key.startsWith(quotePrefix)) continue;
       try{
-        const q=JSON.parse(localStorage.getItem(key));
+        const q=JSON.parse(quoteStorage.getItem(key));
         if(q?.id&&key===quotePrefix+q.id&&q.data&&Array.isArray(q.data.products)){
           if(!q.data.status)q.data.status='draft';
           if(q.data.status==='submitted'&&!q.versions?.length){
@@ -9397,7 +10007,7 @@ function writeQuote(q){
   }
   const key=quotePrefix+q.id;
   try{
-    const existing=JSON.parse(localStorage.getItem(key)||'null');
+    const existing=JSON.parse(quoteStorage.getItem(key)||'null');
     if((prior?.oppId&&prior.oppId!==q.oppId)||(existing?.oppId&&existing.oppId!==q.oppId)||(q.oppId&&q.deleted)){
       toast('已绑定的报价不能解除绑定、更换商机或删除','err');
       return false;
@@ -9407,7 +10017,7 @@ function writeQuote(q){
       return false;
     }
     const revision=(q.revision||0)+1;
-    localStorage.setItem(key,JSON.stringify({...q,revision}));
+    quoteStorage.setItem(key,JSON.stringify({...q,revision}));
     q.revision=revision;
     quoteRecords.set(q.id,q);
     return true;
@@ -9438,8 +10048,8 @@ function enterQuote(q,origin){
   if(!access||q.deleted) return;
   quoteOrigin=origin;
   currentQuote=q;
-  Object.assign(state,newQuoteState(),histClone(access==='view'&&lastVersion(q)?lastVersion(q).data:q.data));
-  if(canWork(q))state.products.forEach(updateBill);
+  delete state._exportProject;Object.assign(state,newQuoteState(),histClone(access==='view'&&lastVersion(q)?lastVersion(q).data:q.data));
+   if(canWork(q))state.products.forEach(p=>{delete p._exportParts;updateBill(p)});
   state.savedAt=state.savedAt?new Date(state.savedAt):null;
   for(const product of state.products) uid=Math.max(uid,Number(product.id.match(/^p(\d+)$/)?.[1])||0);
   for(const space of state.spaces) spaceUid=Math.max(spaceUid,Number(space.id.match(/^s(\d+)$/)?.[1])||0);
@@ -9585,6 +10195,7 @@ $('#flowDelete').onclick=()=>draftAction('delete');
 
 document.addEventListener('click',e=>{
  if(!e.target.closest('#flowMore summary'))$('#flowMore').open=false;
+ if(!e.target.closest('#exportMenu summary'))$('#exportMenu').open=false;
 });
 window.addEventListener('pagehide',()=>{
   if($('#page-quote').classList.contains('active')) captureQuote();
