@@ -590,6 +590,60 @@ table.qt .ro-amt{height:28px;font-size:12.5px}
 .plib-tab.zero:not(.on) em{color:#B6BDC8}
 .plib-tab.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:600}
 .plib-tab.on em{color:var(--brand)}
+/* 产品库搜索和筛选 */
+#plibFinder{padding:14px 16px 12px;background:white;border-bottom:1px solid var(--line2);flex:none}
+#plibFinder [hidden]{display:none!important}
+.pf-tools,.pf-search,#plibMore,.pf-actions{display:flex;align-items:center;gap:9px}
+.pf-search,#plibMore{border:1px solid #d5dce6;border-radius:7px;height:37px;padding:0 11px;font-size:13px}
+.pf-search{flex:1;min-width:0;color:#8995a7;background:#fafbfd}
+.pf-search svg{flex:none}
+.pf-search input{width:100%;min-width:0;height:100%;padding:0;outline:0;border:0;background:transparent;color:var(--ink);font:inherit}
+.pf-search input::placeholder,#pfSearch::placeholder{color:#8b97a9}
+.pf-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px #e6f2ff;background:white}
+#plibMore{gap:6px;white-space:nowrap;color:#384861;font-weight:500}
+#plibMore[aria-expanded=true],#plibMore.filtered,#plibMore:hover{color:var(--brand);border-color:#9cc6ff;background:#f0f7ff}
+#pfCount{font-size:11px;min-width:17px;line-height:17px;border-radius:10px;padding:0 5px;background:var(--brand);color:white}
+#pfSelected{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:85px;overflow:auto}
+#pfSelected button{font-size:12px;color:#175fba;border-radius:5px;background:#eef6ff;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+#pfSelected button:last-child{background:transparent;color:var(--ink2)}
+#pfSelected button:hover{background:#dcebff;color:#1257a7}
+#plibFilters{margin-top:11px;border-top:1px solid var(--line2)}
+.pf-fields{max-height:min(47dvh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:5px}
+.pf-fields h4{font-size:13px;font-weight:600;margin:14px 0 9px;color:var(--ink)}
+.pf-fields .pf-tools{margin:0 0 5px}
+.pf-fields .inp{height:33px;min-width:0;font-size:12px}
+#pfField{width:36%}
+#pfSearch{flex:1}
+.pf-pills{display:flex;flex-wrap:wrap;gap:7px}
+.pf-pills label{cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);border:1px solid #e0e6ee;background:#fff;border-radius:6px;font-size:12px;padding:6px 9px;line-height:1.4;overflow-wrap:anywhere}
+.pf-pills label:hover{border-color:#a5c9fa}
+.pf-pills label:has(:checked){color:#1462c5;background:#eff6ff;border-color:#8fbdff}
+.pf-pills input{width:13px;height:13px;margin:0;accent-color:var(--brand);cursor:pointer;flex:none}
+.pf-field{display:grid;grid-template-columns:85px minmax(0,1fr);align-items:baseline;gap:7px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.pf-field:last-child{border-bottom:0}
+.pf-field>span,#pfOptions p{font-size:12px;color:#617189;overflow-wrap:anywhere}
+#pfOptions p{padding:18px 0;text-align:center}
+.pf-actions{padding-top:10px;border-top:1px solid var(--line2);gap:14px;font-size:12px}
+.pf-actions span{margin-right:auto;color:var(--ink3);font-size:11px}
+.pf-actions button{flex:none;white-space:nowrap}
+#pfDone{height:33px;font-size:12px;min-width:106px}
+#pfReset,.pf-clear{color:var(--brand);font-size:12px}
+.pf-clear{margin-top:14px}
+.plib-nav .plib-step:first-child{margin-top:0}
+.plib-nav .plib-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-result{display:flex;justify-content:space-between;align-items:center;margin:12px 16px 0;color:var(--ink2);font-size:12px}
+.pf-result b{color:var(--ink)}
+.pf-result .pf-clear{margin:0}
+.pf-match{margin-top:5px;line-height:1.5;color:#1f68bf;font-size:11.5px;overflow-wrap:anywhere}
+@media(max-width:520px){
+ #plibFinder{padding:10px 12px}
+ #plibMore,.pf-search{padding:0 8px;gap:5px;font-size:12px}
+ .pf-field{grid-template-columns:1fr}
+ .pf-actions{gap:9px}
+ .pf-actions span{font-size:10.5px}
+ .pf-fields{max-height:42dvh}
+}
+@media(max-height:530px){#plibFinder{max-height:68dvh;overflow:auto}.pf-fields{max-height:28dvh}}
 
 /* 产品卡片 */
 .plib-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 24px}
@@ -1201,14 +1255,39 @@ body{padding-left:var(--rail)}
 .cfg-tabs button{padding:10px 24px;border-bottom:2px solid transparent;font-size:15px}
 .cfg-tabs button.active{border-color:var(--brand);color:var(--brand);font-weight:600}
 #cfgStatus{margin-left:auto;color:var(--ink2);font-size:13px}
+#cfgSave{border-radius:6px;padding-inline:20px}
+#cfgSave:disabled{box-shadow:none}
+#cfgStatus[data-state=pending],#cfgLeaveList small{color:#9a5606}
+#cfgStatus[data-state=success]{color:#13764a}
+#cfgStatus[data-state=error],#cfgLeaveError{color:#c13030}
+.cfg-tabs button,.sc-actions [data-sc-open]{position:relative}
+.cfg-tabs .cfg-dirty:after,.sc-actions .cfg-dirty:after,#cfgStatus[data-state=pending]:before{content:'';width:7px;height:7px;border-radius:50%;background:#ee9622;display:inline-block}
+.cfg-tabs .cfg-dirty:after,.sc-actions .cfg-dirty:after{position:absolute;top:6px;right:-3px}
+.cfg-tabs .cfg-dirty:after{top:13px;right:10px}
+#cfgStatus[data-state=pending]:before{margin-right:7px;vertical-align:2px}
+body:has(#cfgLeave[open]){overflow:hidden}
+#cfgLeave{width:min(460px,94vw);max-height:88dvh;margin:auto;padding:24px;border:0;border-radius:12px;box-shadow:var(--sh-lg);color:var(--ink)}
+#cfgLeave::backdrop{background:rgba(18,33,54,.4)}
+#cfgLeave h2{font-size:17px;display:flex;align-items:center;gap:10px}
+#cfgLeave h2:before{content:'!';width:23px;height:23px;background:#fff3d8;color:#af6003;line-height:23px;text-align:center;border-radius:50%}
+#cfgLeave p{color:var(--ink2);margin:12px 0 14px;font-size:13px;line-height:1.7}
+#cfgLeaveList{background:#f6f8fb;padding:4px 12px;border-radius:7px;max-height:30vh;overflow:auto}
+#cfgLeaveList li{display:flex;align-items:center;justify-content:space-between;padding:9px 0;gap:8px;font-size:13px}
+#cfgLeaveList li+li{border-top:1px solid var(--line)}
+#cfgLeaveList small{font-size:12px;text-align:right}
+#cfgLeave footer{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+#cfgLeave .btn{height:34px;border-radius:6px}
+#cfgDiscard{margin-right:auto;color:#b42318;padding-inline:4px}
+#cfgLeave #cfgLeaveError{color:#b42318;margin-bottom:0}
+@media(max-width:550px){#page-config .topnav{padding:0 10px;gap:8px}#cfgStatus{font-size:12px}#cfgSave{padding-inline:11px}#cfgLeave{padding:18px}#cfgLeave .btn{padding-inline:8px}}
 .cfg-box,.order-dialog{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
 .cfg-box{margin-bottom:16px}
 #groupBoard h2{margin:0}
 #groupBoard [data-pool=add]{background:var(--brand);color:white;padding:8px 14px;border-radius:6px}
 .pool-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
-.bank-wrap{position:sticky;top:136px;border:1px solid #dee6f1;border-radius:9px;padding:10px 6px 6px;background:#f7f9fc}
+.bank-wrap{position:sticky;top:0;border:1px solid #dee6f1;border-radius:9px;padding:10px 6px 6px;background:#f7f9fc}
 #poolFilter{width:calc(100% - 8px);margin:0 4px 6px;font-size:13px;height:34px}
-.field-bank{max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:thin}
+.field-bank{max-height:max(150px,calc(92dvh - 245px));overflow:auto;scrollbar-width:thin}
 .field-bank b{display:block;font-size:12px;padding:10px 8px 6px;color:#516886}
 .buckets{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start}
 .bucket{border:1px solid #dce4ef;border-radius:9px;background:white;min-width:0}
@@ -1241,13 +1320,69 @@ body{padding-left:var(--rail)}
 .cfg{padding-top:0}
 .cfg-dock{position:sticky;top:58px;z-index:12;background:var(--bg,#f5f7fa);padding:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .cfg-dock .cfg-tabs{margin:0;border:none}
-.cfg-dock nav{display:flex;align-items:center;border-left:1px solid #d4dce8;padding-left:16px;gap:5px}
-.cfg-dock nav button{font-size:13px;padding:7px 13px;border-radius:6px;color:#52627b}
-.cfg-dock nav button:hover{background:white}
-.cfg-dock nav [aria-current]{background:#e3eeff;color:#125fc6;font-weight:600}
-.cfg-stage{outline:none;display:flow-root}
-.cfg-stage:last-child{min-height:calc(100vh - 100px)}
-.cfg-stage h2{font-size:18px;margin:6px 0 14px;font-weight:600}
+/* 按产品系列维护归类和计价 */
+.sc-list{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sc-tools{display:flex;align-items:center;gap:10px;padding:17px 18px;flex-wrap:wrap}
+.sc-tools h2{display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap;margin-right:auto}
+#scCount{font:500 12px/21px system-ui;color:#425572;padding:0 7px;border-radius:8px;background:#eef2f7}
+.sc-search{display:flex;align-items:center;gap:8px;flex:0 1 268px;color:#8696ae;border:1px solid var(--line);border-radius:6px;height:34px;padding:0 10px}
+.sc-search input{font-size:13px;outline:none;min-width:0;flex:1;border:none;background:none}
+.sc-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px #eaf2ff}
+.sc-search input::placeholder{color:#8a99af}
+.sc-tools select.inp{height:34px;width:auto;border-radius:6px;font-size:13px;padding-right:28px}
+#scReset,.sc-empty button{color:var(--brand)}
+#scReset:disabled{color:#91a0b5;cursor:default}
+.sc-scroll{overflow:auto;max-height:calc(100dvh - 226px);min-height:min(230px,40vh);scrollbar-width:thin}
+.sc-table{border-collapse:separate;border-spacing:0;min-width:790px;width:100%;font-size:13px}
+.sc-table th,.sc-table td{text-align:left;border-bottom:1px solid var(--line2);padding:13px 10px;white-space:nowrap}
+.sc-table tr:last-child td{border:0}
+.sc-table tr:hover td{background:#f7faff}
+.sc-table th{position:sticky;top:0;background:#f5f7fb;font-weight:500;color:#5b6a80;padding-block:11px;z-index:1}
+.sc-table tr>:first-child{padding-left:18px;width:34%;white-space:normal;min-width:225px}
+.sc-table tr>:nth-child(5){text-align:center}
+.sc-table tr>:last-child{padding-right:18px}
+.sc-table tr>th:last-child{padding-left:15px}
+.sc-product{display:flex;align-items:center;gap:12px}
+.sc-product img{width:60px;height:44px;object-fit:cover;border-radius:6px;background:#f2f6fc}
+.sc-product b{font-weight:550;overflow-wrap:anywhere}
+.sc-table small{display:block;color:#74849c;font-size:12px;margin-top:3px}
+.sc-badge{display:inline-block;font-size:12px;color:#52637c;background:#eef2f6;border-radius:4px;padding:2px 7px}
+.sc-badge.cst{color:#195fba;background:#eaf3ff}
+.sc-actions{display:flex;align-items:center;gap:6px}
+.sc-actions button{color:#1267cc;font-size:13px;padding:6px 5px}
+.sc-actions button+button:before{content:'';display:inline-block;height:12px;background:#d7dfea;width:1px;margin-right:14px;vertical-align:-1px}
+.sc-actions button:hover{color:#004aaf;text-decoration:underline}
+.sc-table .sc-empty:first-child{text-align:center;padding:72px 18px;color:#768399}
+body:has(#cfgDialog[open]){overflow:hidden}
+#cfgDialog{padding:0;border:0;width:min(1120px,95vw);max-width:96vw;max-height:92dvh;margin:auto;border-radius:12px;color:var(--ink);background:#fff;box-shadow:var(--sh-lg)}
+#cfgDialog[open]{display:flex;flex-direction:column}
+#cfgDialog[data-mode=price]{width:min(920px,95vw)}
+#cfgDialog::backdrop{background:rgba(18,33,54,.4)}
+#cfgDialog>header,#cfgDialog>footer{display:flex;align-items:center;gap:12px;flex:none;padding:16px 22px}
+#cfgDialog>header{border-bottom:1px solid var(--line);justify-content:space-between}
+#cfgDialog>footer{border-top:1px solid var(--line);padding-block:13px;justify-content:flex-end}
+#cfgTitle{font-size:17px}
+#cfgProduct{margin:5px 0 0;color:#51647e;font-size:13px}
+#cfgHint{font-size:12px;color:#677990;margin-right:auto}
+#cfgConfirm,#cfgCancel{height:34px;padding:0 20px;border-radius:6px}
+#cfgBody{overflow:auto;overscroll-behavior:contain;min-height:0;background:#f6f8fb;padding:16px;scrollbar-width:thin}
+#cfgBody .cfg-box:last-child{margin-bottom:0}
+#cfgDialog[data-mode=price] #cfgBody{background:#fff;padding:5px 22px 22px}
+#costRules.cfg-box{padding:0;border:none}
+#costRules .cost-list button{display:block;text-align:left;color:#5f7592;padding:3px 0 0;font-size:11.5px}
+#costRules .cost-list button:hover{color:var(--brand)}
+#costRules h4 small{margin-left:4px;font-weight:400;color:#71839c;font-size:12px}
+#costRules select{height:34px;font-size:13px;border-radius:5px}
+#cfgBody #groupBoard .pool-head [data-pool=add]{color:white;font-size:13px}
+@media(max-width:940px){.sc-tools h2{width:100%}.sc-search{flex:1 1 215px}.sc-scroll{max-height:calc(100dvh - 269px)}}
+@media(max-width:700px){
+ .sc-tools{padding:12px;gap:7px}.sc-search{flex-basis:100%}
+ .sc-scroll{max-height:calc(100dvh - 300px)}
+ #cfgDialog>header,#cfgDialog>footer{padding:12px}
+ #cfgBody{padding:8px}#cfgBody .cfg-box{padding:12px}#cfgHint{font-size:11px}
+ .sc-table tr>:last-child:not(.sc-empty){position:sticky;right:0;background:white;box-shadow:-4px 0 8px #00000005}
+ .sc-table tr>th:last-child{background:#f5f7fb}.sc-actions{flex-direction:column;gap:0}.sc-actions button+button:before{display:none}
+}
 .pool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
 .pool-list details{border:1px solid #e1e8f1;border-radius:7px;align-self:start;overflow:hidden;background:white}
 .pool-list summary{display:flex;align-items:center;cursor:pointer;font-size:13px;gap:6px;padding:11px 12px;list-style:none}
@@ -1275,7 +1410,17 @@ body{padding-left:var(--rail)}
 #cfgBody .cfg-rule .inp{min-width:min(135px,100%)}
 #cfgBody .part-config label{font-size:13px}
 #cfgBody .cfg-box{overflow-wrap:anywhere}
-@media(max-width:800px){.cfg-dock nav{border:0;padding:0}.cfg-dock{gap:5px}.cfg-dock nav button{padding:6px 8px}.cfg-pair{grid-template-columns:1fr}}
+
+#groupBoard [hidden]{display:none!important}
+
+.pool-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#67778d;margin:7px 0 16px;line-height:1.6}
+#groupBoard button.pool-count{font-size:11px;color:#3469a4;padding:3px 7px;background:#eff5fc;border-radius:4px;cursor:pointer}
+#groupBoard button.pool-count:hover{background:#dcecff;color:#125dcc}
+.pool-preview p{color:#62758d;margin:0 0 14px;font-size:13px}
+.pool-preview ul{margin:0;padding:0;list-style:none;max-height:50vh;overflow:auto}
+.pool-preview li{padding:12px 4px;border-top:1px solid var(--line2);font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.pool-preview em{font-style:normal;color:#a0560b;border-radius:4px;padding:2px 6px;background:#fff4de;font-size:12px}
+
 
 .cost-rule{margin:12px 0;padding:11px 14px;background:#edf5ff;color:#175076;border-radius:6px;font-size:14px}
 .cost-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:0 24px}
@@ -1413,6 +1558,59 @@ body{padding-left:var(--rail)}
 .ask-field small{font-size:11px;line-height:1.5;color:#875624}
 .ask-field input[aria-invalid=true]{border-color:#d4432e}
 </style>
+<style id="partDetailCSS">
+#orderDialog:has(#bathEditor){width:min(960px,95vw)}
+.ps-host,.parts-sheet{min-width:0;max-width:100%;width:100%}
+.parts-sheet{font:13px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#23344d;font-variant-numeric:tabular-nums;text-align:left;letter-spacing:normal}
+.parts-sheet *{box-sizing:border-box}
+.ps-bar,.ps-math,.ps-total{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.ps-bar{font-size:12px;color:#63738a;margin:0 0 10px}
+.parts-sheet .ps-add{padding:7px 12px;font:inherit;font-size:13px;color:#0c60d3;border:1px solid #bdd8ff;background:#eff6ff;border-radius:7px;cursor:pointer}
+.parts-sheet .ps-add:hover{background:#dfecff;border-color:#73abff}
+.ps-wrap{overflow-x:auto;border:1px solid #dce4ef;border-radius:9px;scrollbar-width:thin}
+.parts-sheet .ps-table{border:0;border-spacing:0;border-collapse:separate;table-layout:fixed;width:100%;min-width:690px;margin:0;background:white;font-size:13px;line-height:1.5}
+.ps-table th,.ps-table td{font:inherit;text-align:right;padding:10px 8px;border:0;white-space:normal;height:auto;vertical-align:middle;color:#24354f;background:white;overflow-wrap:anywhere}
+.ps-table th{background:#f3f6fa;color:#556880;font-size:12px;font-weight:600;white-space:nowrap}
+.ps-table td{border-top:1px solid #ebeff5}
+.ps-table :is(th,td):first-child{text-align:left;padding-left:14px}
+.ps-table :is(th,td):is(:nth-child(3),:last-child){text-align:center}
+.ps-table strong{font-weight:550;margin-right:7px}
+.ps-spec{color:#64758b;font-size:12px}
+.ps-table em{display:inline-block;color:#905414;background:#fff1de;font-style:normal;font-size:11px;padding:1px 4px;border-radius:4px;margin-left:5px}
+.ps-table .ps-amount{font-weight:600;color:#142946}
+.ps-table .ps-empty{text-align:center;color:#758499;padding:20px}
+.ps-custom td{background:#f7faff;padding:8px 5px}
+.ps-custom td:first-child{padding-left:9px}
+.ps-custom .ps-value{position:relative;display:flex;align-items:center}
+.ps-custom .ps-value input{margin:0;display:block;min-width:0;width:100%;height:34px;padding:0 8px;font:inherit;text-align:right;border-radius:6px;border:1px solid #cad6e6;outline:0;background:white;color:#172d48}
+.ps-custom .ps-value input[data-part-input=name]{text-align:left}
+.ps-custom .ps-value input[data-part-input=unit]{text-align:center}
+.ps-custom .ps-value input[data-part-input=discount]{padding-right:23px}
+.ps-custom .ps-value span{position:absolute;right:7px;pointer-events:none;color:#576e88}
+.ps-custom .ps-value input:focus{border-color:#2179ea;box-shadow:0 0 0 2px #d7e9ff}
+.ps-custom .ps-value input[aria-invalid=true]{border-color:#cf3e37}
+.ps-custom .ps-delete{border:0;background:none;color:#c23c36;font:inherit;cursor:pointer;padding:4px 0;font-size:12px}
+.ps-custom .ps-delete:hover{text-decoration:underline}
+.ps-error{margin-top:8px;color:#b62d23;font-size:12px}
+.ps-math{padding:14px 4px;color:#64758b}
+.ps-math b{font-weight:600;color:#24354f;margin-left:5px}
+.ps-total{background:#eef5ff;border-radius:8px;padding:12px 14px;color:#34547e}
+.ps-total b{font-size:19px;font-weight:650;color:#105dcb;margin-left:8px;vertical-align:middle}
+.ps-host{scroll-margin-bottom:110px}
+.ps-host:empty::after{content:"正在下方查看报价明细";color:#65758a;font-size:13px}
+#bathEditor .parts-sheet{margin-top:10px}
+#bathEditor .ps-title{font-size:16px;border-top:1px solid #e0e7ef;padding-top:18px;margin-top:24px}
+#drawer .drawer-body{padding:10px 0 14px}
+#drawer{max-height:min(79vh,755px)}
+#drawer .ps-wrap{max-height:clamp(150px,calc(79vh - 275px),480px);overflow:auto}
+.parts-sheet .ps-table th{position:sticky;top:0;z-index:1}
+.ps-host .ps-wrap,#bathEditor .ps-wrap{max-height:455px;overflow:auto}
+.ps-table tbody tr:hover td{background:#f2f7ff}
+.ps-table .ps-custom .ps-amount{color:#1455a8}
+.ps-table .ps-custom tr:focus-within td{background:#eef5ff}
+.ps-table .ps-custom tr:focus-within td:first-child{box-shadow:inset 3px 0 #267cff}
+@media(max-height:530px){#drawer .ps-wrap{max-height:none}}
+</style>
 </head>
 <body data-page-node-id="M50KeQfcl1hOb6gN133c5Y">
 <nav class="rail" aria-label="全局导航">
@@ -1451,12 +1649,45 @@ body{padding-left:var(--rail)}
   </main>
 </section>
 <section class="page" id="page-config">
-  <header class="topnav"><b>报价配置</b><span id="cfgStatus" role="status"></span></header>
+  <header class="topnav"><b>报价配置</b><span id="cfgStatus" role="status"></span><button type="button" class="btn primary" id="cfgSave" disabled>保存</button></header>
   <main class="cfg">
-<div class="cfg-dock">    <div class="cfg-tabs"><button data-config="doorwin">门窗</button><button data-config="bath">卫浴</button></div><nav aria-label="品类配置导航"><button data-stage="cfgFields" aria-current="location">配件归类</button><button data-stage="cfgPrices">计价配置</button></nav></div>
-    <div id="cfgBody"></div>
+    <div class="cfg-dock">
+      <div class="cfg-tabs" aria-label="报价品类"><button data-config="doorwin">门窗</button><button data-config="bath">卫浴</button></div>
+    </div>
+    <section class="sc-list" aria-label="产品系列列表">
+      <div class="sc-tools">
+        <h2>产品系列 <span id="scCount" role="status"></span></h2>
+        <label class="sc-search"><svg viewBox="0 0 20 20" fill="none" width="16" height="16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 4.6 4.6"/></svg><input id="seriesQuery" type="search" autocomplete="off" placeholder="搜索系列名称、型号或供应商" aria-label="搜索产品系列"></label>
+        <select class="inp" id="scVendor" aria-label="供应商"></select>
+        <select class="inp" id="scType" aria-label="产品类型"><option value="">全部类型</option><option value="cst">定制品</option><option value="std">标品</option></select>
+        <button type="button" id="scReset">重置</button>
+      </div>
+      <div class="sc-scroll">
+       <table aria-label="系列配置" class="sc-table">
+        <thead><tr><th>系列名称 / 型号</th><th>二级 / 三级品类</th><th>供应商</th><th>类型</th><th>配件池</th><th>操作</th></tr></thead>
+        <tbody id="scRows"></tbody>
+       </table>
+      </div>
+    </section>
   </main>
 </section>
+<dialog id="cfgDialog" aria-labelledby="cfgTitle" aria-describedby="cfgProduct">
+  <header><div><h2 id="cfgTitle"></h2><p id="cfgProduct"></p></div>
+    <button type="button" class="plib-x" id="cfgClose" aria-label="关闭配置">×</button></header>
+  <div id="cfgBody"></div>
+  <footer><span id="cfgHint"></span><button type="button" class="btn outline" id="cfgCancel">取消</button><button type="button" class="btn primary" id="cfgConfirm">确定</button></footer>
+</dialog>
+<dialog id="cfgLeave" aria-labelledby="cfgLeaveTitle" aria-describedby="cfgLeaveText">
+  <h2 id="cfgLeaveTitle">离开前保存报价配置？</h2>
+  <p id="cfgLeaveText"></p>
+  <ul id="cfgLeaveList"></ul>
+  <p role="alert" id="cfgLeaveError" hidden></p>
+  <footer>
+    <button type="button" id="cfgDiscard" class="btn ghost">放弃并离开</button>
+    <button type="button" id="cfgStay" class="btn outline" autofocus>继续编辑</button>
+    <button type="button" id="cfgSaveLeave" class="btn primary">保存并离开</button>
+  </footer>
+</dialog>
 <dialog id="orderDialog" class="order-dialog">
   <form id="orderForm">
     <header><h3 id="orderTitle"></h3><button type="button" aria-label="关闭" class="plib-x" id="orderClose">×</button></header>
@@ -1729,6 +1960,35 @@ body{padding-left:var(--rail)}
       <div class="t"><b id="plibTitle">产品库</b><span id="plibSub"></span></div>
       <button class="plib-x" id="plibClose" aria-label="关闭产品库" autofocus>×</button>
     </div>
+    <section id="plibFinder" aria-label="产品搜索与筛选">
+      <div class="pf-tools">
+        <label class="pf-search">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 4.6 4.6" stroke-linecap="round"/></svg>
+          <input type="search" id="plibSearch" aria-label="搜索产品" placeholder="搜索产品名称、型号、供应商或配件" autocomplete="off" maxlength="100">
+        </label>
+        <button type="button" id="plibMore" aria-expanded="false" aria-controls="plibFilters">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 4h3m4 0h7M1 12h7m4 0h3"/><circle cx="6" cy="4" r="2"/><circle cx="10" cy="12" r="2"/></svg>更多筛选<span id="pfCount" hidden></span>
+        </button>
+      </div>
+      <div id="pfSelected" hidden></div>
+      <div id="plibFilters" hidden>
+        <div class="pf-fields">
+          <h4>供应商</h4>
+          <div id="pfVendors" class="pf-pills"></div>
+          <h4>配件池与配件</h4>
+          <div class="pf-tools">
+            <select class="inp" id="pfField" aria-label="配件池"></select>
+            <input class="inp" type="search" id="pfSearch" aria-label="搜索配件池或配件" placeholder="搜索配件池或配件" autocomplete="off" maxlength="80">
+          </div>
+          <div id="pfOptions"></div>
+        </div>
+        <div class="pf-actions">
+          <span>同一配件池满足任一配件，不同池须同时满足</span>
+          <button type="button" id="pfReset">重置筛选</button>
+          <button type="button" id="pfDone" class="btn primary">查看结果</button>
+        </div>
+      </div>
+    </section>
     <div class="plib-body" id="plibBody"></div>
     <div class="plib-foot" id="plibFoot"></div>
   </dialog>
@@ -2137,6 +2397,111 @@ body{padding-left:var(--rail)}
   </div>
 </aside>
 
+<!-- 门窗与卫浴共用逐项计价、校验与表格组件 -->
+<script id="partDetailJS">
+function customPartLines(rows=[]){
+  const decimal=(v,n)=>new RegExp('^(?:\\d+|\\d*\\.\\d{1,'+n+'})$').test(String(v).trim());
+  // 用整数计算到分，数量保留六位小数，折扣用百分数表示。
+  const scaled=(v,n)=>{
+    const [int,frac='']=String(v).trim().split('.');
+    return BigInt((int||'0')+frac.padEnd(n,'0'));
+  };
+  return rows.map((r,i)=>{
+    const name=r.name.trim(),unit=r.unit.trim(),qty=Number(r.qty),price=Number(r.price),discount=Number(r.discount);
+    const line={key:'custom:'+i,custom:true,name,unit,qty,usage:qty,price,discount,value:0};
+    const fail=(field,error)=>({...line,field,error});
+    if(!name)return fail('name','请填写配件名称');
+    if(!decimal(r.qty,6)||qty<=0||qty>1e8)return fail('qty','数量须大于 0，最多 6 位小数，不能超过 1 亿');
+    if(!unit)return fail('unit','请填写单位');
+    if(!decimal(r.price,2)||price>1e10)return fail('price','请填写非负销售单价，最多 2 位小数，不能超过 100 亿');
+    if(!decimal(r.discount,2)||discount>100)return fail('discount','折扣范围为 0% 至 100%，最多 2 位小数');
+    const cents=(scaled(r.qty,6)*scaled(r.price,2)*scaled(r.discount,2)+5000000000n)/10000000000n;
+    if(cents>1000000000000n)return fail('price','单项总金额不能超过 100 亿元');
+    line.value=Number(cents)/100;
+    return line;
+  });
+}
+function makePartDetail(host,custom,fields,refresh,door){
+  const root=document.createElement('div');
+  root.className='parts-sheet';
+  const labels=new Map(fields.map((f,i)=>[f.key,{label:f.label,index:i}]));
+  const currency=v=>Number(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const safe=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const get=s=>root.querySelector(s);
+  root.innerHTML=`<div class="ps-bar"><span>按${door?'单樘':'单个计价单位'}计算 · 金额（元） · 折扣 100% 为原价</span><button type="button" class="ps-add" aria-label="添加自定义配件">＋ 添加自定义配件</button></div>
+   <div class="ps-wrap"><table class="ps-table" aria-label="配件报价明细">
+   <colgroup><col><col style="width:12%"><col style="width:10%"><col style="width:16%"><col style="width:13%"><col style="width:16%"><col style="width:50px"></colgroup>
+   <thead><tr><th>配件名称</th><th>数量</th><th>单位</th><th>销售单价</th><th>折扣</th><th>总金额</th><th><span aria-label="操作"></span></th></tr></thead>
+   <tbody class="ps-stock"></tbody><tbody class="ps-custom"></tbody></table></div>
+   <div class="ps-error" role="alert" hidden></div>
+   <div class="ps-summary"></div>`;
+  host.append(root);
+  const body=get('.ps-custom'),message=get('.ps-error');
+  const columns=[['name','配件名称',60],['qty','数量',16],['unit','单位',10],['price','销售单价',14],['discount','折扣',6]];
+  function editRow(row){
+    const tr=body.insertRow();
+    tr.innerHTML=columns.map(([key,label,max])=>`<td><div class="ps-value"><input aria-label="自定义配件${label}" placeholder="${key==='price'?'0.00':label}" data-part-input="${key}" maxlength="${max}" ${['name','unit'].includes(key)?'':'inputmode="decimal"'} autocomplete="off">${key==='discount'?'<span>%</span>':''}</div></td>`).join('')+
+      '<td class="ps-amount">—</td><td><button type="button" class="ps-delete" aria-label="删除自定义配件">删除</button></td>';
+    for(const el of tr.querySelectorAll('input'))el.value=row[el.dataset.partInput];
+    return tr;
+  }
+  for(const r of custom)editRow(r);
+  function validate(){
+    const lines=customPartLines(custom),i=lines.findIndex(l=>l.error);
+    if(i<0)return true;
+    const bad=lines[i],el=body.rows[i].querySelector('[data-part-input="'+bad.field+'"]');
+    el.setAttribute('aria-invalid','true');
+    message.textContent='第 '+(i+1)+' 个自定义配件 · '+bad.error;message.hidden=false;
+    el.focus({preventScroll:true});el.scrollIntoView({block:'center',inline:'nearest'});
+    return false;
+  }
+  root.addEventListener('input',e=>{
+    const key=e.target.dataset.partInput;
+    if(!key)return;
+    e.stopPropagation();
+    custom[e.target.closest('tr').sectionRowIndex][key]=e.target.value;
+    root.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+    message.hidden=true;refresh();
+  });
+  root.addEventListener('click',e=>{
+    if(e.target.closest('.ps-add')){
+      const row={name:'',qty:'1',unit:'件',price:'',discount:'100'};
+      custom.push(row);
+      const tr=editRow(row);refresh();
+      tr.querySelector('input').focus({preventScroll:true});
+      get('.ps-wrap').scrollTop=get('.ps-wrap').scrollHeight;
+      if(!root.closest('#dBody'))tr.scrollIntoView({block:'nearest',inline:'nearest'});
+    }else if(e.target.closest('.ps-delete')){
+      const tr=e.target.closest('tr');
+      custom.splice(tr.sectionRowIndex,1);tr.remove();message.hidden=true;
+      root.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+      refresh();
+    }
+  });
+  function stockRow(l){
+    const label=labels.get(l.key)?.label||'';
+    const included=l.method==='included';
+    const qty=included?l.qty:l.usage;
+    const unit=l.method==='once'?'件':l.method==='area'?'㎡':door&&['glass','color','casing','tube','style','mode'].includes(l.key)?'㎡':l.key==='angle'?'个':l.sash?'扇':'件';
+    const badge=l.pending?'待询价':l.needsInquiry?'已询价':included?'已含基础价':'';
+    return `<tr><td><strong>${safe(l.name||label)}</strong>${label&&label!==l.name?`<span class="ps-spec">${safe(label)}</span>`:''}${badge?`<em>${badge}</em>`:''}</td>
+      <td>${+Number(qty).toFixed(6)}</td><td>${unit}</td><td>${l.pending?'—':currency(l.price)}</td><td>${included?'0':'100'}%</td><td class="ps-amount">${l.pending?'待询价':currency(l.value)}</td><td></td></tr>`;
+  }
+  let previous='';
+  function render({lines,base,suggested,price,qty,unit,amount,manual}){
+    const stock=lines.filter(l=>!l.custom).sort((a,b)=>(labels.get(a.key)?.index??999)-(labels.get(b.key)?.index??999));
+    const rows=stock.map(stockRow).join('')||(custom.length?'':'<tr><td colspan="7" class="ps-empty">暂无已选配件，可从上方配置选择或手动添加。</td></tr>');
+    if(rows!==previous){get('.ps-stock').innerHTML=rows;previous=rows}
+    lines.filter(l=>l.custom).forEach((l,i)=>{
+      body.rows[i].querySelector('.ps-amount').textContent=l.error?'—':currency(l.value);
+    });
+    const subtotal=lines.reduce((s,l)=>s+l.value,0),waiting=lines.some(l=>l.pending||l.error);
+    get('.ps-summary').innerHTML=`<div class="ps-math"><span>基础销售价 <b>¥${currency(base)}</b></span><span>配件${waiting?'暂计':'合计'} <b>¥${currency(subtotal)}</b></span><span>建议销售单价 <b>¥${currency(suggested)}</b></span></div>
+     <div class="ps-total"><span>${manual?'手动销售单价':'销售单价'} ¥${currency(price)} × ${safe(qty)} ${safe(unit)}</span><span>${waiting?'暂计金额':'产品总价'} <b>¥${currency(amount)}</b></span></div>`;
+  }
+  return {root,render,validate};
+}
+</script>
 <!-- 内嵌工作台源文档与桥接脚本（text/plain 不执行，打开侧窗时装入 iframe srcdoc） -->
 <script type="text/plain" id="wbDoc"><!DOCTYPE html>
 <html lang="zh-CN" data-page-node-id="89jSNXGLikjXjqixwqsrJt">
@@ -3017,7 +3382,7 @@ body{padding-left:var(--rail)}
     <div class="sum-right" data-page-node-id="iS3xyijTCTb83foQaSBPCr">
       <button class="btn btn-ghost" id="quoteBtn" data-page-node-id="PhUezYphVcSNxGlY1fHAGA">导出报价单</button>
       <button class="btn btn-primary" id="detailBtn" data-page-node-id="Cxy6Aa5EOAuX9C3RQnCofk">
-        <span id="detailBtnText" data-page-node-id="hAmLhYEjjAPvktGdHF8P4K">计价明细</span>
+        <span id="detailBtnText" data-page-node-id="hAmLhYEjjAPvktGdHF8P4K">报价明细</span>
         <svg id="detailArrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .3s" data-page-node-id="OOW6uVFzluedrmiWt7SRFu"><path d="M2.5 4.5L6 8l3.5-3.5" data-page-node-id="aPWUFXaBbdUhXuAtm4CXoN"/></svg>
       </button>
     </div>
@@ -3029,7 +3394,7 @@ body{padding-left:var(--rail)}
   <div class="drawer-wrap" data-page-node-id="TcQljRh9qcYKqV47pNYoVJ">
     <div class="drawer-head" data-page-node-id="5qEAJ6Aanf3TIoeYv5OP9M">
       <div data-page-node-id="iAJQisT8nU6Fgi2HuscLmi">
-        <div class="drawer-title" data-page-node-id="wpuD53tpscBqndEMHfWP4x">计价明细</div>
+        <div class="drawer-title" data-page-node-id="wpuD53tpscBqndEMHfWP4x">报价明细</div>
         <div class="drawer-sub" id="dSub" data-page-node-id="aGKjqbKemrpuNne5STIkSa">—</div>
       </div>
       <button class="icon-btn" id="dClose" title="收起" data-page-node-id="JuzW43MlyfeS0esTH3wEcv">✕</button>
@@ -3342,12 +3707,13 @@ function renderArea() {
 /* =========================================================
    6. 配件下拉
    ========================================================= */
-function fillAccess(sel, list, unitLabel, withPrice = true) {
+function fillAccess(sel, list, unitLabel, withPrice = true, method = "auto") {
   sel.innerHTML = '';
   list.forEach(it => {
     const o = document.createElement('option');
     o.value = it.id;
-    o.textContent = it.needsInquiry ? it.n+' · 需询价' : withPrice ? `${it.n} · ¥${it.p}/${unitLabel}` : it.n;
+    const unit=method==='once'?'件':method==='area'?'㎡':unitLabel;
+    o.textContent = it.needsInquiry ? it.n+' · 需询价' : method==='included'&&it.n!=='不选'&&it.p ? it.n+' · 已含基础价' : withPrice ? `${it.n} · ¥${it.p}/${unit}` : it.n;
     sel.appendChild(o);
   });
 }
@@ -3387,7 +3753,7 @@ angleQtyEl.addEventListener('input', () => { state.angleQty = num(angleQtyEl.val
    ========================================================= */
 const piRoot=$('#viewWorkbench');
 let extraFields=[];
-let manualUnit=null;
+let manualUnit=null,partDetail=null,customParts=[];
 const sharedKeys=['handle','sHandle','hinge','sHinge','hw','sHw','guard','screen'];
 const meshKeys=['sHandle','sHinge','sHw'];
 const hasMesh=()=>!!state.common?.screen&&state.common.screen!=='none';
@@ -3947,7 +4313,7 @@ function compute() {
     ? num(state.priceOverride)
     : (ser ? ser.base : 0);
 
-  const acc={},accList=[],lines=[],rules=state.componentRules||{};
+  const acc={},accList=[],lines=[],rules=ser?.rules||state.componentRules||{};
   const byArea=!ser?.unit||ser.unit==='㎡';
   const baseAmt=Math.round(basePrice*(byArea?area:1)*100)/100;
   for(const [key,label,usage,autoArea] of [
@@ -3963,7 +4329,7 @@ function compute() {
     accList.push({k:label,f:o.n+(l.pending?' · 待询价':' · 单价 ¥'+l.price)+' · 用量 '+Number(l.usage.toFixed(4)),v:l.value,g:'acc'});
   }
   const accTotal=Object.values(acc).reduce((a,b)=>a+b,0);
-  const sashRows=[],count=state.sashes.length;
+  const count=state.sashes.length;
   const sashAreaSum=state.sashes.reduce((n,s)=>n+s.area,0);
   let sashTotal=0;
   if(count&&state.common){
@@ -3974,17 +4340,18 @@ function compute() {
       const amount=key==='mode'?sashAreaSum:count;
       const line=priceLine(rules,key,item.n,item.p,amount,sashAreaSum,baseAmt,item.needsInquiry?inquiryKey(ser?.id,key,item.n):'',state.inquiryPrices);
       lines.push({...line,sash:true});sashTotal+=line.value;
-      sashRows.push({name:item.n,detail:line.pending?'待询价':`单价 ¥${money(line.price)} × ${Number(line.usage.toFixed(4))}`,v:line.value});
+
     }
   }
   const areaInvalid=area>0&&sashAreaSum>area+1e-7;
-  const unitTotal=Math.round((baseAmt+accTotal+sashTotal)*100)/100;
+  const extra=customPartLines(customParts);
+  const unitTotal=Math.round((baseAmt+accTotal+sashTotal+extra.reduce((s,l)=>s+l.value,0))*100)/100;
   const total=Math.round(unitTotal*qty*100)/100;
   return {
     frameBill:{rate:basePrice,byArea,lines},
     area, qty, ser, basePrice, baseAmt,
     acc, accTotal, accList,
-    sashRows, sashTotal, sashAreaSum, areaInvalid,
+    extra,sashTotal,sashAreaSum,areaInvalid,
     unitTotal, total
   };
 }
@@ -3997,10 +4364,8 @@ function recompute() {
 
   const stats=piRoot.querySelectorAll('[data-stat]');
   if(stats.length){
-    const sale=manualUnit??c.unitTotal;
     const v={rowHeights:state.rows.map(r=>r.h).join(' / ')+' mm',colWidths:state.rows.map(r=>r.cols.map(c=>c.w).join(' + ')).join(' / ')+' mm',
-      cellTypes:state.rows.map(r=>r.cols.map(c=>c.open?'活动':'固定').join(' · ')).join(' / '),sashCount:state.sashes.length+' 扇',sashArea:f3(c.sashAreaSum)+' ㎡',
-      t_unit:'樘',t_sug:'¥ '+money(c.unitTotal),t_price:'¥ '+money(sale),t_disc:c.unitTotal?(sale/c.unitTotal*100).toFixed(2)+'%':'—',t_amt:'¥ '+money(sale*c.qty)};
+      cellTypes:state.rows.map(r=>r.cols.map(c=>c.open?'活动':'固定').join(' · ')).join(' / '),sashCount:state.sashes.length+' 扇',sashArea:f3(c.sashAreaSum)+' ㎡'};
     for(const el of stats)el.textContent=v[el.dataset.stat];
   }
   if(state.inquiryPrices&&!state.loadingParts){
@@ -4032,8 +4397,9 @@ function recompute() {
   }
 
   // 底部
-  $('#totalOut').textContent = money(c.total);
-  $('#chipUnit').textContent = (c.frameBill.lines.some(l=>l.pending)?'暂计 · ':'')+`单樘 ¥ ${money(c.unitTotal)}`;
+  const sale=manualUnit??c.unitTotal;
+  $('#totalOut').textContent = money(Math.round(sale*c.qty*100)/100);
+  $('#chipUnit').textContent = (c.frameBill.lines.some(l=>l.pending)||c.extra.some(l=>l.error)?'暂计 · ':'')+'单樘 ¥ '+money(sale);
   $('#chipQty').textContent = `${c.qty} 樘`;
   $('#chipArea').textContent = `计价面积 ${f3(c.area)} ㎡`;
   $('#chipWarn').hidden = !c.areaInvalid;
@@ -4057,64 +4423,11 @@ function syncDrawerOffset() {
 }
 window.addEventListener('resize', syncDrawerOffset);
 
-function mrow(k, f, v, cls = '') {
-  return `<div class="mrow ${cls}"><div><div class="k">${k}</div>${f ? `<div class="f">${f}</div>` : ''}</div><div class="v ${v === 0 ? 'mzero' : ''}">¥ ${money(v)}</div></div>`;
-}
-function mgrp(t) { return `<div class="mgrp">${t}</div>`; }
-
 function renderDetail(c) {
-  const ser = c.ser;
-  dSub.textContent = `${ser ? ser.name : '未选择产品系列'} · 外框 ${num(state.w) || 0}×${num(state.h) || 0} mm · ${f3(c.area)} ㎡/樘 × ${c.qty} 樘`;
-
-  let h = '';
-
-  // 产品信息
-  h += `<div class="mrow" style="border-bottom:0;padding-bottom:2px">
-    <div>
-      <div class="k" style="font-weight:650">${ser ? ser.name : '未选择产品系列'}</div>
-      <div class="f">${[state.cat2, state.cat3, state.supplier].filter(Boolean).join(' / ') || '请完成产品选择'}</div>
-      <div class="f">墙厚 ${num(state.wall) || 0} mm · 窗台高 ${num(state.sill) || 0} mm</div>
-    </div>
-  </div>`;
-
-  // 主型材
-  h += mgrp('一 · 主型材');
-  h += mrow('主型材基础价', ser ? `${ser.unit&&ser.unit!=='㎡'?'1 '+ser.unit:f3(c.area)+' ㎡'} × ¥${money(c.basePrice)}` : '未选择产品系列', c.baseAmt);
-
-  // 配件
-  h += mgrp('二 · 选配配件');
-  if (c.accList.length === 0) {
-    h += `<div class="mrow"><div><div class="k" style="color:var(--muted)">未选择配件</div><div class="f">玻璃面积默认等于计价面积，可按实际调整</div></div><div class="v mzero">¥ 0.00</div></div>`;
-  } else {
-    c.accList.forEach(r => { h += mrow(r.k, r.f, r.v); });
-  }
-  h += mrow('配件合计', '按各配件计价规则汇总', c.accTotal, 'sum');
-
-  // 开启扇
-  h += mgrp(`三 · 开启扇（${state.sashes.length} 扇 · 合计 ${f3(c.sashAreaSum)} ㎡）`);
-  if (c.sashRows.length === 0) {
-    h += `<div class="mrow"><div><div class="k" style="color:var(--muted)">当前为固定扇，无开启扇选配</div></div><div class="v mzero">¥ 0.00</div></div>`;
-  } else {
-    c.sashRows.forEach(r => {
-      h += mrow(r.name,r.detail,r.v);
-    });
-  }
-  h += mrow('开启扇合计', '公共配件按用量汇总', c.sashTotal, 'sum');
-
-  // 汇总
-  h += mgrp('四 · 合计');
-  h += mrow('建议销售单价', `基础销售价 ¥${money(c.baseAmt)} + 配件 ¥${money(c.accTotal)} + 开启扇 ¥${money(c.sashTotal)}`, c.unitTotal);
-  h += `<div class="mrow sub"><div><div class="k">数量</div><div class="f">按单樘单价累计</div></div><div class="v">× ${c.qty} 樘</div></div>`;
-  h += `<div class="mrow total"><div><div class="k">产品总价</div><div class="f">单樘 ¥${money(c.unitTotal)} × ${c.qty} 樘</div></div><div class="v">¥ ${money(c.total)}</div></div>`;
-
-  if (c.areaInvalid) {
-    h += `<div class="mrow" style="border:1px solid #f6d8d5;background:var(--warn-soft);border-radius:9px;padding:10px 12px;margin-top:12px">
-      <div><div class="k" style="color:var(--warn);font-weight:600">开启扇面积校验未通过</div><div class="f" style="color:#c0552f">开启扇总面积 ${f3(c.sashAreaSum)} ㎡ 不得超过计价面积 ${f3(c.area)} ㎡</div></div>
-      <div class="v" style="color:var(--warn)">待调整</div>
-    </div>`;
-  }
-
-  dBody.innerHTML = h;
+  dSub.textContent = (c.ser?.name||'未选择产品系列')+' · '+f3(c.area)+' ㎡/樘 × '+c.qty+' 樘';
+  const price=manualUnit??c.unitTotal;
+  partDetail?.render({lines:[...c.frameBill.lines,...c.extra],base:c.baseAmt,suggested:c.unitTotal,
+    price,qty:c.qty,unit:'樘',amount:Math.round(price*c.qty*100)/100,manual:manualUnit!=null});
 }
 
 /* =========================================================
@@ -4123,12 +4436,16 @@ function renderDetail(c) {
 function toggleDetail(open) {
   detailOpen = open === undefined ? !detailOpen : open;
   drawer.classList.toggle('open', detailOpen);
-  $('#detailBtnText').textContent = detailOpen ? '收起明细' : '计价明细';
+  if(partDetail){
+    (detailOpen?dBody:$('#partDetailHost')).append(partDetail.root);
+    if(detailOpen){dBody.scrollTop=0;partDetail.root.querySelector('.ps-wrap').scrollTop=0;}
+  }
+  $('#detailBtnText').textContent = detailOpen ? '收起明细' : '报价明细';
   $('#detailArrow').style.transform = detailOpen ? 'rotate(180deg)' : 'rotate(0deg)';
 }
 $('#detailBtn').addEventListener('click', () => toggleDetail());
 $('#dClose').addEventListener('click', () => toggleDetail(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && detailOpen) toggleDetail(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && detailOpen){e.stopImmediatePropagation();toggleDetail(false)} });
 
 function toast(msg) {
   const t = document.createElement('div');
@@ -4614,18 +4931,25 @@ $('#pricePill').addEventListener('click', () => {
 </script>
 <script type="text/plain" id="wbBridge">
 const piSafe=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let piDefault={},piFields;
+let piDefault={},piFields,piFallback,piActive;
 const piOptions={glass:'㎡',color:'㎡',style:'㎡',casing:'㎡',tube:'㎡',angle:'个',shape:'樘',bead:'樘',subframe:'樘'};
 function piLoadParts(pre={}){
  const ser=currentSeries();
+ const schema=ser?.layout||piFallback;
+ if(schema!==piActive){
+   for(const f of extraFields)if(!ser?.parts?.[f.key])delete state[f.key+'Type'];
+   piBuild(schema);
+   piActive=schema;
+ }
  const parts=ser?.parts||piDefault;
+ const rules=ser?.rules||state.componentRules||{};
  for(const [key,items] of Object.entries(parts)) ACCESS[key]=items;
  for(const {key} of extraFields){
    const box=piFields[key],list=parts[key]||[];
    box.hidden=!list.length;box.style.display=list.length?'':'none';
    if(!list.length){delete state[key+'Type'];continue}
    const select=box.querySelector('select');
-   fillAccess(select,list,'件',true);
+   fillAccess(select,list,'件',true,rules[key]);
    const prev=state.seriesId===ser?.id?state[key+'Type']:null;
    select.value=state[key+'Type']=(list.find(o=>o.n===pre[key])||list.find(o=>o.id===prev)||list[0]).id;
  }
@@ -4635,7 +4959,7 @@ function piLoadParts(pre={}){
  }
  for(const [key,unit] of Object.entries(piOptions)){
    const id=key+'Type',el=$('#'+id),list=ACCESS[key];
-   fillAccess(el,list,unit,list.some(item=>item.p!==0));
+   fillAccess(el,list,unit,list.some(item=>item.p!==0),rules[key]);
    const chosen=list.find(o=>o.n===pre[key])||list.find(o=>o.id===state[id])||list[0];
    el.value=state[id]=chosen.id;
  }
@@ -4645,7 +4969,7 @@ function piLoadParts(pre={}){
    const choice=list.find(o=>o.id===state.common[k])||list.find(o=>name&&(o.n===name||o.n.startsWith(name+'（')))||list[0];
    state.common[k]=choice.id;
    const select=piFields[k].querySelector('select');
-   fillAccess(select,list,'扇',list.some(o=>o.p));
+   fillAccess(select,list,'扇',list.some(o=>o.p),rules[k]);
    select.value=choice.id;
  }
  state.seriesId=ser?.id||'';
@@ -4703,7 +5027,7 @@ function piBuild(schema){
      const el=document.createElement('label');el.className='field';
      el.innerHTML='<span class="lbl"></span>';el.append(ctl);piFields[k]=el;
    }
-   for(const k of ['rowHeights','colWidths','cellTypes','sashCount','sashArea','t_unit','t_sug','t_price','t_disc','t_amt']){
+   for(const k of ['rowHeights','colWidths','cellTypes','sashCount','sashArea']){
      const el=document.createElement('div');el.className='field';
      el.innerHTML='<span class="lbl"></span><output style="display:block;padding:10px 12px;background:#f5f8fd;border-radius:8px;overflow-wrap:anywhere" data-stat="'+k+'"></output>';
      piFields[k]=el;
@@ -4721,8 +5045,14 @@ function piBuild(schema){
    const head=$('.card-head',card),grid=$('.grid',card);
    if(has('series'))head.append(piFields.price);
    if(has('style'))head.append(piFields.acc);
+   if(has('t_sug')){
+     grid.className='ps-host';grid.id='partDetailHost';
+     partDetail=makePartDetail(grid,customParts,schema.flatMap(g=>g.fields),recompute,true);
+     if(detailOpen){dBody.replaceChildren(partDetail.root)}
+     $('.foot-note',root).before(card);continue;
+   }
    for(const f of g.fields){
-     const box=piField(f);if(f.extra)piFields[f.key]=box;box.dataset.piKey=f.key;grid.append(box);
+     const box=piField(f);piFields[f.key]=box;box.dataset.piKey=f.key;grid.append(box);
      if(box.querySelector('[data-stat]')||['glassArea','tubeArea','casingArea','angleQty'].includes(f.key))box.querySelector('.lbl').textContent=f.label;
    }
    if(!grid.children.length)grid.remove();
@@ -4764,7 +5094,7 @@ function piInit(p){
    (((CATALOG[state.cat2]??={})[state.cat3]??={})[state.supplier]??=[]).push({name:state.series,base:p.oldPrice||0,unit:'㎡'});
  }else Object.assign(state,{cat2:'',cat3:'',supplier:'',series:''});
  state.params=p.state?.params||{};
- manualUnit=p.manualUnit??null;piBuild(p.layout);
+ manualUnit=p.manualUnit??null;piFallback=p.layout;piActive=null;
  piLoadParts(p.state?{}:p.pre);
 }
 
@@ -4869,6 +5199,8 @@ function piInit(p){
 
   function applyInit(payload){
     var p = payload||{};
+    if(detailOpen)toggleDetail(false);
+    partDetail=null;customParts=p.customParts||[];
     var src = p.state ? p.state : buildState(p.prefill);
     var d = JSON.parse(JSON.stringify(src));
     if(!p.state){
@@ -4992,6 +5324,7 @@ function piInit(p){
       openMode: openModeName(),
       glass: glass ? glass.n : '',
       frameBill:c.frameBill,
+      customParts:customParts.map(r=>({...r,name:r.name.trim(),unit:r.unit.trim()})),
       basePrice: r2(c.basePrice),
       unitTotal: r2(c.unitTotal),
       total: r2(c.total),
@@ -5007,6 +5340,11 @@ function piInit(p){
 
   function onConfirm(){
     var c = compute();
+    if(!partDetail.validate()){
+      const card=$('#partDetailHost').closest('.card');
+      if(!detailOpen&&card.classList.contains('is-collapsed')){card.querySelector('.card-toggle').click();partDetail.validate()}
+      return;
+    }
     const invalid=piRoot.querySelector('.ask-field input[aria-invalid=true]');
     if(invalid){invalid.focus();toast('请填写有效的询价单价，或留空稍后补填');return}
     if(c.frameBill.lines.some(x=>x.error)){toast('配件价格异常，请检查用量或联系报价配置管理员');return}
@@ -5219,7 +5557,7 @@ const ACC_FIELDS=[
 const ACC_LABEL={}; ACC_FIELDS.forEach(f=>{ACC_LABEL[f.key]=f.label;});
 const accRaw=(p,k)=>(p&&p.acc&&p.acc[k]!=null)?p.acc[k]:'';
 /* 已填配件数：卡片标题上显示「N 项」 */
-const accCount=p=>(partsByCategory[state.ptype]||[]).filter(f=>!isEmptyVal(accRaw(p,f.key))).length;
+const accCount=p=>(p.tv?.customParts?.length||0)+(partsByCategory[state.ptype]||[]).filter(f=>!isEmptyVal(accRaw(p,f.key))).length;
 const accDefaults=()=>{ const o={}; ACC_FIELDS.forEach(f=>{o[f.key]='';}); return o; };
 
 /* 型号 → 整樘单价。建议销售价由价目表自动带出（演示用固定价目表） */
@@ -5493,7 +5831,7 @@ function newQuoteState(){
   qbarOpen:false,       /* 底部汇总栏是否展开（空间汇总 / 历史报价） */
   plibOpen:false,
   /* 产品库目录：cat 当前品类（未指定品类时可自由切换）；group 标品 / cst 定制品；l2 二级品类；l3 三级品类；pid 为当前查看的系列 */
-  plib:{cat:'doorwin', group:'std', l2:'al', l3:'casement', pid:'', spec:{}, targetSpaceId:'', spaceId:'', newName:''},
+  plib:{cat:'doorwin', group:'', l2:'', l3:'', pid:'', spec:{}, targetSpaceId:'', spaceId:'', newName:''},
   projectSpacesFor:null,
   spaces:[],            /* 空间实体（独立于产品）：[{id,name}]，数组顺序即展示顺序 */
   accOpen:new Set(),    /* 卡片「更多配件」展开状态（按产品 id，默认收起） */
@@ -5581,6 +5919,7 @@ function seedProducts(){
 
 /* ==================== 页面切换 ==================== */
 function goPage(id){
+  if(confirmConfigLeave(id,()=>goPage(id)))return;
   if(id!=='page-quote'&&$('#page-quote').classList.contains('active')&&canWork(currentQuote)&&!captureQuote())return;
   if(id==='page-quotes') renderQuoteList();
   if(id==='page-opp') renderOppList();
@@ -6816,7 +7155,8 @@ function wbBuildDoc(){
   const raw=docEl?docEl.textContent.replace(/\\u003c(\/?)script/gi,'<$1script'):'';
   const bridge=brEl?brEl.textContent:'';
   if(!raw) return '<!doctype html><html><body style="font:14px sans-serif;padding:24px">工作台资源缺失</body></html>';
-  return raw.replace('__DOOR_PARTS__',()=>JSON.stringify(doorParts)).replace('</body>',()=>'<scr'+'ipt>'+bridge+'</scr'+'ipt></body>');
+  const shared=$('#partDetailCSS').outerHTML+$('#partDetailJS').outerHTML;
+  return raw.replace('</head>',()=>shared+'</head>').replace('__DOOR_PARTS__',()=>JSON.stringify(doorParts)).replace('</body>',()=>'<scr'+'ipt>'+bridge+'</scr'+'ipt></body>');
 }
 
 /* 产品已保存过工作台状态时原样还原；否则把报价单里的门窗字段整理成预填提示 */
@@ -6841,6 +7181,7 @@ function wbPostInit(){
   f.contentWindow.postMessage({
     source:'ga-quote', type:'init',
     data:{productId:p.id,name:p.name||'',state:wbStateOf(p),prefill:wbPrefillOf(p),
+      customParts:p.tv?.customParts||[],
       inquiryPrices:p.tv?.inquiryPrices||{},focusParts:wbFocusParts,partDefaults:Object.fromEntries(Object.entries(linkedParts).map(([k,key])=>[key,accRaw(p,k)||''])),
       manualUnit:p.tv?._manual?num(p.tv.t_price):null,      rules:settings.doorwin.rules,layout:piLayout(),catalog:PLIB.filter(it=>it.cat==='doorwin').map(doorSeries),
       defaultParts:doorParts,spuId:p.spuId,oldPrice:p.tv?._wb?.basePrice,
@@ -6905,6 +7246,7 @@ function applyWorkbenchData(p,d){
   tv.t_unit='樘';
   if(!tv._manual)tv.t_price=String(unitTotal);
   tv._frameBill=d.frameBill;
+  tv.customParts=d.customParts||[];
   tv.inquiryPrices={...d.state.inquiryPrices};
   tv._linkedNames=d.accNames;
   delete tv._bill;
@@ -7492,13 +7834,19 @@ function priceLine(rules,key,name,price,qty,area,base,inquiryId='',prices={}){
  }catch(e){return {...line,value:0,error:e.message}}
 }
 const linkedParts={a_glassHandle:'handle',a_glassHinge:'hinge',a_glassHW:'hw',a_screenHW:'sHw',a_screenHandle:'sHandle',a_screenHinge:'sHinge',a_guardrail:'guard',a_screen:'screen'};
+// 原品类规则仅用于兼容旧配置和未选择系列的自定义产品。
+function seriesRules(cat,id){
+ const cfg=settings[cat];
+ return {...cfg.rules,...(id?cfg.seriesRules?.[id]:null)};
+}
 function catalogBill(it,sel,prices={}){
+ const rules=seriesRules(it.cat,it.id);
  const lines=[];
  for(const spec of it.specs){
   const o=spec.options.find(x=>x.label===sel[spec.key]);
   if(o&&o.label!=='不选'){
     const key=spec.key==='open'?'mode':spec.key;
-    lines.push(priceLine(settings[it.cat].rules,key,o.label,o.delta,1,1,it.price,o.needsInquiry?inquiryKey(it.id,key,o.label):'',prices));
+    lines.push(priceLine(rules,key,o.label,o.delta,1,1,it.price,o.needsInquiry?inquiryKey(it.id,key,o.label):'',prices));
   }
  }
  return {base:it.price,lines};
@@ -7508,6 +7856,7 @@ function updateBill(p){
  const cat=state.ptype,t=p.tv,cfg=settings[cat];
  if(!cfg||!t)return;
  const door=cat==='doorwin',pk=door?'t_price':'b_price',item=PLIB_ITEM(p.spuId);
+ const rules=seriesRules(cat,t._wbState?.seriesId||p.spuId);
  const area=door?doorArea(p):1;
  let b;
  if(door&&t._wb){
@@ -7516,7 +7865,7 @@ function updateBill(p){
    const base=r2(source.rate*(source.byArea?area:1));
    b={base,lines:source.lines.map(l=>{
      const id=l.inquiryId||(doorParts[l.key]?.find(x=>x.n===l.name)?.needsInquiry?inquiryKey(t._wbState?.seriesId,l.key,l.name,l.sashId):'');
-     return {...priceLine(cfg.rules,l.key,l.name,l.price,l.autoArea?area:l.qty,l.sash?l.area:area,base,id,t.inquiryPrices),sashIndex:l.sashIndex};
+     return {...priceLine(rules,l.key,l.name,l.price,l.autoArea?area:l.qty,l.sash?l.area:area,base,id,t.inquiryPrices),sashIndex:l.sashIndex};
    })};
  }else if(item&&item.cat===cat){
    const opts={...plibDefaults(item),...p.libraryOptions};
@@ -7528,8 +7877,8 @@ function updateBill(p){
    }
    b=catalogBill(item,opts,t.inquiryPrices);
  }else{
-   const ref=door?(num(t.t_sugLib)||seriesRate(t.t_model,t.t_unit)*(t.t_unit==='㎡'?1:area)):(num(t.b_sugLib)||num(t.b_sugBase)||num(t.b_price));
-   if(!door&&!t.b_sugBase&&ref)t.b_sugBase=ref;
+   const ref=door?(num(t.t_sugLib)||seriesRate(t.t_model,t.t_unit)*(t.t_unit==='㎡'?1:area)):(num(t.b_sugLib)||(t.b_sugBase!=null&&t.b_sugBase!==''?num(t.b_sugBase):num(t.b_price)));
+   if(!door&&(t.b_sugBase==null||t.b_sugBase==='')&&(ref||t.customParts?.length))t.b_sugBase=ref;
    b={base:r2(ref),lines:[]};
  }
  for(const f of partsByCategory[cat]){
@@ -7539,8 +7888,9 @@ function updateBill(p){
    if(!name)continue;
    const options=door?doorParts[key]:[];
    const opt=door?options?.find(o=>o.n===name||o.n.startsWith(name+'（')):f.options?.find(o=>o.name===name);
-   b.lines.push(priceLine(cfg.rules,key,name,opt?.p||0,1,area,b.base,opt?.needsInquiry?inquiryKey(p.spuId,key,name):'',t.inquiryPrices));
+   b.lines.push(priceLine(rules,key,name,opt?.p||0,1,area,b.base,opt?.needsInquiry?inquiryKey(p.spuId,key,name):'',t.inquiryPrices));
  }
+ b.lines.push(...customPartLines(t.customParts));
  const prev=t._bill?.suggested??t.t_sugWb??t.t_sugLib??t.b_sugLib;
  if(!t._manual&&prev!=null&&num(t[pk])===num(prev))t._priceAuto=true;
  b.suggested=sumBill(b);
@@ -7548,40 +7898,21 @@ function updateBill(p){
  if(t._priceAuto&&!t._manual)t[pk]=String(b.suggested);
 }
 const usageMethods={auto:'按默认用量',once:'按单件',area:'按面积',included:'已含在基础价'};
-function formulaDefinitions(cat){
- const defs=poolLayout(cat).flatMap(g=>g.fields.filter(f=>f.source==='产品库 · 配件'));
- return defs.map(f=>{
-   const part=partsByCategory[cat].find(p=>p.key===f.key);
-   const options=new Set(part?.choices?.split('、')||[]);
-   const ask=new Set((part?.options||[]).filter(o=>o.needsInquiry).map(o=>o.name));
-   if(cat==='doorwin')for(const o of doorParts[f.key]||[]){
-     if(!['no','none','a0','t0','c0'].includes(o.id))options.add(o.n);
-     if(o.needsInquiry)ask.add(o.n);
-   }
-   for(const it of PLIB.filter(x=>x.cat===cat)){
-    for(const o of it.specs.find(sp=>(sp.key==='open'?'mode':sp.key)===f.key)?.options||[]){
-     options.add(o.label);if(o.needsInquiry)ask.add(o.label);
-    }
-   }
-   return {...f,options:[...options],ask};
- });
-}
-function priceConfig(cat){
- const rules=settings[cat].rules,groups=new Map();
- for(const f of formulaDefinitions(cat)){
+function priceConfig(it){
+ const {cat}=it,rules=pendingConfigs.get(it.id)?.price||seriesRules(cat,it.id),groups=new Map();
+ for(const f of seriesDefinitions(it)){
    const key=f.key;
-   const basis=key==='mode'?'活动扇总面积':Object.values(linkedParts).includes(key)?'活动扇数量':
+   const basis=it.group==='std'?'1 件':key==='mode'?'活动扇总面积':Object.values(linkedParts).includes(key)?'活动扇数量':
      ({glass:'玻璃面积',color:cat==='doorwin'?'计价面积':'1 件',style:'计价面积',casing:'包套面积',tube:'方管面积',angle:'角铝数量'})[key]||'1 件';
-   const opts=Object.entries(usageMethods).filter(([k])=>(k!=='area'||cat==='doorwin')&&(k!=='once'||basis!=='1 件'||rules[key]==='once')).map(([k,n])=>
+   const opts=Object.entries(usageMethods).filter(([k])=>(k!=='area'||(cat==='doorwin'&&(it.group==='cst'||rules[key]==='area')))&&(k!=='once'||basis!=='1 件'||rules[key]==='once')).map(([k,n])=>
      `<option value="${k}" ${(rules[key]||'auto')===k?'selected':''}>${k==='auto'?'默认 · '+basis:k==='area'?'按'+(key==='mode'||Object.values(linkedParts).includes(key)?'活动扇总面积':'计价面积'):n}</option>`).join('');
    if(!groups.has(f.group))groups.set(f.group,[]);
-   groups.get(f.group).push(`<div><span><b>${esc(f.label)}</b><small>${f.options.length} 款${f.ask.size?' · 含询价款':''}</small></span><select class="inp" data-usage="${esc(key)}" aria-label="${esc(f.label)}计价方式">${opts}</select></div>`);
+   groups.get(f.group).push(`<div><span><b>${esc(f.label)}</b><button type="button" data-pool-options="${esc(key)}" aria-label="查看${esc(f.label)}的配件">${f.options.length} 个配件${f.ask.size?' · 含需询价配件':''} ›</button></span><select class="inp" data-usage="${esc(key)}" aria-label="${esc(f.label)}计价方式">${opts}</select></div>`);
  }
  return `<section class="cfg-box" id="costRules">
  <div class="cost-rule">建议销售单价 ＝ 基础销售价 ＋ 所有已选配件价格之和</div>
- <p>配件价格按单价与用量相乘。${cat==='doorwin'?'选择“按单件”只计一次，':''}已含在基础价的配件不再加价。需询价款须填写线下单价，可填 0。</p>
- <p>同一配件的各款式共用计价方式。修改应用于新选品和重新打开的可编辑草稿，保留手动销售单价和正式版本。</p>
- ${[...groups].map(([name,rows])=>`<h4>${esc(name)}</h4><div class="cost-list">${rows.join('')}</div>`).join('')}</section>`;
+ <p>每个配件池内的配件共用一种计价方式。已含在基础价的配件不再加价，需询价的配件仍须填写单价，可填 0。</p>
+ ${[...groups].map(([name,rows])=>`<h4>${esc(name)} <small>${rows.length}</small></h4><div class="cost-list">${rows.join('')}</div>`).join('')}</section>`;
 }
 
 function plibUnitPrice(it,sel){return sumBill(catalogBill(it,sel))}
@@ -7608,23 +7939,188 @@ function plibCatNow(){
   const st=state.plib;
   return PLIB_CATS.some(c=>c.key===st.cat)?st.cat:'doorwin';
 }
+
+// 产品库按系列索引可选款式，只有定制品纳入工作台可选的公共配件。
+function plibOptionIndex(it){
+  const parts=new Map();
+  const add=(key,label,value,ask=false)=>{
+    if(!value||value==='不选')return;
+    if(!parts.has(key))parts.set(key,{label,values:new Set(),ask:new Set()});
+    parts.get(key).values.add(value);
+    if(ask)parts.get(key).ask.add(value);
+  };
+  for(const spec of it.specs){
+    const key=spec.key==='open'?'mode':spec.key;
+    const label=['开启配置','开启方式'].includes(spec.label)?plibL3Name(it.l3,it.cat)+spec.label:spec.label;
+    for(const opt of spec.options)add(key,label,opt.label,opt.needsInquiry);
+  }
+  if(it.group==='cst'&&it.cat==='doorwin'){
+    const labels=new Map(piBase.map(f=>[f.key,f.label]));
+    for(const [key,items] of Object.entries(doorParts)){
+      if(key==='mode'||parts.has(key))continue;
+      for(const opt of items)if(!['no','none','a0','t0','c0'].includes(opt.id))add(key,labels.get(key)||key,opt.n,opt.needsInquiry);
+    }
+  }
+  if(it.group==='cst'&&it.cat==='bath'){
+    for(const f of partsByCategory.bath)for(const name of f.choices.split('、'))add(f.key,f.label,name,f.options?.find(o=>o.name===name)?.needsInquiry);
+  }
+  return parts;
+}
+function plibText(value){
+  return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s‐‑–—_-]/g,'');
+}
+function plibIndex(cat){
+  const vendors=new Set(),fields=new Map(),products=new Map();
+  for(const it of PLIB.filter(it=>it.cat===cat)){
+    vendors.add(it.supplier);
+    const parts=plibOptionIndex(it);
+    const words=[it.name,it.model,it.id,it.supplier,it.material,plibGroupName(it.group),plibL2Name(it.l2,cat),plibL3Name(it.l3,cat)];
+    for(const [key,{label,values}] of parts){
+      if(!fields.has(key))fields.set(key,{key,label,values:new Set()});
+      for(const v of values)fields.get(key).values.add(v);
+      words.push(label,...values);
+    }
+    products.set(it.id,{parts,text:words.map(plibText).join(' ')});
+  }
+  return {cat,products,fields:[...fields.values()],vendors:[...vendors]};
+}
+let plibLookup=null;
+function clearPlibFilters(st){
+  Object.assign(st,{query:'',vendors:[],parts:[],group:'',l2:'',l3:'',listScroll:0});
+  $('#plibSearch').value='';
+  $('#pfSearch').value='';
+  $('#pfField').value='';
+}
+function initPlibFinder(st,cat){
+  st.cat=cat;
+  plibLookup=plibIndex(cat);
+  plibLookup.owner=st;
+  clearPlibFilters(st);
+  $('#pfVendors').innerHTML=plibLookup.vendors.map((name,i)=>
+    `<label><input type="checkbox" data-vendor-index="${i}">${esc(name)}</label>`).join('');
+  $('#pfField').innerHTML='<option value="">全部配件池</option>'+plibLookup.fields.map(f=>
+    `<option value="${esc(f.key)}">${esc(f.label)}</option>`).join('');
+  showPlibOptions();
+  expandPlibFilters(false);
+}
+function showPlibOptions(){
+  const field=$('#pfField').value,needle=plibText($('#pfSearch').value);
+  const selected=state.plib.parts;
+  $('#pfOptions').innerHTML=plibLookup.fields.map(({key,label,values})=>{
+    if(field&&field!==key)return '';
+    const choices=[...values].filter(v=>plibText(label+v).includes(needle));
+    if(!choices.length)return '';
+    return `<div class="pf-field"><span>${esc(label)}</span><div class="pf-pills">${choices.map(v=>{
+      const checked=selected.some(o=>o.key===key&&o.value===v);
+      return `<label><input type="checkbox" data-part-key="${esc(key)}" value="${esc(v)}" ${checked?'checked':''}>${esc(v)}</label>`;
+    }).join('')}</div></div>`;
+  }).join('')||'<p>没有匹配的配件，请更换关键词或配件池。</p>';
+}
+function expandPlibFilters(open){
+  $('#plibFilters').hidden=!open;
+  $('#plibMore').setAttribute('aria-expanded',String(open));
+  if(open){
+    $('#pfField').value='';$('#pfSearch').value='';showPlibOptions();
+    $('.pf-fields').scrollTop=0;
+  }
+}
+function renderPlibSummary(st,count){
+  const chips=[...st.vendors.map(v=>({type:'vendors',text:v})),...st.parts.map(o=>({type:'parts',text:o.label+' · '+o.value}))];
+  $('#pfCount').textContent=chips.length;
+  $('#pfCount').hidden=!chips.length;
+  $('#plibMore').classList.toggle('filtered',!!chips.length);
+  $('#pfSelected').hidden=!chips.length;
+  $('#pfSelected').innerHTML=chips.map(({type,text},i)=>`<button type="button" data-pf-remove="${type}" data-index="${type==='vendors'?i:i-st.vendors.length}" aria-label="移除${esc(text)}">${esc(text)}　×</button>`).join('')+
+    '<button type="button" data-pf-remove="all">清空筛选</button>';
+  $('#pfDone').textContent=`查看 ${count} 款产品`;
+}
+function plibMatches(st){
+  const words=st.query.trim().split(/\s+/).map(plibText).filter(Boolean);
+  // 同字段多个选项取并集，不同字段、供应商及关键词取交集。
+  const selected=new Map();
+  for(const {key,value} of st.parts){
+    if(!selected.has(key))selected.set(key,[]);
+    selected.get(key).push(value);
+  }
+  return it=>{
+    if(st.vendors.length&&!st.vendors.includes(it.supplier))return false;
+    const {parts,text}=plibLookup.products.get(it.id);
+    if(!words.every(s=>text.includes(s)))return false;
+    for(const [key,opts] of selected)if(!opts.some(v=>parts.get(key)?.values.has(v)))return false;
+    return true;
+  };
+}
+function plibMatchNote(it){
+  const parts=plibLookup.products.get(it.id).parts;
+  const names=state.plib.parts.filter(o=>parts.get(o.key)?.values.has(o.value)).map(o=>o.value);
+  return names.length?`<div class="pf-match">可选配件 · ${esc(names.join('、'))}</div>`:'';
+}
+function refreshPlibResults(){
+  renderPlibList();
+  $('#plibBody').scrollTop=0;
+}
+function resetPlibChoices(){
+  const st=state.plib;
+  st.vendors=[];st.parts=[];
+  $$('#pfVendors input').forEach(el=>el.checked=false);
+  $('#pfSearch').value='';$('#pfField').value='';
+  showPlibOptions();
+  $('.pf-fields').scrollTop=0;
+  refreshPlibResults();
+}
+$('#plibSearch').addEventListener('input',e=>{
+  state.plib.query=e.target.value;
+  refreshPlibResults();
+});
+$('#plibMore').onclick=()=>expandPlibFilters($('#plibFilters').hidden);
+$('#pfField').onchange=showPlibOptions;
+$('#pfSearch').oninput=showPlibOptions;
+$('#plibFilters').addEventListener('change',e=>{
+  const el=e.target,st=state.plib;
+  if(el.hasAttribute('data-vendor-index')){
+    st.vendors=$$('#pfVendors input:checked').map(box=>plibLookup.vendors[box.dataset.vendorIndex]);
+  }else if(el.hasAttribute('data-part-key')){
+    const key=el.dataset.partKey,value=el.value;
+    st.parts=st.parts.filter(o=>o.key!==key||o.value!==value);
+    if(el.checked)st.parts.push({key,value,label:plibLookup.fields.find(f=>f.key===key).label});
+  }else return;
+  refreshPlibResults();
+});
+$('#pfReset').onclick=resetPlibChoices;
+$('#pfSelected').onclick=e=>{
+  const btn=e.target.closest('[data-pf-remove]');if(!btn)return;
+  const key=btn.dataset.pfRemove;
+  if(key==='all')return resetPlibChoices();
+  state.plib[key].splice(+btn.dataset.index,1);
+  $$('#pfVendors input').forEach(el=>el.checked=state.plib.vendors.includes(plibLookup.vendors[el.dataset.vendorIndex]));
+  showPlibOptions();refreshPlibResults();
+};
+$('#pfDone').onclick=()=>{
+  expandPlibFilters(false);
+  $('#plibMore').focus({preventScroll:true});
+  $('#plibBody').scrollTop=0;
+};
+
 function renderPlibList(){
   const st=state.plib;
   const lock=plibLockedCat();
   const cat=plibCatNow();
-  st.cat=cat;
-  const L2=plibL2List(cat), L3=plibL3List(cat);
-  /* 校验层级选择，避免停在不存在的层级 */
-  if(!PLIB_GROUPS.some(g=>g.key===st.group)) st.group=PLIB_GROUPS[0].key;
-  if(!L2.some(c=>c.key===st.l2)) st.l2=L2[0]?L2[0].key:'';
-  if(!L3.some(c=>c.key===st.l3)) st.l3=L3[0]?L3[0].key:'';
+  st.pid='';
+  $('#plibFinder').hidden=false;
+  if(plibLookup?.cat!==cat||plibLookup.owner!==st)initPlibFinder(st,cat);
+  const all={key:'',name:'全部'};
+  const groups=[all,...PLIB_GROUPS],L2=[all,...plibL2List(cat)],L3=[all,...plibL3List(cat)];
+  if(!groups.some(g=>g.key===st.group))st.group='';
+  if(!L2.some(c=>c.key===st.l2))st.l2='';
+  if(!L3.some(c=>c.key===st.l3))st.l3='';
   syncPlibChrome();
-  const inCat=PLIB.filter(x=>x.cat===cat);
-  const inGroup=inCat.filter(x=>x.group===st.group);
-  const inL2=inGroup.filter(x=>x.l2===st.l2);
-  const items=inL2.filter(x=>x.l3===st.l3);
-  const sub=$('#plibSub');
-  if(sub) sub.textContent=`${plibCatName(cat)} · ${plibGroupName(st.group)} · ${plibL2Name(st.l2)} / ${plibL3Name(st.l3)} ${items.length} 款`;
+  const inCat=PLIB.filter(x=>x.cat===cat).filter(plibMatches(st));
+  const inGroup=inCat.filter(x=>!st.group||x.group===st.group);
+  const inL2=inGroup.filter(x=>!st.l2||x.l2===st.l2);
+  const items=inL2.filter(x=>!st.l3||x.l3===st.l3);
+  const filtered=!!(st.group||st.l2||st.l3||st.query.trim()||st.parts.length||st.vendors.length);
+  renderPlibSummary(st,items.length);
+  $('#plibSub').textContent=plibCatName(cat)+' · '+items.length+' 款';
   const foot=$('#plibFoot');
   if(foot){ foot.classList.remove('show'); foot.innerHTML=''; }
   $('#plibBody').innerHTML=`
@@ -7636,25 +8132,26 @@ function renderPlibList(){
           : PLIB_CATS.map(c=>`<button class="plib-cat ${cat===c.key?'on':''}" data-plib-cat="${c.key}">${esc(c.name)}<em>${PLIB.filter(x=>x.cat===c.key).length}</em></button>`).join('')}</div>
         ${lock?`<span class="plib-lock" title="产品库只展示当前报价品类的产品">仅当前品类</span>`:''}
       </div>
-      <div class="plib-groups">${PLIB_GROUPS.map(g=>{
-        const n=PLIB.filter(x=>x.cat===cat&&x.group===g.key).length;
+      <div class="plib-groups">${groups.map(g=>{
+        const n=inCat.filter(x=>!g.key||x.group===g.key).length;
         return `<button class="plib-group ${st.group===g.key?'on':''}" data-plib-group="${g.key}">${esc(g.name)}<em>${n}</em></button>`;
       }).join('')}</div>
       <div class="plib-step">
         <span class="plib-step-lb">二级品类</span>
         <div class="plib-tabs">${L2.map(c=>{
-          const n=inGroup.filter(x=>x.l2===c.key).length;
+          const n=inGroup.filter(x=>!c.key||x.l2===c.key).length;
           return `<button class="plib-tab ${st.l2===c.key?'on':''} ${n?'':'zero'}" data-plib-l2="${c.key}">${esc(c.name)}<em>${n}</em></button>`;
         }).join('')}</div>
       </div>
       <div class="plib-step">
         <span class="plib-step-lb">三级品类</span>
         <div class="plib-tabs">${L3.map(c=>{
-          const n=inL2.filter(x=>x.l3===c.key).length;
+          const n=inL2.filter(x=>!c.key||x.l3===c.key).length;
           return `<button class="plib-tab ${st.l3===c.key?'on':''} ${n?'':'zero'}" data-plib-l3="${c.key}">${esc(c.name)}<em>${n}</em></button>`;
         }).join('')}</div>
       </div>
     </div>
+    ${filtered?`<div class="pf-result"><span role="status">找到 <b>${items.length}</b> 款产品</span><button type="button" data-pf-clear class="pf-clear">清除全部条件</button></div>`:''}
     ${items.length?`<div class="plib-grid">
       ${items.map(it=>`
         <div class="plib-card" data-plib-open="${it.id}" title="查看 ${esc(it.name)}">
@@ -7662,7 +8159,8 @@ function renderPlibList(){
           <div class="im"><img src="${esc(plibImg(it))}" alt="${esc(it.name)}"></div>
           <div class="in">
             <div class="nm">${esc(it.name)}</div>
-            <div class="md">${esc(it.model)} · ${esc(plibL3Name(it.l3))}</div>
+            <div class="md">${esc(it.model)} · ${esc(plibGroupName(it.group))} · ${esc(plibL3Name(it.l3,cat))}</div>
+            ${plibMatchNote(it)}
             <div class="ft">
               <span class="pr num">${plibPriceText(it.price)}<em>/${esc(it.unit)}</em></span>
               <button class="plib-vw" data-plib-open="${it.id}">查看</button>
@@ -7671,40 +8169,38 @@ function renderPlibList(){
         </div>`).join('')}
     </div>`:`<div class="plib-empty">
       <svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M7 15h32l-3 18H10L7 15Z" stroke="#C7CDD6" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 21h12" stroke="#C7CDD6" stroke-width="1.5" stroke-linecap="round"/><path d="M13 11h20" stroke="#D6DBE3" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <div class="t">「${esc(plibL2Name(st.l2))} · ${esc(plibL3Name(st.l3))}」暂无产品系列</div>
-      <p>可切换上方二级 / 三级品类，或切换「标品 / 定制品」查看其他系列。</p>
+      <div class="t">没有符合条件的产品</div>
+      <p>请尝试更换搜索词或减少筛选条件。</p>
     </div>`}
-    <div class="plib-tip">${st.group==='cst'
-      ? (cat==='bath'
-        ? '定制品按现场尺寸与预留条件定制，报价为参考单价；可在报价明细中调整数量，正式下单前需现场复尺。'
-        : '定制品按现场洞口尺寸定制，报价为参考单价；可在报价明细中调整数量，正式下单前需现场复尺。')
-      : (cat==='bath'
-        ? '标品为现货标准系列；卡片右上角为供应商，点「查看」选规格与所属空间后加入报价。'
-        : '标品为现货标准系列；卡片右上角为供应商，点「查看」选规格与所属空间后加入报价。')}</div>`;
+    <div class="plib-tip">点击「查看」选择规格及所属空间。定制品价格为参考单价，正式下单前需现场复尺。</div>`;
 }
 
 function renderPlibDetail(id){
   const it=PLIB_ITEM(id); if(!it){ renderPlibList(); return; }
   const st=state.plib;
-  st.cat=it.cat; st.group=it.group; st.l2=it.l2; st.l3=it.l3;
+  st.listScroll=$('#plibBody').scrollTop;
+  $('#plibFinder').hidden=true;
+  expandPlibFilters(false);
   st.pid=id; st.spec=plibDefaults(it);
   st.spaceId=spaceById(st.targetSpaceId)?.id || state.spaces[0]?.id || '';
   st.newName='';
   syncPlibChrome();
-  const isCst=st.group==='cst';
+  const isCst=it.group==='cst';
   const qty=num(it.qty0)||1;
   const sub=$('#plibSub');
-  if(sub) sub.textContent=`${plibCatName(it.cat)} · ${plibGroupName(st.group)} · ${plibL2Name(it.l2)} / ${plibL3Name(it.l3)} · ${it.model}`;
+  if(sub) sub.textContent=`${plibCatName(it.cat)} · ${plibGroupName(it.group)} · ${plibL2Name(it.l2)} / ${plibL3Name(it.l3)} · ${it.model}`;
   const spaces=state.spaces||[];
   const unitPrice=plibUnitPrice(it,st.spec);
+  const priceRules=seriesRules(it.cat,it.id);
   $('#plibBody').innerHTML=`
     <div class="plib-detail">
-      <button class="pd-back" data-plib-back>‹ 返回${esc(plibL3Name(it.l3))}</button>
+      <button class="pd-back" data-plib-back>‹ 返回产品列表</button>
       <div class="pd-img"><img src="${esc(plibImg(it))}" alt="${esc(it.name)}"></div>
       <div class="pd-name">${esc(it.name)}</div>
-      <div class="pd-meta"><span class="tag">${esc(it.model)}</span><span class="tag ${isCst?'cst':''}">${esc(plibGroupName(st.group))}</span><span class="tag sup">供应商 · ${esc(it.supplier)}</span><span>${esc(plibL2Name(it.l2))} · ${esc(plibL3Name(it.l3))}</span><span>单位 · ${esc(it.unit)}</span></div>
+      <div class="pd-meta"><span class="tag">${esc(it.model)}</span><span class="tag ${isCst?'cst':''}">${esc(plibGroupName(it.group))}</span><span class="tag sup">供应商 · ${esc(it.supplier)}</span><span>${esc(plibL2Name(it.l2))} · ${esc(plibL3Name(it.l3))}</span><span>单位 · ${esc(it.unit)}</span></div>
       <div class="pd-price"><b class="num" data-pd-price>${plibPriceText(unitPrice)}</b><span>${isCst?`参考单价 · 每${esc(it.unit)}`:'含所选规格'}</span></div>
       <div class="pd-desc">${esc(it.desc||'')}</div>
+      ${plibMatchNote(it)}
       ${isTyped()&&it.cat!==state.ptype?`<div class="pd-note">当前报价的产品品类为「${esc(typeName())}」，该系列属于「${esc(plibCatName(it.cat))}」。一份报价单只能有一个品类，请先在顶部切换品类。</div>`:''}
       ${isCst?`<div class="pd-note">定制品：按现场复尺尺寸生产，报价为参考单价，最终以下单图纸为准。</div>`:''}
       ${it.specs.map(sp=>`
@@ -7712,7 +8208,7 @@ function renderPlibDetail(id){
           <h4>${esc(sp.label)}<span>已选 <b data-spec-pick="${sp.key}">${esc(st.spec[sp.key])}</b></span></h4>
           <div class="pd-opts">${sp.options.map(o=>`
             <button class="pd-opt ${o.label===st.spec[sp.key]?'on':''}" data-spec-key="${sp.key}" data-spec-val="${esc(o.label)}">
-              ${esc(o.label)}${o.needsInquiry?'<em>需询价</em>':o.delta?`<em>${plibDeltaText(o.delta)}</em>`:''}
+              ${esc(o.label)}${o.needsInquiry?'<em>需询价</em>':o.delta&&priceRules[sp.key==='open'?'mode':sp.key]==='included'?'<em>已含基础价</em>':o.delta?`<em>${plibDeltaText(o.delta)}</em>`:''}
             </button>`).join('')}</div>
         </div>`).join('')}
     </div>`;
@@ -7762,6 +8258,7 @@ function openPlib(spaceId=''){
   const st=state.plib;
   st.targetSpaceId=spaceId;
   st.pid='';
+  expandPlibFilters(false);
   state.plibOpen=true;
   const panel=$('#plib');
   renderPlibList();
@@ -7883,51 +8380,33 @@ $('#plib').addEventListener('click',e=>{
 });
 $('#plib').addEventListener('cancel',e=>{
   e.preventDefault();
+  if(!$('#plibFilters').hidden){expandPlibFilters(false);$('#plibMore').focus();return}
   closePlib();
 });
 $('#plibBody').addEventListener('click',e=>{
   const back=e.target.closest('[data-plib-back]');
-  if(back){ renderPlibList(); $('#plibBody').scrollTop=0; return; }
+  if(back){renderPlibList();$('#plibBody').scrollTop=state.plib.listScroll||0;return}
+  if(e.target.closest('[data-pf-clear]')){
+    clearPlibFilters(state.plib);resetPlibChoices();expandPlibFilters(false);
+    $('#plibSearch').focus();return;
+  }
   const catBtn=e.target.closest('[data-plib-cat]');
   if(catBtn){
     if(!plibLockedCat()&&state.plib.cat!==catBtn.dataset.plibCat){
       const cat=catBtn.dataset.plibCat;
-      state.plib.cat=cat;
-      state.plib.pid='';
-      state.plib.group='std';
-      const L2=plibL2List(cat), L3=plibL3List(cat);
-      state.plib.l2=L2[0]?L2[0].key:'';
-      state.plib.l3=L3[0]?L3[0].key:'';
-      renderPlibList();
-      $('#plibBody').scrollTop=0;
+      initPlibFinder(state.plib,cat);
+      refreshPlibResults();
     }
     return;
   }
-  const grp=e.target.closest('[data-plib-group]');
-  if(grp){
-    if(state.plib.group!==grp.dataset.plibGroup){
-      state.plib.group=grp.dataset.plibGroup;
-      state.plib.pid='';
-      renderPlibList();
-      $('#plibBody').scrollTop=0;
-    }
-    return;
-  }
-  const l2=e.target.closest('[data-plib-l2]');
-  if(l2){
-    if(state.plib.l2!==l2.dataset.plibL2){
-      state.plib.l2=l2.dataset.plibL2;
-      state.plib.pid='';
-      renderPlibList();
-    }
-    return;
-  }
-  const l3=e.target.closest('[data-plib-l3]');
-  if(l3){
-    if(state.plib.l3!==l3.dataset.plibL3){
-      state.plib.l3=l3.dataset.plibL3;
-      state.plib.pid='';
-      renderPlibList();
+  for(const [selector,key,attribute] of [['[data-plib-group]','group','plibGroup'],['[data-plib-l2]','l2','plibL2'],['[data-plib-l3]','l3','plibL3']]){
+    const btn=e.target.closest(selector);
+    if(!btn)continue;
+    const st=state.plib;
+    if(st[key]!==btn.dataset[attribute]){
+      st[key]=btn.dataset[attribute];
+      if(key==='l2')st.l3='';
+      refreshPlibResults();
     }
     return;
   }
@@ -9058,15 +9537,15 @@ function dashExportCSV(){
   opts('#dfDept',Array.from(new Set(DASH_DATA.projects.map(p=>p.dept))));
   opts('#dfCountry',Array.from(new Set(DASH_DATA.projects.map(p=>p.country))));
 
-  $$('[data-nav]').forEach(b=>{
-    b.addEventListener('click',()=>{
-      if(b.dataset.nav==='page-quote'){
-        if(currentQuote&&!currentQuote.deleted&&accessTo(currentQuote)){if(!$('#page-quote').classList.contains('active')) enterQuote(currentQuote,'page-quotes')}
-        else { goPage('page-quotes'); if(!visibleQuotes().length) chooseCategory(); }
-      }
-      else goPage(b.dataset.nav);
-    });
-  });
+  function navigate(id){
+    if(id==='page-quote'){
+      // 进入报价前会先加载草稿，须先完成保存或放弃。
+      if(confirmConfigLeave(id,()=>navigate(id)))return;
+      if(currentQuote&&!currentQuote.deleted&&accessTo(currentQuote)){if(!$('#page-quote').classList.contains('active'))enterQuote(currentQuote,'page-quotes')}
+      else{goPage('page-quotes');if(!visibleQuotes().length)chooseCategory()}
+    }else goPage(id);
+  }
+  $$('[data-nav]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.nav)));
 
   const seg=$('#dfRange');
   if(seg) seg.addEventListener('click',e=>{
@@ -9186,9 +9665,11 @@ const piCards=[
 ];
 const piBase=piCards.flatMap(([group,items],i)=>items.split(' ').map(item=>{
  const [key,label]=item.split(':');
- return {key,label,group,sash:key==='mode',source:i===0?'产品库 · 系列':i===2&&key!=='mode'?'PI 参数':'产品库 · 配件'};
+ return {key,label,group,sash:key==='mode',source:i===0?'产品库 · 系列':i===2&&key!=='mode'?'PI 参数':'产品库 · 配件池'};
 }));
-function poolFields(cat){
+// 系列以产品库 ID 隔离，未配置过的系列沿用原品类的顺序。
+let configEdit=null;
+function poolFields(cat,it=null){
  const cfg=settings[cat],door=cat==='doorwin';
  const pi=(key,label,group)=>({key,label,group,source:'PI 参数'});
  const fields=[];
@@ -9204,19 +9685,21 @@ function poolFields(cat){
    for(const f of TYPE_FIELDS.bath){
      const spec=['b_size','b_install'].includes(f.key);
      const key=spec?f.key.slice(2):f.key;
-     fields.push({key,label:f.label,group:'产品参数',source:spec?'产品库 · 配件':['b_series','b_model','b_material'].includes(key)?'产品库 · 系列':'PI 参数'});
-     if(key==='size')fields.push({key:'color',label:'颜色 / 表面',group:'外观配置',source:'产品库 · 配件'});
+     fields.push({key,label:f.label,group:'产品参数',source:spec?'产品库 · 配件池':['b_series','b_model','b_material'].includes(key)?'产品库 · 系列':'PI 参数'});
+     if(key==='size')fields.push({key:'color',label:'颜色 / 表面',group:'外观配置',source:'产品库 · 配件池'});
    }
-   for(const f of partsByCategory.bath)fields.push({key:f.key,label:f.label,group:cfg.groups[f.key]||f.group,source:'产品库 · 配件'});
+   for(const f of partsByCategory.bath)fields.push({key:f.key,label:f.label,group:cfg.groups[f.key]||f.group,source:'产品库 · 配件池'});
  }
- for(const f of extraSpecs(cat))fields.push({...f,source:'产品库 · 配件',group:'其他配件',extra:true});
- return fields.map(f=>({...f,group:movable(f)?(cfg.layout[f.key]||f.group):f.group}));
+ for(const f of extraSpecs(cat))fields.push({...f,label:it?.specs.find(s=>s.key===f.key)?.label||f.label,source:'产品库 · 配件池',group:'其他配件',extra:true});
+ const pools=it&&plibOptionIndex(it);
+ return fields.filter(f=>!pools||!movable(f)||pools.has(f.key))
+   .map(f=>({...f,group:movable(f)?(cfg.layout[f.key]||f.group):f.group}));
 }
 function movable(f){
- return f.source==='产品库 · 配件'&&!['size','install','mode'].includes(f.key);
+ return f.source==='产品库 · 配件池'&&!['size','install','mode'].includes(f.key);
 }
-function poolLayout(cat,editable=false){
- const cfg=settings[cat],all=poolFields(cat),left=new Map(all.filter(movable).map(f=>[f.key,f]));
+function poolLayout(cat,editable=false,it=null,boardOverride){
+ const cfg=settings[cat],all=poolFields(cat,it),left=new Map(all.filter(movable).map(f=>[f.key,f]));
  const groups=new Map();
  const add=(name,keys=[])=>{
    if(!groups.has(name))groups.set(name,[]);
@@ -9224,7 +9707,12 @@ function poolLayout(cat,editable=false){
      groups.get(name).push({...left.get(k),group:name});left.delete(k);
    }
  };
- for(const g of cfg.board||[])if(g?.name&&Array.isArray(g.keys)&&(!g.keys.length||g.keys.some(k=>left.has(k))))add(cat==='bath'&&g.name==='产品参数'?'外观配置':g.name,g.keys);
+ const own=boardOverride??(it&&cfg.seriesBoards?.[it.id]);
+ const board=Array.isArray(own)?own:cfg.board||[];
+ for(const g of board){
+   if(!g?.name||!Array.isArray(g.keys))continue;
+   if(!g.keys.length||g.keys.some(k=>left.has(k)))add(cat==='bath'&&g.name==='产品参数'?'外观配置':g.name,g.keys);
+ }
  for(const f of left.values())add(f.group,[f.key]);
  const result=Array.from(groups,([name,fields])=>({name,fields}));
  if(editable)return result;
@@ -9239,20 +9727,17 @@ function poolLayout(cat,editable=false){
  result.splice(main===0?1:0,0,fixed('尺寸与组合'));
  return [fixed('产品与报价'),...result,fixed('报价明细')];
 }
-function piLayout(){return poolLayout('doorwin').filter(g=>g.fields.length)}
-function savePool(groups){
- const cat=configCat,cfg=settings[cat];
- cfg.board=groups.map(g=>({name:g.name,keys:g.fields.map(f=>f.key)}));
- for(const g of groups)for(const f of g.fields){
-   cfg.layout[f.key]=g.name;
-   if(cat==='bath')cfg.groups[f.key]=g.name;
- }
- saveSettings();
- const before=$('#groupBoard').getBoundingClientRect().top;
- const filter=$('#poolFilter').value,scroll=$('.field-bank').scrollTop;
- renderConfig();
+function piLayout(it){
+ // 旧工作台也可能保留标品的系列 ID，仍须提供尺寸与公共控件。
+ const series=it?.group==='std'?{...it,group:'cst'}:it;
+ return poolLayout('doorwin',false,series).filter(g=>g.fields.length);
+}
+function stagePool(groups){
+ const top=poolRoot.scrollTop,filter=$('#poolFilter').value,scroll=$('.field-bank').scrollTop;
+ configEdit.groups=groups;
+ $('#groupBoard').outerHTML=poolBoard(configEdit.it);
  $('#poolFilter').value=filter;filterBank();$('.field-bank').scrollTop=scroll;
- window.scrollBy(0,$('#groupBoard').getBoundingClientRect().top-before);
+ poolRoot.scrollTop=top;
 }
 function poolMove(groups,key,to,at){
  const src=groups.find(g=>g.fields.some(f=>f.key===key)),dest=groups[to];
@@ -9260,10 +9745,10 @@ function poolMove(groups,key,to,at){
  const idx=src.fields.findIndex(f=>f.key===key);
  const [f]=src.fields.splice(idx,1);
  if(src===dest&&idx<at)at--;
- dest.fields.splice(at,0,f);savePool(groups);
+ dest.fields.splice(at,0,f);stagePool(groups);
 }
 function poolAction(action,i,key){
- const gs=poolLayout(configCat,true),g=gs[i],dialog=$('#orderDialog');
+ const gs=configEdit.groups,g=gs[i],dialog=$('#orderDialog');
  const options=gs.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v.name)}</option>`);
  const error=msg=>{$('#poolError').textContent=msg;return false};
  const note='<p id="poolError" role="alert" style="color:#bf302f"></p>';
@@ -9276,18 +9761,18 @@ function poolAction(action,i,key){
      pos.value=target.fields.length;
    };$('#newParent').onchange();
  }else if(action==='delete'){
-   const transfer=g.fields.length?`<label>将 ${g.fields.length} 个字段移至<select class="inp" id="newParent">${options.filter((_,j)=>i!==j).join('')||'<option value="-1">待归类</option>'}</select></label>`:'<p>此归类为空。</p>';
+   const transfer=g.fields.length?`<label>将 ${g.fields.length} 个配件池移至<select class="inp" id="newParent">${options.filter((_,j)=>i!==j).join('')||'<option value="-1">待归类</option>'}</select></label>`:'<p>此归类为空。</p>';
    openOrderDialog('删除「'+g.name+'」？',transfer,'删除归类',()=>{
      if(g.fields.length){
        const target=gs[+$('#newParent').value];
        if(target)target.fields.push(...g.fields);
        else gs.push({name:'待归类',fields:g.fields});
      }
-     gs.splice(i,1);savePool(gs);
+     gs.splice(i,1);stagePool(gs);
    });
  }else if(action==='order'){
    openOrderDialog('调整归类顺序',`<label>将「${esc(g.name)}」移至<select id="newIndex" class="inp">${gs.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>第 ${j+1} 位</option>`).join('')}</select></label>`,'移动',()=>{
-     gs.splice(i,1);gs.splice(+$('#newIndex').value,0,g);savePool(gs);
+     gs.splice(i,1);gs.splice(+$('#newIndex').value,0,g);stagePool(gs);
    });
  }else{
    const create=action==='add';
@@ -9297,7 +9782,7 @@ function poolAction(action,i,key){
      if((configCat==='bath'?['产品参数']:['产品与报价','尺寸与组合','报价明细']).includes(name))return error('该名称用于内置板块，请换一个名称');
      if(gs.some(v=>v.name===name&&(create||v!==g)))return error('该归类名称已存在');
      if(create)gs.push({name,fields:[]});else g.name=name;
-     savePool(gs);
+     stagePool(gs);
      if(create)requestAnimationFrame(()=>$('.bucket:last-child')?.scrollIntoView({block:'center'}));
    });
    $('#poolName').select();
@@ -9318,20 +9803,26 @@ function doorSeries(it){
    }
    pool[key]=spec.options.map((o,i)=>({id:key+i,n:o.label,p:o.delta,needsInquiry:o.needsInquiry===true}));
  }
- return {id:it.id,cat2:plibL2Name(it.l2,it.cat),cat3:plibL3Name(it.l3,it.cat),supplier:it.supplier,name:it.name,model:it.model,base:it.price,unit:it.unit,
+ return {id:it.id,layout:piLayout(it),rules:seriesRules(it.cat,it.id),cat2:plibL2Name(it.l2,it.cat),cat3:plibL3Name(it.l3,it.cat),supplier:it.supplier,name:it.name,model:it.model,base:it.price,unit:it.unit,
    parts:Object.entries(pool).flatMap(([key,list])=>list.map(item=>({key,...item})))};
 }
-function fieldCatalog(cat){
-
- const defs=formulaDefinitions(cat);
+function seriesDefinitions(it){
+ const pools=plibOptionIndex(it);
+ return poolLayout(it.cat,false,it,pendingConfigs.get(it.id)?.board).flatMap(g=>g.fields).filter(f=>pools.has(f.key)).map(f=>{
+   const {values,ask}=pools.get(f.key);
+   return {...f,options:[...values],ask};
+ });
+}
+function fieldCatalog(it){
+ const {cat}=it,defs=seriesDefinitions(it);
  const list=defs.map(f=>{
    const ask=f.ask;
    const mark='<em>需询价</em>';
-   return `<details data-part-field="${f.key}"><summary>${esc(f.label)}${ask.size?'<em>含询价款</em>':''}<small>${f.options.length} 款</small></summary><ul>${f.options.map(v=>`<li>${esc(v)} ${ask.has(v)?mark:''}</li>`).join('')}</ul></details>`;
+   return `<details data-part-field="${f.key}"><summary>${esc(f.label)}${movable(f)?'':'（固定规格）'}${ask.size?'<em>含需询价配件</em>':''}<small>${f.options.length} 个配件</small></summary><ul>${f.options.map(v=>`<li>${esc(v)} ${ask.has(v)?mark:''}</li>`).join('')}</ul></details>`;
  }).join('');
  const built=poolFields(cat).filter(f=>f.source==='PI 参数'&&!f.type);
- return `<details class="cfg-box catalog"><summary>产品库字段<small>${defs.length} 项规格与配件 · 按系列自动同步</small></summary>
- <div class="pool-head"><p>汇总各系列款式，选品时只加载对应系列。</p><button id="poolExpand">展开全部款式</button></div>
+ return `<details class="cfg-box catalog" id="seriesCatalog"><summary>系列配件清单<small>${esc(it.model)} · ${defs.reduce((n,f)=>n+f.options.length,0)} 个可选配件（含固定规格）</small></summary>
+ <div class="pool-head"><p>固定规格随系统板块展示，其余配件池可在上方调整归类。</p><button id="poolExpand">展开全部配件</button></div>
  <div class="pool-list">${list}</div></details>
  <details class="cfg-box catalog"><summary>PI 内置字段<small>${built.length} 项 · 按品类固定</small></summary>
  <p>由报价系统维护，尺寸、数量和金额等字段随品类自动带出。</p>
@@ -9342,44 +9833,44 @@ function fieldCatalog(cat){
 
 
 
-function configTop(){return $('.cfg-dock').getBoundingClientRect().bottom}
-function syncConfigNav(){
- if(!$('#page-config').classList.contains('active'))return;
- const top=configTop()+2;
- const active=$$('.cfg-stage').filter(el=>el.getBoundingClientRect().top<=top).at(-1)||$('.cfg-stage');
- for(const b of $$('[data-stage]')){
-   if(b.dataset.stage===active?.id)b.setAttribute('aria-current','location');
-   else b.removeAttribute('aria-current');
- }
-}
-function focusConfig(id){
- const el=document.getElementById(id);
- el.focus({preventScroll:true});
- window.scrollBy({top:el.getBoundingClientRect().top-configTop(),behavior:'instant'});
- syncConfigNav();
-}
-window.addEventListener('scroll',syncConfigNav,{passive:true});
-window.addEventListener('resize',syncConfigNav);
-$$('[data-stage]').forEach(b=>b.onclick=()=>focusConfig(b.dataset.stage));
-function poolBoard(cat){
- const gs=poolLayout(cat,true);
- const item=(f,i,bank)=>`<div class="pool-item" draggable="true" data-field="${esc(f.key)}" title="${esc(f.label)} · ${esc(gs[i].name)}"><span class="pool-grip">⠿</span><span>${esc(f.label)}${bank?`<small>${esc(gs[i].name)}</small>`:''}</span>${bank?'':`<small class="${f.source==='PI 参数'?'own':''}">${f.source==='PI 参数'?'PI':f.source.includes('系列')?'系列':'配件'}</small>`}<button data-pool="move" data-index="${i}" aria-label="移动${esc(f.label)}" title="移动字段">↗</button></div>`;
- const bank=poolFields(cat).filter(movable).map(f=>item(f,gs.findIndex(g=>g.fields.some(x=>x.key===f.key)),true)).join('');
- return `<section class="cfg-box" id="groupBoard"><div class="pool-head"><h2>配件归类</h2><button data-pool="add">＋ 新增归类</button></div>
- <p>拖动配件或归类调整顺序，工作台、报价卡片和单据同步使用。新配件默认放入「其他配件」。</p>
- <div class="pool-layout"><aside class="bank-wrap"><input type="search" id="poolFilter" class="inp" placeholder="搜索字段" aria-label="搜索字段"><div class="field-bank"><section><b>产品库配件</b>${bank}</section><p hidden>没有匹配的字段</p></div></aside>
- <div class="buckets">${gs.map((g,i)=>`<section class="bucket" data-bucket="${i}"><div class="bucket-head" draggable="true"><span class="pool-grip">⠿</span><strong>${esc(g.name)} <small>${g.fields.length}</small></strong><button data-pool="order" title="调整归类顺序" aria-label="调整${esc(g.name)}顺序">⇅</button><button data-pool="rename">重命名</button><button data-pool="delete">删除</button></div><div class="bucket-body">${g.fields.map(f=>item(f,i,false)).join('')||'<div class="drop-empty">拖入字段</div>'}</div></section>`).join('')}</div></div></section>`;
+function poolBoard(it){
+ const {cat}=it,gs=configEdit.groups;
+ const defs=seriesDefinitions(it).filter(movable),pools=new Map(defs.map(f=>[f.key,f]));
+ const item=(f,i,bank)=>{
+  const pool=pools.get(f.key);
+  return `<div class="pool-item" draggable="true" data-field="${esc(f.key)}" title="${esc(f.label)} · ${esc(gs[i].name)}" data-search="${bank?esc(pool.options.join(' ')):''}"><span class="pool-grip">⠿</span><span>${esc(f.label)}${bank?`<small>${esc(gs[i].name)}</small>`:''}</span>
+   ${bank?'':`<button class="pool-count" data-pool-options="${esc(f.key)}" title="查看池内配件" aria-label="查看${esc(f.label)}的配件">${pool.options.length} 个配件</button>`}
+   <button data-pool="move" data-index="${i}" aria-label="移动${esc(f.label)}" title="移动配件池">↗</button></div>`;
+ };
+ const bank=poolFields(cat,it).filter(movable).map(f=>item(f,gs.findIndex(g=>g.fields.some(x=>x.key===f.key)),true)).join('');
+ return `<section class="cfg-box" id="groupBoard"><div class="pool-head"><h3>${gs.length} 个归类 · ${defs.length} 个配件池</h3><button data-pool="add">＋ 新增归类</button></div>
+ <div class="pool-summary">拖动配件池或归类调整顺序，点击数量查看池内配件。</div>
+ <div class="pool-layout"><aside class="bank-wrap"><input type="search" id="poolFilter" class="inp" placeholder="搜索配件池或配件" aria-label="搜索当前系列的配件池或配件"><div class="field-bank"><section><b>当前系列配件池</b>${bank}</section><p hidden>没有匹配的配件池</p></div></aside>
+ <div class="buckets">${gs.map((g,i)=>`<section class="bucket" data-bucket="${i}"><div class="bucket-head" draggable="true"><span class="pool-grip">⠿</span><strong>${esc(g.name)} <small>${g.fields.length}</small></strong><button data-pool="order" title="调整归类顺序" aria-label="调整${esc(g.name)}顺序">⇅</button><button data-pool="rename">重命名</button><button data-pool="delete">删除</button></div><div class="bucket-body">${g.fields.map(f=>item(f,i,false)).join('')||'<div class="drop-empty">拖入配件池</div>'}</div></section>`).join('')}</div></div></section>`;
 }
 function filterBank(){
  const q=$('#poolFilter').value.trim().toLowerCase();
- for(const el of $$('.field-bank .pool-item'))el.hidden=!el.title.toLowerCase().includes(q);
+ for(const el of $$('.field-bank .pool-item'))el.hidden=!(el.title+' '+el.dataset.search).toLowerCase().includes(q);
  for(const section of $$('.field-bank section'))section.hidden=!section.querySelector('.pool-item:not([hidden])');
  $('.field-bank p').hidden=!!$('.field-bank section:not([hidden])');
 }
 let poolDrag=null;
 const poolRoot=$('#cfgBody');
 poolRoot.addEventListener('input',e=>{if(e.target.id==='poolFilter')filterBank()});
+function viewPoolOptions(key){
+ const it=configEdit.it,f=seriesDefinitions(it).find(x=>x.key===key);
+ if(!f)return;
+ const dialog=$('#orderDialog');
+ openOrderDialog(f.label+' · '+f.options.length+' 个配件',
+  `<div class="pool-preview"><p>${esc(it.name)} · ${esc(it.model)}</p><ul>${f.options.map(v=>`<li>${esc(v)}${f.ask.has(v)?'<em>需询价</em>':''}</li>`).join('')}</ul></div>`,'关闭',()=>true);
+ dialog.classList.add('compact');
+ $('#orderCancel').hidden=true;
+ dialog.addEventListener('close',()=>$('#orderCancel').hidden=false,{once:true});
+}
 poolRoot.addEventListener('click',e=>{
+
+ const preview=e.target.closest('[data-pool-options]');
+ if(preview)return viewPoolOptions(preview.dataset.poolOptions);
  const b=e.target.closest('[data-pool]');if(!b)return;
  poolAction(b.dataset.pool,Number(b.dataset.index??b.closest('[data-bucket]')?.dataset.bucket),b.closest('[data-field]')?.dataset.field);
 });
@@ -9410,9 +9901,9 @@ function poolDrop(e){
    return;
  }
  endPoolDrag();
- const gs=poolLayout(configCat,true);
+ const gs=configEdit.groups;
  if(key)poolMove(gs,key,to,at);
- else if(to!==index){const [g]=gs.splice(index,1);gs.splice(to,0,g);savePool(gs)}
+ else if(to!==index){const [g]=gs.splice(index,1);gs.splice(to,0,g);stagePool(gs)}
 }
 poolRoot.addEventListener('dragover',poolDrop);
 poolRoot.addEventListener('drop',poolDrop);
@@ -9447,22 +9938,108 @@ const configStorage='crm.quote.settings.v2';
 const settings={};
 let savedSettings={};
 try{ savedSettings=JSON.parse(quoteStorage.getItem(configStorage)||quoteStorage.getItem('crm.quote.settings.v1')||'{}')||{}; }catch{}
+function readPricingRules(raw){
+ const legacy={'单价 × 用量':'auto','单价':'once','单价 × 面积':'area','0':'included'};
+ return Object.fromEntries(Object.entries(raw||{}).map(([key,v])=>[key,legacy[v]||v])
+   .filter(([key,v])=>!key.includes('|')&&Object.hasOwn(usageMethods,v)));
+}
 for(const cat of ['doorwin','bath']){
   const saved=savedSettings[cat]||{};
   settings[cat]={
     board:Array.isArray(saved.board)?saved.board:null,
-    rules:Object.fromEntries(Object.entries(saved.rules||{}).map(([key,v])=>[key,({'单价 × 用量':'auto','单价':'once','单价 × 面积':'area','0':'included'})[v]||v]).filter(([k,v])=>!k.includes('|')&&Object.hasOwn(usageMethods,v))),
+    seriesBoards:{...saved.seriesBoards},
+    rules:readPricingRules(saved.rules),
+    seriesRules:Object.fromEntries(Object.entries(saved.seriesRules||{}).map(([id,row])=>[id,readPricingRules(row)])),
     layout:saved.layout||{},groups:saved.groups||{}
 
   };
 }
 let configCat='doorwin';
-function saveSettings(){
-  try{
-    quoteStorage.setItem(configStorage,JSON.stringify(settings));
-    $('#cfgStatus').textContent=sessionOnly?'仅本次打开有效':'已自动保存到本机';
-  }catch{ $('#cfgStatus').textContent='仅本次打开有效'; }
+// 弹窗只更新页面中的草稿。报价系统只读取已经提交的 settings。
+const pendingConfigs=new Map();
+const leaveDialog=$('#cfgLeave');
+let afterConfigLeave=null;
+function serializeGroups(groups){
+ return groups.map(g=>({name:g.name,keys:g.fields.map(f=>f.key)}));
 }
+function readEditorValue(){
+ if(configEdit.mode==='board')return serializeGroups(configEdit.groups);
+ return Object.fromEntries($$('#costRules [data-usage]').map(el=>[el.dataset.usage,el.value]));
+}
+function markConfigDirty(el,dirty){
+ el.classList.toggle('cfg-dirty',dirty);
+ if(dirty)el.title='有未保存的修改';
+ else el.removeAttribute('title');
+}
+function refreshConfigStatus(message='',stateName=''){
+ const count=pendingConfigs.size,status=$('#cfgStatus');
+ $('#cfgSave').disabled=!count;
+ status.dataset.state=stateName||(count?'pending':'');
+ status.textContent=message||(count?count+' 个系列有未保存的修改':'');
+ const cats=new Set(Array.from(pendingConfigs.values(),draft=>draft.it.cat));
+ for(const tab of $$('[data-config]'))markConfigDirty(tab,cats.has(tab.dataset.config));
+ for(const row of $$('#scRows [data-sc-id]')){
+   const changes=pendingConfigs.get(row.dataset.scId);
+   for(const btn of row.querySelectorAll('[data-sc-open]'))markConfigDirty(btn,!!changes?.[btn.dataset.scOpen]);
+ }
+}
+function commitConfig(){
+ const count=pendingConfigs.size;
+ if(!count)return true;
+ const next=histClone(settings);
+ for(const {it,board,price} of pendingConfigs.values()){
+   const cfg=next[it.cat];
+   if(board)cfg.seriesBoards[it.id]=board;
+   if(price)cfg.seriesRules[it.id]={...cfg.seriesRules[it.id],...price};
+ }
+ try{
+   quoteStorage.setItem(configStorage,JSON.stringify(next));
+ }catch{
+   const error='配置保存失败，修改已保留。请检查浏览器存储后重试。';
+   refreshConfigStatus('保存失败，修改已保留','error');
+   if(leaveDialog.open){
+     $('#cfgLeaveError').textContent=error;$('#cfgLeaveError').hidden=false;
+   }else toast(error,'err');
+   return false;
+ }
+ Object.assign(settings,next);
+ pendingConfigs.clear();
+ const message=sessionOnly?'配置仅在本次打开时有效':'已保存 '+count+' 个系列的配置';
+ refreshConfigStatus(message,'success');
+ if(leaveDialog.open)toast(message,'ok');
+ return true;
+}
+$('#cfgSave').onclick=commitConfig;
+function confirmConfigLeave(target,proceed){
+ if(target==='page-config'||!$('#page-config').classList.contains('active')||!pendingConfigs.size)return false;
+ if(leaveDialog.open)return true;
+ afterConfigLeave=proceed;
+ $('#cfgLeaveText').textContent='有 '+pendingConfigs.size+' 个系列的配置未保存。放弃后将丢失下列修改。';
+ $('#cfgLeaveList').innerHTML=Array.from(pendingConfigs.values(),({it,board,price})=>
+   `<li><span>${esc(plibCatName(it.cat))} · ${esc(it.model)}</span><small>${[board&&'配件池归类',price&&'计价配置'].filter(Boolean).join('、')}</small></li>`).join('');
+ $('#cfgLeaveError').hidden=true;
+ leaveDialog.showModal();
+ return true;
+}
+function finishConfigLeave(action){
+ if(action==='save'&&!commitConfig())return;
+ if(action==='discard'){pendingConfigs.clear();refreshConfigStatus()}
+ const proceed=afterConfigLeave;
+ afterConfigLeave=null;
+ leaveDialog.close();
+ if(action!=='stay')proceed?.();
+}
+$('#cfgStay').onclick=()=>finishConfigLeave('stay');
+$('#cfgDiscard').onclick=()=>finishConfigLeave('discard');
+$('#cfgSaveLeave').onclick=()=>finishConfigLeave('save');
+leaveDialog.oncancel=e=>{e.preventDefault();finishConfigLeave('stay')};
+window.addEventListener('beforeunload',e=>{
+ const name=configEdit&&$('#orderDialog[open] #poolName');
+ const inEditor=configEdit&&configEdit.initial!==JSON.stringify(readEditorValue());
+ if(!pendingConfigs.size&&!inEditor&&!(name&&name.value!==name.defaultValue))return;
+ e.preventDefault();
+ e.returnValue=true;
+});
 function partGroups(cat,p){
  const tv=p.tv||{},chosen=new Map();
  for(const line of tv._bill?.lines||tv._frameBill?.lines||[])if(line.name&&line.name!=='不选')chosen.set(line.key,line.name);
@@ -9471,7 +10048,9 @@ function partGroups(cat,p){
    if(raw)chosen.set(linkedParts[f.key]||f.key,raw);
  }
  if(cat==='doorwin'&&tv.t_glass)chosen.set('glass',tv.t_glass);
- const groups=poolLayout(cat).map(g=>[g.name,g.fields.filter(f=>movable(f)&&chosen.has(f.key)).map(f=>({...f,value:chosen.get(f.key)}))]);
+ const series=PLIB_ITEM(tv._wbState?.seriesId||p.spuId);
+ const groups=poolLayout(cat,false,series?.cat===cat?series:null).map(g=>[g.name,g.fields.filter(f=>movable(f)&&chosen.has(f.key)).map(f=>({...f,value:chosen.get(f.key)}))]);
+ if(tv.customParts?.length)groups.push(['自定义配件',tv.customParts.map(r=>({label:r.name,value:r.qty+' '+r.unit}))]);
  return groups.filter(([,fields])=>fields.length);
 }
 function assembledParts(p){
@@ -9484,35 +10063,111 @@ function showWorkbench(p){
   // 已配置的旧报价和手工录入的产品保留工作台，避免已保存的定制数据无法编辑。
   return group==='cst'||!!p.tv?._wb||!!p.tv?._wbState||p.isCustomProduct===true||(!group&&!p.spuId);
 }
+const cfgDialog=$('#cfgDialog');
 function renderConfig(){
-  const cat=configCat;
-  $$('[data-config]').forEach(btn=>btn.classList.toggle('active',btn.dataset.config===cat));
-  const same=$('#cfgBody').dataset.category===cat;
-  const expanded=same?$$('.pool-list details[open]').map(d=>d.dataset.partField):[];
-  $('#cfgBody').dataset.category=cat;
-  $('#cfgBody').innerHTML=`
-<section class="cfg-stage" tabindex="-1" id="cfgFields">${poolBoard(cat)}${fieldCatalog(cat)}</section>
-<section class="cfg-stage" id="cfgPrices" tabindex="-1"><h2>计价配置</h2>${priceConfig(cat)}</section>`;
-  syncConfigNav();
-  const updateExpand=()=>$('#poolExpand').textContent=$('.pool-list details:not([open])')?'展开全部款式':'收起全部款式';
-  for(const d of $$('.pool-list details')){
-    d.open=expanded.includes(d.dataset.partField);
-    d.ontoggle=updateExpand;
-  }
-  updateExpand();
+ const cat=configCat;
+ for(const tab of $$('[data-config]')){
+   const active=tab.dataset.config===cat;
+   tab.classList.toggle('active',active);
+   tab.setAttribute('aria-pressed',String(active));
+ }
+ const vendor=$('#scVendor'),current=vendor.value;
+ const suppliers=[...new Set(PLIB.filter(x=>x.cat===cat).map(x=>x.supplier))];
+ vendor.innerHTML='<option value="">全部供应商</option>'+suppliers.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+ if(suppliers.includes(current))vendor.value=current;
+ filterSeries();
 }
-$$('[data-config]').forEach(btn=>btn.onclick=()=>{configCat=btn.dataset.config;renderConfig();focusConfig('cfgFields');});
-$('#cfgBody').onchange=e=>{
-  const key=e.target.dataset.usage;
-  if(!key)return;
-  settings[configCat].rules[key]=e.target.value;
-  saveSettings();
+function filterSeries(){
+ const words=$('#seriesQuery').value.trim().split(/\s+/).map(plibText).filter(Boolean);
+ const vendor=$('#scVendor').value,type=$('#scType').value;
+ const list=PLIB.filter(it=>{
+   if(it.cat!==configCat||vendor&&it.supplier!==vendor||type&&it.group!==type)return false;
+   const labels=[it.name,it.model,it.supplier,plibL2Name(it.l2,it.cat),plibL3Name(it.l3,it.cat)].map(plibText);
+   return words.every(w=>labels.some(label=>label.includes(w)));
+ }).sort((a,b)=>Number(b.group==='cst')-Number(a.group==='cst'));
+ $('#scCount').textContent=list.length;
+ $('#scReset').disabled=!($('#seriesQuery').value||vendor||type);
+ $('#scRows').innerHTML=list.map(it=>{
+   const count=poolFields(it.cat,it).filter(movable).length;
+   return `<tr data-sc-id="${esc(it.id)}">
+    <td><div class="sc-product"><img src="${esc(plibImg(it))}" alt=""><span><b>${esc(it.name.replace(/（定制）$/,''))}</b><small>${esc(it.model)}</small></span></div></td>
+    <td>${esc(plibL2Name(it.l2,it.cat))}<small>${esc(plibL3Name(it.l3,it.cat))}</small></td>
+    <td>${esc(it.supplier)}</td>
+    <td><span class="sc-badge ${it.group}">${esc(plibGroupName(it.group))}</span></td>
+    <td class="num">${count}</td>
+    <td><div class="sc-actions"><button type="button" data-sc-open="board" aria-haspopup="dialog">配件池归类</button><button type="button" data-sc-open="price" aria-haspopup="dialog">计价配置</button></div></td>
+   </tr>`;
+ }).join('')||'<tr><td class="sc-empty" colspan="6">没有匹配的系列，请调整关键词或筛选条件。<button type="button" data-sc-reset>清空筛选</button></td></tr>';
+ $('.sc-scroll').scrollTop=0;
+ refreshConfigStatus();
+}
+function resetSeriesInputs(){
+ for(const id of ['seriesQuery','scVendor','scType'])$('#'+id).value='';
+}
+function clearSeriesFilters(){
+ resetSeriesInputs();
+ filterSeries();
+}
+$$('[data-config]').forEach(tab=>tab.onclick=()=>{
+ if(configCat===tab.dataset.config)return;
+ configCat=tab.dataset.config;
+
+ resetSeriesInputs();
+ renderConfig();
+});
+$('#seriesQuery').oninput=filterSeries;
+$('#scVendor').onchange=$('#scType').onchange=filterSeries;
+$('#scReset').onclick=clearSeriesFilters;
+$('#scRows').onclick=e=>{
+ if(e.target.closest('[data-sc-reset]'))return clearSeriesFilters();
+ const button=e.target.closest('[data-sc-open]');
+ if(!button)return;
+ const it=PLIB_ITEM(button.closest('[data-sc-id]').dataset.scId);
+ if(it?.cat===configCat)openConfigEditor(it,button.dataset.scOpen);
+};
+function openConfigEditor(it,mode){
+ const grouping=mode==='board';
+ configEdit={it,mode,groups:grouping?poolLayout(it.cat,true,it,pendingConfigs.get(it.id)?.board):null};
+ cfgDialog.dataset.mode=mode;
+ $('#cfgTitle').textContent=grouping?'配件池归类':'计价配置';
+ $('#cfgProduct').textContent=[it.name,it.model,it.supplier].join('  ·  ');
+ $('#cfgHint').textContent='点击「确定」保留修改，回到报价配置页点击「保存」后生效。';
+ poolRoot.innerHTML=grouping?poolBoard(it)+fieldCatalog(it):priceConfig(it);
+ if(grouping){
+   const updateExpand=()=>$('#poolExpand').textContent=$('.pool-list details:not([open])')?'展开全部配件':'收起全部配件';
+   for(const d of $$('.pool-list details'))d.ontoggle=()=>{if(d.isConnected)updateExpand()};
+ }
+ configEdit.initial=JSON.stringify(readEditorValue());
+ cfgDialog.showModal();
+ poolRoot.scrollTop=0;
+}
+function closeConfigEditor(){
+ endPoolDrag();
+ cfgDialog.close();
+ poolRoot.replaceChildren();
+ configEdit=null;
+}
+$('#cfgCancel').onclick=$('#cfgClose').onclick=closeConfigEditor;
+cfgDialog.oncancel=e=>{e.preventDefault();closeConfigEditor()};
+$('#cfgConfirm').onclick=()=>{
+ const {it,mode}=configEdit;
+ const next=readEditorValue();
+ const current=mode==='board'?serializeGroups(poolLayout(it.cat,true,it)):seriesRules(it.cat,it.id);
+ const changed=mode==='board'?JSON.stringify(current)!==JSON.stringify(next):
+   Object.keys(next).some(key=>(current[key]||'auto')!==next[key]);
+ const draft=pendingConfigs.get(it.id)||{it};
+ if(changed)draft[mode]=next;
+ else delete draft[mode];
+ if(draft.board||draft.price)pendingConfigs.set(it.id,draft);
+ else pendingConfigs.delete(it.id);
+ closeConfigEditor();
+ refreshConfigStatus();
 };
 $('#cfgBody').onclick=e=>{
   if(e.target.id==='poolExpand'){
     const open=!!$('.pool-list details:not([open])');
     $$('.pool-list details').forEach(el=>el.open=open);
-    e.target.textContent=open?'收起全部款式':'展开全部款式';return;
+    e.target.textContent=open?'收起全部配件':'展开全部配件';return;
   }
 
 };
@@ -9554,6 +10209,8 @@ function openInquiryOnly(p){
 }
 function openBathWorkbench(p,focusParts=false){
   const prices={...p.tv.inquiryPrices};
+  const customParts=(p.tv.customParts||[]).map(r=>({...r}));
+  let manual=!!p.tv._manual;
   function partControl(f){
     const val=accRaw(p,f.key);
     const opts=[...new Set(['',...f.choices.split('、'),val])];
@@ -9576,7 +10233,7 @@ function openBathWorkbench(p,focusParts=false){
     const part=partsByCategory.bath.find(f=>f.key===field.key);
     if(part)return partControl(part);
     if(field.key==='color'){
-      const colors=[...new Set([color,...(spec?.options.map(o=>o.label)||formulaDefinitions('bath').find(f=>f.key==='color').options)])];
+      const colors=[...new Set([color,...(spec?.options.map(o=>o.label)||PLIB.filter(x=>x.cat==='bath').flatMap(x=>x.specs.find(s=>s.key==='color')?.options.map(o=>o.label)||[]))])];
       return `<label><span>颜色 / 表面</span><select name="b_color" class="inp">${colors.map(v=>`<option value="${esc(v)}">${esc(v||'请选择')}</option>`).join('')}</select></label>`;
     }
     const f=TYPE_FIELDS.bath.find(v=>v.key===field.key||v.key==='b_'+field.key)||field;
@@ -9588,7 +10245,7 @@ function openBathWorkbench(p,focusParts=false){
     return `<label><span>${esc(f.label)}${f.source&&f.unit?' ('+esc(f.unit)+')':''}</span>${control}</label>`;
   }
 
-  const html=poolLayout('bath').map(g=>{
+  const html=poolLayout('bath',false,item).map(g=>{
     const controls=g.fields.map(bathControl).join('');
     return controls?`<h4>${esc(g.name)}</h4><div class="cfg-row">${controls}</div>`:'';
   }).join('');
@@ -9600,34 +10257,38 @@ function openBathWorkbench(p,focusParts=false){
     for(const k of ['color','install','size'])if(data['b_'+k])opts[k]=data['b_'+k];
     return opts;
   }
-  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div id="bathEditor">${html}<p id="bathTotal"></p></div>`,'确认并保存',()=>{
+  openOrderDialog('卫浴工作台 · '+(p.name||'自定义产品'),`<div id="bathEditor">${html}<h4 class="ps-title">报价明细</h4><div id="bathPartHost"></div></div>`,'确认并保存',()=>{
     const data=Object.fromEntries(new FormData($('#orderForm')));
-    if(!canWork(currentQuote))return false;
+    if(!canWork(currentQuote)||!detail.validate())return false;
     const invalid=$('#bathEditor .ask-field input[aria-invalid=true]');
     if(invalid){invalid.focus();return false}
     p.tv.inquiryPrices={...prices};
+    p.tv.customParts=customParts.map(r=>({...r,name:r.name.trim(),unit:r.unit.trim()}));
     p.acc=readParts();
     p.libraryOptions=readOptions(data);
     if(data.b_color!==color)p.custom={...p.custom,[colorKey]:data.b_color};
     delete data.b_color;
     if(accCount(p))state.accOpen.add(p.id);
-    if(num(data.b_price)!==num(p.tv.b_price))p.tv._manual=true;
-    Object.assign(p.tv,data,{_priceAuto:!p.tv._manual});updateBill(p);
+    if(!item&&(p.tv.b_sugBase==null||p.tv.b_sugBase===''))p.tv.b_sugBase=num(p.tv.b_price);
+    Object.assign(p.tv,data,{_manual:manual,_priceAuto:!manual});updateBill(p);
     syncMirror(p);renderAll();
   });
   const update=()=>{
     const values=Object.fromEntries(new FormData($('#orderForm')));
-    const test={...p,libraryOptions:readOptions(values),acc:readParts(),tv:{...p.tv,...values,inquiryPrices:prices}};
+    const test={...p,libraryOptions:readOptions(values),acc:readParts(),tv:{...p.tv,...values,customParts,inquiryPrices:prices,_manual:manual,_priceAuto:!manual}};
     test.custom={...p.custom,[colorKey]:values.b_color};
-    if(num(values.b_price)!==num(p.tv.b_price)){test.tv._manual=true;test.tv._priceAuto=false}
+    if(!item&&(p.tv.b_sugBase==null||p.tv.b_sugBase===''))test.tv.b_sugBase=num(p.tv.b_price);
     updateBill(test);
     const lines=test.tv._bill.lines;
     const calc=tvCalc(test);
     for(const el of $$('#bathEditor [data-bstat]'))el.textContent=({b_sug:fmt(calc.sugg),b_disc:calc.disc+'%',b_amt:fmt(calc.amt)})[el.dataset.bstat];
     renderInquiryFields($('#bathEditor'),lines,prices,l=>(controls().find(el=>el.dataset.bathPart===l.key)||$('#bathEditor [name=b_'+l.key+']')||$('#bathEditor [name=b_series]'))?.closest('label'));
-    $('#bathTotal').textContent=(lines.some(l=>l.pending)?'暂计 · ':'')+'建议销售单价 '+fmt(tvCalc(test).sugg)+'　销售金额 '+fmt(tvCalc(test).amt);
+    if(!manual)$('#bathEditor [name=b_price]').value=test.tv.b_price;
+    detail.render({lines,base:test.tv._bill.base,suggested:calc.sugg,price:calc.price,qty:calc.qty,unit:calc.unit,amount:calc.amt,manual});
   };
+  const detail=makePartDetail($('#bathPartHost'),customParts,poolLayout('bath',false,item).flatMap(g=>g.fields),update,false);
   $('#bathEditor').oninput=e=>{
+    if(e.target.name==='b_price')manual=e.target.value.trim()!=='';
     if(e.target.dataset.askPrice)prices[e.target.dataset.askPrice]=e.target.value.trim();
     update();
 
