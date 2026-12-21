@@ -1257,24 +1257,16 @@ body{padding-left:var(--rail)}
 #cfgStatus{margin-left:auto;color:var(--ink2);font-size:13px}
 #cfgSave{border-radius:6px;padding-inline:20px}
 #cfgSave:disabled{box-shadow:none}
-#cfgStatus[data-state=pending],#cfgLeaveList small{color:#9a5606}
-#cfgStatus[data-state=success]{color:#13764a}
-#cfgStatus[data-state=error],#cfgLeaveError{color:#c13030}
-.cfg-tabs button,.sc-actions [data-sc-open]{position:relative}
-.cfg-tabs .cfg-dirty:after,.sc-actions .cfg-dirty:after,#cfgStatus[data-state=pending]:before{content:'';width:7px;height:7px;border-radius:50%;background:#ee9622;display:inline-block}
-.cfg-tabs .cfg-dirty:after,.sc-actions .cfg-dirty:after{position:absolute;top:6px;right:-3px}
-.cfg-tabs .cfg-dirty:after{top:13px;right:10px}
-#cfgStatus[data-state=pending]:before{margin-right:7px;vertical-align:2px}
-body:has(#cfgLeave[open]){overflow:hidden}
+#cfgHint[data-state=pending]{color:#a05a08}
+#cfgHint[data-state=pending]:before{content:'';display:inline-block;width:7px;height:7px;background:#ee9622;border-radius:50%;margin-right:7px;vertical-align:2px}
+#cfgHint[data-state=error]{color:#b42318}
+#cfgStatus{color:#13764a}
 #cfgLeave{width:min(460px,94vw);max-height:88dvh;margin:auto;padding:24px;border:0;border-radius:12px;box-shadow:var(--sh-lg);color:var(--ink)}
 #cfgLeave::backdrop{background:rgba(18,33,54,.4)}
 #cfgLeave h2{font-size:17px;display:flex;align-items:center;gap:10px}
 #cfgLeave h2:before{content:'!';width:23px;height:23px;background:#fff3d8;color:#af6003;line-height:23px;text-align:center;border-radius:50%}
 #cfgLeave p{color:var(--ink2);margin:12px 0 14px;font-size:13px;line-height:1.7}
-#cfgLeaveList{background:#f6f8fb;padding:4px 12px;border-radius:7px;max-height:30vh;overflow:auto}
-#cfgLeaveList li{display:flex;align-items:center;justify-content:space-between;padding:9px 0;gap:8px;font-size:13px}
-#cfgLeaveList li+li{border-top:1px solid var(--line)}
-#cfgLeaveList small{font-size:12px;text-align:right}
+#cfgLeave p#cfgLeaveText{margin:14px 0 0;overflow-wrap:anywhere}
 #cfgLeave footer{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
 #cfgLeave .btn{height:34px;border-radius:6px}
 #cfgDiscard{margin-right:auto;color:#b42318;padding-inline:4px}
@@ -1364,7 +1356,7 @@ body:has(#cfgDialog[open]){overflow:hidden}
 #cfgTitle{font-size:17px}
 #cfgProduct{margin:5px 0 0;color:#51647e;font-size:13px}
 #cfgHint{font-size:12px;color:#677990;margin-right:auto}
-#cfgConfirm,#cfgCancel{height:34px;padding:0 20px;border-radius:6px}
+#cfgSave,#cfgCancel{height:34px;padding:0 20px;border-radius:6px}
 #cfgBody{overflow:auto;overscroll-behavior:contain;min-height:0;background:#f6f8fb;padding:16px;scrollbar-width:thin}
 #cfgBody .cfg-box:last-child{margin-bottom:0}
 #cfgDialog[data-mode=price] #cfgBody{background:#fff;padding:5px 22px 22px}
@@ -1649,7 +1641,7 @@ body:has(#cfgDialog[open]){overflow:hidden}
   </main>
 </section>
 <section class="page" id="page-config">
-  <header class="topnav"><b>报价配置</b><span id="cfgStatus" role="status"></span><button type="button" class="btn primary" id="cfgSave" disabled>保存</button></header>
+  <header class="topnav"><b>报价配置</b><span id="cfgStatus" role="status"></span></header>
   <main class="cfg">
     <div class="cfg-dock">
       <div class="cfg-tabs" aria-label="报价品类"><button data-config="doorwin">门窗</button><button data-config="bath">卫浴</button></div>
@@ -1675,17 +1667,16 @@ body:has(#cfgDialog[open]){overflow:hidden}
   <header><div><h2 id="cfgTitle"></h2><p id="cfgProduct"></p></div>
     <button type="button" class="plib-x" id="cfgClose" aria-label="关闭配置">×</button></header>
   <div id="cfgBody"></div>
-  <footer><span id="cfgHint"></span><button type="button" class="btn outline" id="cfgCancel">取消</button><button type="button" class="btn primary" id="cfgConfirm">确定</button></footer>
+  <footer><span id="cfgHint" role="status"></span><button type="button" class="btn outline" id="cfgCancel">取消</button><button type="button" class="btn primary" id="cfgSave" disabled>保存</button></footer>
 </dialog>
 <dialog id="cfgLeave" aria-labelledby="cfgLeaveTitle" aria-describedby="cfgLeaveText">
-  <h2 id="cfgLeaveTitle">离开前保存报价配置？</h2>
+  <h2 id="cfgLeaveTitle">关闭前保存修改？</h2>
   <p id="cfgLeaveText"></p>
-  <ul id="cfgLeaveList"></ul>
   <p role="alert" id="cfgLeaveError" hidden></p>
   <footer>
-    <button type="button" id="cfgDiscard" class="btn ghost">放弃并离开</button>
+    <button type="button" id="cfgDiscard" class="btn ghost">放弃修改</button>
     <button type="button" id="cfgStay" class="btn outline" autofocus>继续编辑</button>
-    <button type="button" id="cfgSaveLeave" class="btn primary">保存并离开</button>
+    <button type="button" id="cfgSaveLeave" class="btn primary">保存并关闭</button>
   </footer>
 </dialog>
 <dialog id="orderDialog" class="order-dialog">
@@ -5919,7 +5910,7 @@ function seedProducts(){
 
 /* ==================== 页面切换 ==================== */
 function goPage(id){
-  if(confirmConfigLeave(id,()=>goPage(id)))return;
+
   if(id!=='page-quote'&&$('#page-quote').classList.contains('active')&&canWork(currentQuote)&&!captureQuote())return;
   if(id==='page-quotes') renderQuoteList();
   if(id==='page-opp') renderOppList();
@@ -7899,7 +7890,7 @@ function updateBill(p){
 }
 const usageMethods={auto:'按默认用量',once:'按单件',area:'按面积',included:'已含在基础价'};
 function priceConfig(it){
- const {cat}=it,rules=pendingConfigs.get(it.id)?.price||seriesRules(cat,it.id),groups=new Map();
+ const {cat}=it,rules=seriesRules(cat,it.id),groups=new Map();
  for(const f of seriesDefinitions(it)){
    const key=f.key;
    const basis=it.group==='std'?'1 件':key==='mode'?'活动扇总面积':Object.values(linkedParts).includes(key)?'活动扇数量':
@@ -9539,8 +9530,7 @@ function dashExportCSV(){
 
   function navigate(id){
     if(id==='page-quote'){
-      // 进入报价前会先加载草稿，须先完成保存或放弃。
-      if(confirmConfigLeave(id,()=>navigate(id)))return;
+
       if(currentQuote&&!currentQuote.deleted&&accessTo(currentQuote)){if(!$('#page-quote').classList.contains('active'))enterQuote(currentQuote,'page-quotes')}
       else{goPage('page-quotes');if(!visibleQuotes().length)chooseCategory()}
     }else goPage(id);
@@ -9698,7 +9688,7 @@ function poolFields(cat,it=null){
 function movable(f){
  return f.source==='产品库 · 配件池'&&!['size','install','mode'].includes(f.key);
 }
-function poolLayout(cat,editable=false,it=null,boardOverride){
+function poolLayout(cat,editable=false,it=null){
  const cfg=settings[cat],all=poolFields(cat,it),left=new Map(all.filter(movable).map(f=>[f.key,f]));
  const groups=new Map();
  const add=(name,keys=[])=>{
@@ -9707,7 +9697,7 @@ function poolLayout(cat,editable=false,it=null,boardOverride){
      groups.get(name).push({...left.get(k),group:name});left.delete(k);
    }
  };
- const own=boardOverride??(it&&cfg.seriesBoards?.[it.id]);
+ const own=it&&cfg.seriesBoards?.[it.id];
  const board=Array.isArray(own)?own:cfg.board||[];
  for(const g of board){
    if(!g?.name||!Array.isArray(g.keys))continue;
@@ -9738,6 +9728,7 @@ function stagePool(groups){
  $('#groupBoard').outerHTML=poolBoard(configEdit.it);
  $('#poolFilter').value=filter;filterBank();$('.field-bank').scrollTop=scroll;
  poolRoot.scrollTop=top;
+ updateEditorHint();
 }
 function poolMove(groups,key,to,at){
  const src=groups.find(g=>g.fields.some(f=>f.key===key)),dest=groups[to];
@@ -9808,7 +9799,7 @@ function doorSeries(it){
 }
 function seriesDefinitions(it){
  const pools=plibOptionIndex(it);
- return poolLayout(it.cat,false,it,pendingConfigs.get(it.id)?.board).flatMap(g=>g.fields).filter(f=>pools.has(f.key)).map(f=>{
+ return poolLayout(it.cat,false,it).flatMap(g=>g.fields).filter(f=>pools.has(f.key)).map(f=>{
    const {values,ask}=pools.get(f.key);
    return {...f,options:[...values],ask};
  });
@@ -9955,10 +9946,8 @@ for(const cat of ['doorwin','bath']){
   };
 }
 let configCat='doorwin';
-// 弹窗只更新页面中的草稿。报价系统只读取已经提交的 settings。
-const pendingConfigs=new Map();
+// 编辑只在当前弹窗内生效。持久化成功后再更新报价使用的配置。
 const leaveDialog=$('#cfgLeave');
-let afterConfigLeave=null;
 function serializeGroups(groups){
  return groups.map(g=>({name:g.name,keys:g.fields.map(f=>f.key)}));
 }
@@ -9966,77 +9955,62 @@ function readEditorValue(){
  if(configEdit.mode==='board')return serializeGroups(configEdit.groups);
  return Object.fromEntries($$('#costRules [data-usage]').map(el=>[el.dataset.usage,el.value]));
 }
-function markConfigDirty(el,dirty){
- el.classList.toggle('cfg-dirty',dirty);
- if(dirty)el.title='有未保存的修改';
- else el.removeAttribute('title');
+function editorChanged(){
+ return !!configEdit&&configEdit.initial!==JSON.stringify(readEditorValue());
 }
-function refreshConfigStatus(message='',stateName=''){
- const count=pendingConfigs.size,status=$('#cfgStatus');
- $('#cfgSave').disabled=!count;
- status.dataset.state=stateName||(count?'pending':'');
- status.textContent=message||(count?count+' 个系列有未保存的修改':'');
- const cats=new Set(Array.from(pendingConfigs.values(),draft=>draft.it.cat));
- for(const tab of $$('[data-config]'))markConfigDirty(tab,cats.has(tab.dataset.config));
- for(const row of $$('#scRows [data-sc-id]')){
-   const changes=pendingConfigs.get(row.dataset.scId);
-   for(const btn of row.querySelectorAll('[data-sc-open]'))markConfigDirty(btn,!!changes?.[btn.dataset.scOpen]);
- }
+function updateEditorHint(){
+ if(!configEdit)return;
+ const changed=editorChanged(),hint=$('#cfgHint');
+ $('#cfgSave').disabled=!changed;
+ hint.dataset.state=changed?'pending':'';
+ hint.textContent=changed?'有未保存的修改':configEdit.mode==='board'
+   ?'保存后仅更新当前系列的归类和排序。'
+   :'仅对当前系列生效。手动销售单价和已提交版本保持不变。';
 }
-function commitConfig(){
- const count=pendingConfigs.size;
- if(!count)return true;
- const next=histClone(settings);
- for(const {it,board,price} of pendingConfigs.values()){
-   const cfg=next[it.cat];
-   if(board)cfg.seriesBoards[it.id]=board;
-   if(price)cfg.seriesRules[it.id]={...cfg.seriesRules[it.id],...price};
- }
- try{
-   quoteStorage.setItem(configStorage,JSON.stringify(next));
- }catch{
-   const error='配置保存失败，修改已保留。请检查浏览器存储后重试。';
-   refreshConfigStatus('保存失败，修改已保留','error');
-   if(leaveDialog.open){
-     $('#cfgLeaveError').textContent=error;$('#cfgLeaveError').hidden=false;
-   }else toast(error,'err');
-   return false;
- }
- Object.assign(settings,next);
- pendingConfigs.clear();
- const message=sessionOnly?'配置仅在本次打开时有效':'已保存 '+count+' 个系列的配置';
- refreshConfigStatus(message,'success');
- if(leaveDialog.open)toast(message,'ok');
- return true;
-}
-$('#cfgSave').onclick=commitConfig;
-function confirmConfigLeave(target,proceed){
- if(target==='page-config'||!$('#page-config').classList.contains('active')||!pendingConfigs.size)return false;
- if(leaveDialog.open)return true;
- afterConfigLeave=proceed;
- $('#cfgLeaveText').textContent='有 '+pendingConfigs.size+' 个系列的配置未保存。放弃后将丢失下列修改。';
- $('#cfgLeaveList').innerHTML=Array.from(pendingConfigs.values(),({it,board,price})=>
-   `<li><span>${esc(plibCatName(it.cat))} · ${esc(it.model)}</span><small>${[board&&'配件池归类',price&&'计价配置'].filter(Boolean).join('、')}</small></li>`).join('');
+function requestEditorClose(){
+ if(!configEdit||leaveDialog.open)return;
+ if(!editorChanged())return closeConfigEditor();
+ const {it}=configEdit;
+ $('#cfgLeaveTitle').textContent='关闭前保存'+$('#cfgTitle').textContent+'？';
+ $('#cfgLeaveText').textContent=it.name.replace(/（定制）$/,'')+'（'+it.model+'）的修改尚未保存。放弃后将沿用上次保存的配置。';
  $('#cfgLeaveError').hidden=true;
  leaveDialog.showModal();
- return true;
 }
-function finishConfigLeave(action){
- if(action==='save'&&!commitConfig())return;
- if(action==='discard'){pendingConfigs.clear();refreshConfigStatus()}
- const proceed=afterConfigLeave;
- afterConfigLeave=null;
- leaveDialog.close();
- if(action!=='stay')proceed?.();
+function saveConfigEditor(){
+ if(!configEdit)return;
+ if(!editorChanged())return closeConfigEditor();
+ const {it,mode}=configEdit;
+ const key=mode==='board'?'seriesBoards':'seriesRules';
+ const value=readEditorValue();
+ try{
+   // 只写入目标系列的一个配置项，保留其他窗口刚保存的内容。
+   const raw=quoteStorage.getItem(configStorage);
+   const next=raw?JSON.parse(raw):histClone(settings);
+   const cat=next[it.cat]??=histClone(settings[it.cat]);
+   const rows=cat[key]??={};
+   if(mode==='board')rows[it.id]=value;
+   else rows[it.id]={...rows[it.id],...value};
+   quoteStorage.setItem(configStorage,JSON.stringify(next));
+   settings[it.cat][key][it.id]=rows[it.id];
+ }catch{
+   const error='保存失败，修改已保留。请检查浏览器存储后重试。';
+   const hint=$('#cfgHint');
+   hint.dataset.state='error';hint.textContent=error;
+   if(leaveDialog.open){
+     $('#cfgLeaveError').textContent=error;$('#cfgLeaveError').hidden=false;
+   }
+   return;
+ }
+ $('#cfgStatus').textContent=it.model+' · '+$('#cfgTitle').textContent+(sessionOnly?'仅本次打开有效':'已保存');
+ closeConfigEditor();
 }
-$('#cfgStay').onclick=()=>finishConfigLeave('stay');
-$('#cfgDiscard').onclick=()=>finishConfigLeave('discard');
-$('#cfgSaveLeave').onclick=()=>finishConfigLeave('save');
-leaveDialog.oncancel=e=>{e.preventDefault();finishConfigLeave('stay')};
+$('#cfgSave').onclick=$('#cfgSaveLeave').onclick=saveConfigEditor;
+$('#cfgStay').onclick=()=>leaveDialog.close();
+$('#cfgDiscard').onclick=()=>closeConfigEditor();
+poolRoot.addEventListener('change',e=>{if(e.target.matches('[data-usage]'))updateEditorHint()});
 window.addEventListener('beforeunload',e=>{
  const name=configEdit&&$('#orderDialog[open] #poolName');
- const inEditor=configEdit&&configEdit.initial!==JSON.stringify(readEditorValue());
- if(!pendingConfigs.size&&!inEditor&&!(name&&name.value!==name.defaultValue))return;
+ if(!editorChanged()&&!(name&&name.value!==name.defaultValue))return;
  e.preventDefault();
  e.returnValue=true;
 });
@@ -10099,7 +10073,7 @@ function filterSeries(){
    </tr>`;
  }).join('')||'<tr><td class="sc-empty" colspan="6">没有匹配的系列，请调整关键词或筛选条件。<button type="button" data-sc-reset>清空筛选</button></td></tr>';
  $('.sc-scroll').scrollTop=0;
- refreshConfigStatus();
+
 }
 function resetSeriesInputs(){
  for(const id of ['seriesQuery','scVendor','scType'])$('#'+id).value='';
@@ -10111,7 +10085,7 @@ function clearSeriesFilters(){
 $$('[data-config]').forEach(tab=>tab.onclick=()=>{
  if(configCat===tab.dataset.config)return;
  configCat=tab.dataset.config;
-
+ $('#cfgStatus').textContent='';
  resetSeriesInputs();
  renderConfig();
 });
@@ -10127,42 +10101,30 @@ $('#scRows').onclick=e=>{
 };
 function openConfigEditor(it,mode){
  const grouping=mode==='board';
- configEdit={it,mode,groups:grouping?poolLayout(it.cat,true,it,pendingConfigs.get(it.id)?.board):null};
+ configEdit={it,mode,groups:grouping?poolLayout(it.cat,true,it):null};
  cfgDialog.dataset.mode=mode;
  $('#cfgTitle').textContent=grouping?'配件池归类':'计价配置';
  $('#cfgProduct').textContent=[it.name,it.model,it.supplier].join('  ·  ');
- $('#cfgHint').textContent='点击「确定」保留修改，回到报价配置页点击「保存」后生效。';
+ $('#cfgStatus').textContent='';
  poolRoot.innerHTML=grouping?poolBoard(it)+fieldCatalog(it):priceConfig(it);
  if(grouping){
    const updateExpand=()=>$('#poolExpand').textContent=$('.pool-list details:not([open])')?'展开全部配件':'收起全部配件';
    for(const d of $$('.pool-list details'))d.ontoggle=()=>{if(d.isConnected)updateExpand()};
  }
  configEdit.initial=JSON.stringify(readEditorValue());
+ updateEditorHint();
  cfgDialog.showModal();
  poolRoot.scrollTop=0;
 }
 function closeConfigEditor(){
+ if(leaveDialog.open)leaveDialog.close();
  endPoolDrag();
  cfgDialog.close();
  poolRoot.replaceChildren();
  configEdit=null;
 }
-$('#cfgCancel').onclick=$('#cfgClose').onclick=closeConfigEditor;
-cfgDialog.oncancel=e=>{e.preventDefault();closeConfigEditor()};
-$('#cfgConfirm').onclick=()=>{
- const {it,mode}=configEdit;
- const next=readEditorValue();
- const current=mode==='board'?serializeGroups(poolLayout(it.cat,true,it)):seriesRules(it.cat,it.id);
- const changed=mode==='board'?JSON.stringify(current)!==JSON.stringify(next):
-   Object.keys(next).some(key=>(current[key]||'auto')!==next[key]);
- const draft=pendingConfigs.get(it.id)||{it};
- if(changed)draft[mode]=next;
- else delete draft[mode];
- if(draft.board||draft.price)pendingConfigs.set(it.id,draft);
- else pendingConfigs.delete(it.id);
- closeConfigEditor();
- refreshConfigStatus();
-};
+$('#cfgCancel').onclick=$('#cfgClose').onclick=requestEditorClose;
+cfgDialog.oncancel=e=>{e.preventDefault();requestEditorClose()};
 $('#cfgBody').onclick=e=>{
   if(e.target.id==='poolExpand'){
     const open=!!$('.pool-list details:not([open])');
